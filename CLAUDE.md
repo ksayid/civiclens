@@ -33,6 +33,7 @@ RESULT_CACHE=only TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   
 | `app/resolve.py` | Deterministic ID/address normalisation and matching (exact first; street-only = possible matches) |
 | `app/claude.py` | `read_notice()` (image → NoticeFields) and `draft_card()` via `messages.parse`, Opus 5.5, refusal fallback |
 | `app/pipeline.py` | The one workflow used by server and CLI; returns `steps` for the progress list |
+| `app/area.py` | `POST /api/area`: address → City locator → City GIS rezoning/SUP/land-use cases within a radius + nearby agenda hearings + cited Claude digest (CONTRACT.md, second half). GIS calls cached in `.cache/gis/` (`GIS_CACHE`, defaults to `TAVILY_CACHE`) |
 | `app/ics.py` | Deterministic `.ics` from verified meeting fields; refuses unknown/past hearings |
 | `app/server.py` | FastAPI: `/`, `POST /api/resolve` (form: text, file, stance), `GET /api/ics?case=`, `GET /api/status` |
 | `app/static/index.html` | Upload / text input → steps → action card → evidence. Renders all source text with textContent |
@@ -67,9 +68,12 @@ claims/hearing/evidence. The page no longer shows the recreated notices (user de
 7. A cache miss in replay mode is an error, never synthetic evidence. Replayed cards carry `result_cached` + `result_generated_at` and the UI labels them; only complete results are saved (`.cache/results/`). Show "Cached source replay · retrieved …" when `TAVILY_CACHE=only`.
 8. Keys live only in `.env` (gitignored). Claude needs credits in the Console org that owns `ANTHROPIC_API_KEY`.
 
+**Scope change (user, Dec 12 ~14:30):** address-first search of zoning activity in the area is in scope, via the City's own
+locator and GIS layers (`app/area.py`). Still no third-party geocoders.
+
 ## Out of scope
 
-Auth, databases, deployment, monitors, email/SMS, GIS/geocoding/radius search, scraping Accela or Maps, auto-submitting comments,
+Auth, databases, deployment, monitors, email/SMS, scraping Accela or Maps, auto-submitting comments,
 legal advice, vote/price predictions, multi-agent frameworks, extra tabs before the core flow works.
 
 ## Time gates (ET)
