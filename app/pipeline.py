@@ -142,6 +142,38 @@ def routed_query(fields: NoticeFields) -> str | None:
     return fields.property_address or None
 
 
+CHANGE_RE = re.compile(r"\bFROM\s+([A-Z0-9][A-Z0-9/-]*)\s+TO\s+([A-Z0-9][A-Z0-9/-]*)")
+
+
+def corroborated_reading(fields: NoticeFields) -> tuple[str, str] | None:
+    """An unclear case number is used only if exactly ONE reading is a well-formed case number of the sign's type, that
+    reading matches an official agenda record (loaded, found earlier, or found now by discovery), AND a second field printed
+    on the sign matches the same record: the zoning change (FROM R-3 TO R-3/LBS) or the property address.
+    -> (case id, why) or None (then the user is asked, as before)."""
+    from .resolve import norm_address, norm_addresses, norm_zoning
+    reads = {r for r in (norm_zoning(c) for c in [fields.zoning_case_id, *fields.candidates] if c) if r}
+    if fields.sign_type:
+        reads = {r for r in reads if r[0] == fields.sign_type}
+    if not reads or len(reads) > 3:
+        return None
+    change = CHANGE_RE.search((fields.visible_text or "").upper())
+    confirmed = []
+    for r in sorted(reads):
+        items, _, _ = load_items()
+        res = resolve(r, items)
+        if res["status"] == "not_found" and discovery.find(r)["found"]:  # CacheMiss raises in replay (P5 rule)
+            res = resolve(r, load_items()[0])
+        if res["status"] != "matched":
+            continue
+        item = res["matches"][0]
+        rec = item.raw_item_text.upper()
+        if change and re.search(rf"\bFROM\s+{re.escape(change[1])}(?![A-Z0-9/-]).*?\bTO\s+{re.escape(change[2])}(?![A-Z0-9/-])", rec):
+            confirmed.append((r, f"the sign's change {change[1]} → {change[2]} matches the official record for {r}"))
+        elif fields.property_address and norm_address(fields.property_address) in norm_addresses(item.property_address):
+            confirmed.append((r, f"the sign's address matches the official record for {r} ({item.property_address})"))
+    return confirmed[0] if len(confirmed) == 1 else None
+
+
 def needs_input_card(fields: NoticeFields, snap: dict | None) -> ActionCard:
     label = SIGN_LABELS.get(fields.sign_type or "", "public")
     cands = list(dict.fromkeys(fields.candidates + ([fields.zoning_case_id] if fields.zoning_case_id else [])))
@@ -157,17 +189,23 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
          stance: str = "questions", use_claude: bool = True) -> dict:
     steps: list[dict] = []
     fields: NoticeFields | None = None
+    reading_note = None  # set when an unclear case number was confirmed by a second printed field
     if image:
         t0 = time.time()
         fields = claude.read_notice(image, media_type)
         q = routed_query(fields)
+        if not q and (reading := corroborated_reading(fields)):
+            q, reading_note = reading[0], (f"The case number on the sign is unclear (possible readings: "
+                                           f"{', '.join(dict.fromkeys([*fields.candidates] or [reading[0]]))}). "
+                                           f"CivicLens used {reading[0]} because {reading[1]}.")
         _step(steps, "Notice read" if q else "Case number not readable", bool(q),
-              q or f"sign type {fields.sign_type or 'unknown'} · please type the case number", t0)
+              (q + (" · unclear number confirmed: " + reading[1] if reading_note else "")) if q
+              else f"sign type {fields.sign_type or 'unknown'} · please type the case number", t0)
         if not q:  # never infer an ID: ask the user instead of producing a card
             out = {"steps": steps, "fields": fields.model_dump(), "card": needs_input_card(fields, agendas.load_snapshot()).model_dump(),
                    "cache_mode": tavily_client.cache_mode()}
             return out
-    query = (fields and routed_query(fields)) or (text or "").strip()
+    query = (fields and (routed_query(fields) or (reading_note and q))) or (text or "").strip()
 
     t0 = time.time()
     items, all_ev, snap = load_items()
@@ -255,6 +293,8 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     card.documented_status = status
     if draft_minutes:
         gaps.append("The official legislative history marks these meeting minutes as draft.")
+    if reading_note:
+        gaps.insert(0, reading_note)
     card.uncertainties = list(gaps)
     if use_claude:
         try:
