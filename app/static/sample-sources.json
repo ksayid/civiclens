@@ -10,11 +10,14 @@
    "page": "https://www.wabe.org/157-years-later-one-of-buckheads-last-black-communities-finally-recognized-as-a-historical-landmark/",
    "page_title": "157 years later, one of Buckhead's last Black communities finally recognized as a historical landmark",
    "publisher": "WABE",
-   "published": "2026-09",
+   "published": "2026-09-17",
    "credit": "Photo: DorMiya Vance / WABE",
    "credit_line": "Photo: DorMiya Vance / WABE",
    "sha256": "006b2b02f90357ba6964354667d4d8c8ed1df3cdf67eadb01106e57a582b4e09",
-   "verified": "Crop (1026x1400) of the WABE article photo wabe_9925.jpg; provenance in ~/claude-build-day/sign-samples/README.md"
+   "verified": "Original (4000x3000, 1,288,743 bytes, sha256 fb6f9716…25fb) is byte-identical to WABE's published copy at the image URL, re-fetched 2026-12-12. This gallery file is a 1026x1400 crop of that original",
+   "image_url": "https://imagedelivery.net/NnAlC-9876HVVqBQoPI2BA/www.wabe.org/2026/09/IMG_9925.jpg/w=4000,h=3000",
+   "original_sha256": "fb6f9716571957a1a60acbc4f524315bf85546064a036b51724a306dd09325fb",
+   "caption": "New Hope AME Church was officially designated as a historic landmark in the City of Atlanta in June 2026. (DorMiya Vance/WABE)"
   },
   {
    "file": "carey-park-Z-sign-2018-saportareport.jpg",

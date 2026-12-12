@@ -1,4 +1,8 @@
-"""Deterministic .ics from verified meeting fields only (spec 6F). No event for an unknown or past hearing."""
+"""Deterministic .ics from verified meeting fields only (spec 6F). No event for an unknown or past hearing.
+
+Same parsed record + same retrieval time -> byte-identical file: DTSTAMP is when the official agenda was retrieved
+(not the download time) and UID is derived from the meeting URL + legislation ID. No DTEND: the agenda publishes none.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +10,10 @@ import uuid
 from datetime import datetime, timezone
 
 from .models import AgendaItem
+
+
+class NoCalendar(ValueError):
+    """No .ics for this item; the message is the reason shown to the user."""
 
 
 def _esc(s: str) -> str:
@@ -23,28 +31,38 @@ def _fold(line: str) -> str:
     return "\r\n".join(out)
 
 
-def build_ics(item: AgendaItem, now: datetime | None = None) -> str:
+def _utc(dt: datetime | str) -> str:
+    dt = datetime.fromisoformat(dt) if isinstance(dt, str) else dt
+    return f"{dt.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}"
+
+
+def build_ics(item: AgendaItem, now: datetime | None = None, dtstamp: datetime | str | None = None) -> str:
+    """`now` is only for the past-hearing check; pass the snapshot's retrieved_at as `dtstamp` (falls back to now)."""
     now = now or datetime.now(timezone.utc)
-    if not item.meeting.starts_at:
-        raise ValueError("No verified start time for this meeting")
-    start = datetime.fromisoformat(item.meeting.starts_at)
+    m = item.meeting
+    if not m.starts_at:
+        raise NoCalendar(f"No calendar file: the official agenda for the {m.committee} lists no start time.")
+    start = datetime.fromisoformat(m.starts_at)
     if start <= now:
-        raise ValueError("This hearing is in the past")
-    case = " / ".join(x for x in [item.zoning_case_id, item.legislation_id] if x)
-    loc = item.meeting.location or "Atlanta City Hall, 55 Trinity Ave SW, Atlanta, GA 30303 (room not listed)"
-    desc = (f"{case}: {item.property_address or ''}\n{item.raw_item_text[:300]}\n\n"
-            f"Official agenda: {item.meeting.url}\nEnd time is not published. Confirm participation rules before attending.")
+        raise NoCalendar(f"No calendar file: this {m.committee} hearing ({m.starts_at}) has already taken place.")
+    ids = " / ".join(x for x in [item.zoning_case_id, item.legislation_id] if x)
+    head = [f"Zoning case: {item.zoning_case_id}" if item.zoning_case_id else None,
+            f"Legislation: {item.legislation_id}" if item.legislation_id else None,
+            f"Property: {item.property_address}" if item.property_address else None,
+            f"Official agenda: {m.url}"]
+    desc = ("\n".join(x for x in head if x) + "\n\n" + item.raw_item_text[:300] +
+            "\n\nEnd time is not published. Confirm participation rules on the official agenda before attending.")
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CivicLens//Atlanta//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
         "BEGIN:VEVENT",
-        f"UID:{uuid.uuid5(uuid.NAMESPACE_URL, item.meeting.url + (item.legislation_id or ''))}@civiclens",
-        f"DTSTAMP:{now.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}",
-        f"DTSTART:{start.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}",
-        f"SUMMARY:{_esc(f'{item.meeting.committee}: {case}')}",
-        f"LOCATION:{_esc(loc)}",
+        f"UID:{uuid.uuid5(uuid.NAMESPACE_URL, m.url + '#' + (item.legislation_id or item.zoning_case_id or ''))}@civiclens",
+        f"DTSTAMP:{_utc(dtstamp or now)}",
+        f"DTSTART:{_utc(start)}",
+        f"SUMMARY:{_esc(f'{m.committee}: {ids}')}",
+        f"LOCATION:{_esc(m.location or 'Room not listed on the official agenda')}",
         f"DESCRIPTION:{_esc(desc)}",
-        f"URL:{item.meeting.url}",
-        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Hearing reminder", "TRIGGER:-PT1H", "END:VALARM",
+        f"URL:{m.url}",
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Hearing in 1 hour", "TRIGGER:-PT1H", "END:VALARM",
         "END:VEVENT", "END:VCALENDAR",
     ]
     return "\r\n".join(_fold(l) for l in lines) + "\r\n"

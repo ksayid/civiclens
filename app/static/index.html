@@ -123,7 +123,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .r-body { grid-area:body; }
 .ticket { grid-area:ticket; position:sticky; top:16px; }
 .eyebrow { font:700 14px/1 var(--narrow); letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 10px; }
-.r-head h2 { margin:0 0 14px; font:clamp(32px,4.4vw,56px)/.95 var(--slab); text-transform:uppercase; overflow-wrap:anywhere; }
+.r-head h2, h2.areah2 { margin:0 0 14px; font:clamp(32px,4.4vw,56px)/.95 var(--slab); text-transform:uppercase; overflow-wrap:anywhere; }
 .chain { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
 .chain .id { font:500 16px var(--mono); border:1.5px solid var(--ink); background:var(--card); padding:5px 10px; border-radius:3px; }
 .chain .arrow { display:flex; flex-direction:column; align-items:center; font:600 11px/1.1 var(--narrow); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
@@ -170,6 +170,43 @@ mark { background:var(--amber-soft); color:var(--ink); padding:0 2px; border-rad
 .tl .when2 { font:500 13px var(--mono); color:var(--muted); }
 .tl b { font:700 17px/1.3 var(--narrow); display:block; }
 .tl .act { font-size:15.5px; }
+.btn.ghost { background:transparent; }
+.pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+.counts { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); border:1.5px solid var(--ink); border-radius:4px; overflow:hidden; background:var(--card); margin-top:18px; }
+.counts > div { padding:12px 14px; border-right:1px solid var(--line); }
+.counts > div:last-child { border-right:0; }
+.counts b { display:block; font:34px/1 var(--slab); }
+.counts span { font:600 13px/1.25 var(--narrow); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.counts .hot { background:var(--blue); color:#fff; } .counts .hot span { color:#dcdcff; }
+.digest { list-style:none; margin:0; padding:0; max-width:72ch; }
+.digest li { padding:9px 0; border-bottom:1px solid var(--line); }
+.digest li:last-child { border-bottom:0; }
+.idchip { display:inline-flex; padding:2px 8px; border-radius:99px; border:1.5px solid var(--ink); background:var(--card); font:500 12px/1.4 var(--mono); margin-left:6px; }
+.idchip:hover { background:var(--blue-soft); border-color:var(--blue); }
+.ups { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+.up { background:var(--card); border:2px solid var(--ink); box-shadow:var(--sh-s); border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:8px; scroll-margin-top:16px; }
+.up .ids { font:500 13px var(--mono); color:var(--blue-deep); display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.onprop { font:600 11px var(--mono); background:var(--amber); color:var(--ink); padding:2px 7px; border-radius:99px; }
+.up .sum { font-size:15px; }
+.up .hear { border-top:1px solid var(--line); padding-top:8px; font:700 16px/1.3 var(--narrow); }
+.up .hear span { display:block; font:500 14px var(--body); color:var(--muted); }
+.up .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+.up .row .btn { padding:10px 14px; font-size:14px; }
+.hist { width:100%; border-collapse:collapse; font-size:14.5px; }
+.hist th { text-align:left; font:600 12px var(--narrow); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:0 10px 6px 0; border-bottom:1.5px solid var(--ink); white-space:nowrap; }
+.hist td { padding:8px 10px 8px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.hist tr { scroll-margin-top:16px; }
+.hist tr.prop td { background:var(--amber-soft); }
+.hist td.id { font:500 13.5px var(--mono); white-space:nowrap; }
+.hist td.st { font:500 13px var(--mono); white-space:nowrap; }
+.hist td.st small { display:block; font:600 11px var(--narrow); letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+.hist td.dist { font:13px var(--mono); white-space:nowrap; color:var(--muted); }
+.dbar { display:inline-block; height:6px; background:var(--blue); border-radius:1px; margin-right:6px; vertical-align:1px; opacity:.7; }
+.hist td.links a { display:block; font-size:13px; white-space:nowrap; }
+.flash { animation:flash 1.6s var(--ease); }
+@keyframes flash { 0%, 40% { box-shadow:0 0 0 3px var(--amber); background:var(--amber-soft); } 100% { box-shadow:none; } }
+.tablewrap { overflow-x:auto; }
+.nearlink { margin-top:12px; }
 
 .ticket .card { background:var(--card); border:2px solid var(--ink); box-shadow:var(--sh); border-radius:4px; padding:20px 20px 18px; }
 .when { display:flex; align-items:flex-end; gap:14px; margin:10px 0 4px; }
@@ -283,11 +320,13 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
         <input id="q" type="text" placeholder="U-26-19 or 222 Kirkwood Rd NE" autocomplete="off" spellcheck="false" aria-label="Case number or Atlanta address">
         <button class="btn primary" id="go" type="button">Find the decision →</button>
       </div>
+      <div class="nearlink"><button class="linkbtn" id="goArea" type="button">Or see all zoning activity within ½ mile of this address →</button></div>
       <div class="try"><span class="k">Try</span>
         <button type="button" data-q="U-26-19">U-26-19</button>
         <button type="button" data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button>
         <button type="button" data-q="26-O-1700">26-O-1700</button>
         <button type="button" data-q="432 Inman St SW">432 Inman St SW</button>
+        <button type="button" data-area="432 Inman St SW">Near 432 Inman St SW</button>
       </div>
     </div>
   </section>
@@ -383,6 +422,8 @@ function clearFile() { file = null; fileMeta = null; $("preview").replaceChildre
 function runText(t, carry = null) { clearFile(); $("q").value = t; go(carry); }
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => runText(b.dataset.q));
+document.querySelectorAll("[data-area]").forEach(b => b.onclick = () => goArea(b.dataset.area));
+$("goArea").onclick = () => goArea($("q").value);
 $("go").onclick = () => go();
 $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 $("q").oninput = () => { if (file) clearFile(); };  // typing a case or address replaces a selected image (the image would otherwise win)
@@ -437,6 +478,145 @@ async function go(carry = null) {  // carry: photo + vision fields kept for disp
   } finally { $("go").disabled = false; $("go").textContent = "Find the decision →"; }
 }
 
+/* ---------- around this address: POST /api/area ---------- */
+const AREA_PLAN = ["Place the address", "Search City zoning records", "Check upcoming hearings", "Write the neighbourhood digest"];
+async function goArea(text) {
+  text = (text || "").trim();
+  if (!text) { $("q").focus(); return; }
+  clearFile(); $("q").value = text;
+  const fd = new FormData(); fd.append("text", text);
+  submittedURL = null; submittedMeta = null; submittedText = text;
+  $("goArea").disabled = true;
+  const t0 = performance.now(), clock = el("span", { class: "k mono", text: "0.0 s" });
+  $("trace").replaceChildren(
+    el("div", { class: "trace-head" }, el("span", { class: "k", text: "Searching City zoning records near this address" }), clock),
+    el("div", { class: "scan" }),
+    el("ol", { class: "steps" }, ...AREA_PLAN.map(p => el("li", { class: "wait" }, el("div", { class: "l", text: p })))));
+  $("trace").hidden = false; $("result").hidden = true;
+  $("trace").scrollIntoView({ behavior: "smooth", block: "start" });
+  clearInterval(timer); timer = setInterval(() => { clock.textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"; }, 100);
+  try {
+    const r = await fetch("/api/area", { method: "POST", body: fd });
+    let data; try { data = await r.json(); } catch { data = { detail: r.statusText }; }
+    if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : r.statusText);
+    clearInterval(timer);
+    renderTrace(data.stages || [], data.area, (performance.now() - t0) / 1000);
+    renderArea(data.area || {});
+  } catch (e) {
+    clearInterval(timer);
+    $("trace").replaceChildren(el("div", { class: "err" }, el("b", { text: "Couldn't search this address. " }), e.message));
+  } finally { $("goArea").disabled = false; }
+}
+
+function renderArea(a) {
+  const box = $("result"); box.replaceChildren(); box.hidden = false; box.className = "";
+  const prov = el("div", { class: "prov" });
+  if (a.result_cached) prov.append(el("span", { class: "tag amber", text: `Replayed saved result · generated ${fmtShort(a.result_generated_at)}` }));
+  if (a.source_mode === "cache") prov.append(el("span", { class: "tag amber", text: "Cached source replay" }));
+  const srcTime = (a.sources || [])[0] && a.sources[0].retrieved_at;
+  if (srcTime) prov.append(el("span", { class: "tag", text: `City records retrieved ${fmtShort(srcTime)}` }));
+  const kids = [prov];
+
+  if (a.match_status === "needs_input") {
+    const input = el("input", { type: "text", placeholder: "222 Kirkwood Rd NE", autocomplete: "off", spellcheck: "false", "aria-label": "Street address" });
+    const btn = el("button", { class: "btn primary", type: "button", text: "Search →" });
+    const send = () => input.value.trim() ? goArea(input.value) : input.focus();
+    btn.onclick = send; input.onkeydown = e => { if (e.key === "Enter") send(); };
+    const right = el("div", {}, el("p", { class: "eyebrow", text: "Address not placed" }),
+      el("p", { class: "lead", text: a.input_request || "Type a house number, street and quadrant." }), el("div", { class: "qrow" }, input, btn));
+    if ((a.candidates || []).length) { const t = el("div", { class: "try" }, el("span", { class: "k", text: "Did you mean" })); a.candidates.forEach(x => { const b = el("button", { type: "button", text: x }); b.onclick = () => goArea(x); t.append(b); }); right.append(t); }
+    kids.push(el("div", { class: "ask", style: "grid-template-columns:1fr" }, right));
+    kids.forEach((k, i) => k.style.setProperty("--i", i)); box.className = "rise"; box.append(...kids);
+    setTimeout(() => input.focus({ preventScroll: true }), 50);
+    return;
+  }
+
+  // head: where, and how much has happened here (counts as data)
+  const yrs = a.since_year ? ` · since ${a.since_year}` : "";
+  const head = el("div", {}, el("p", { class: "eyebrow", text: `Around this address · within ${a.radius_mi} mi${yrs}` }), el("h2", { class: "areah2", text: a.matched_address || a.query }));
+  const pills = el("div", { class: "pills" });
+  if (a.npu) pills.append(el("span", { class: "tag", text: `NPU ${a.npu}` }));
+  if (a.council_district) pills.append(el("span", { class: "tag", text: `Council District ${a.council_district}` }));
+  head.append(pills);
+  const n = a.counts || {};
+  head.append(el("div", { class: "counts" },
+    el("div", { class: n.upcoming ? "hot" : null }, el("b", { text: String(n.upcoming || 0) }), el("span", { text: "On upcoming agendas" })),
+    el("div", {}, el("b", { text: String(n.rezoning || 0) }), el("span", { text: "Rezonings" })),
+    el("div", {}, el("b", { text: String(n.special_use_permit || 0) }), el("span", { text: "Special use permits" })),
+    el("div", {}, el("b", { text: String(n.land_use_amendment || 0) }), el("span", { text: "Land use amendments" }))));
+  kids.push(el("div", { class: "r-head" }, head));
+
+  // digest with case chips that jump to the case
+  const all = [...(a.upcoming || []), ...(a.cases || [])];
+  const known = new Set(all.map(x => x.id));
+  const jump = id => { const t = document.getElementById("case-" + id); if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); } };
+  const d = a.digest;
+  if (d && (d.headline || (d.points || []).length)) {
+    const s = el("section", { class: "blk" }, el("h3", { text: "What's been happening here" }));
+    if (d.headline) s.append(el("p", { class: "lead", text: d.headline }));
+    const ul = el("ul", { class: "digest" });
+    (d.points || []).forEach(pt => { const li = el("li", {}, el("span", { text: pt.text }));
+      (pt.case_ids || []).filter(id => known.has(id)).forEach(id => { const b = el("button", { type: "button", class: "idchip", text: id }); b.onclick = () => jump(id); li.append(b); });
+      ul.append(li); });
+    if (ul.children.length) s.append(ul);
+    kids.push(s);
+  }
+
+  // upcoming: hearing only from upcoming_hearing
+  if ((a.upcoming || []).length) {
+    const g = el("div", { class: "ups" });
+    a.upcoming.forEach(x => {
+      const h = x.upcoming_hearing;
+      const card = el("div", { class: "up", id: "case-" + x.id },
+        el("div", { class: "ids" }, el("span", { text: [x.id, x.legislation_id && x.legislation_id !== x.id ? x.legislation_id : null].filter(Boolean).join(" → ") }), x.on_property ? el("span", { class: "onprop", text: "On this property" }) : null),
+        el("b", { text: x.kind_label + (x.address ? " · " + x.address : "") }),
+        el("div", { class: "sum", text: x.summary }),
+        h ? el("div", { class: "hear" }, fmtLong(h.starts_at), el("span", { text: `${h.committee}${h.location ? " · " + h.location : ""}` })) : el("div", { class: "hear", text: "Hearing time not listed" }));
+      const row = el("div", { class: "row" });
+      if (x.legislation_id) { const b = el("button", { class: "btn primary", type: "button", text: "Open action card →" }); b.onclick = () => runText(x.legislation_id); row.append(b); }
+      if (x.source && safeUrl(x.source.url)) row.append(el("a", { class: "btn", href: x.source.url, target: "_blank", rel: "noopener", text: "City record ↗" }));
+      card.append(row);
+      g.append(card);
+    });
+    kids.push(el("section", { class: "blk" }, el("h3", { text: "Upcoming near you" }), g));
+  }
+
+  // history table: City status verbatim, distance as a small bar
+  if ((a.cases || []).length) {
+    const r = a.radius_mi || 0.5;
+    const t = el("table", { class: "hist" }, el("thead", {}, el("tr", {}, ...["Case", "Year", "What", "Distance", "City record", ""].map(h => el("th", { text: h })))));
+    const tb = el("tbody");
+    a.cases.forEach(x => {
+      const links = el("td", { class: "links" });
+      if (safeUrl(x.ordinance_url)) links.append(el("a", { href: x.ordinance_url, target: "_blank", rel: "noopener", text: "Final action (PDF) ↗" }));
+      if (x.source && safeUrl(x.source.url)) links.append(el("a", { href: x.source.url, target: "_blank", rel: "noopener", text: "City record ↗" }));
+      tb.append(el("tr", { id: "case-" + x.id, class: x.on_property ? "prop" : null },
+        el("td", { class: "id", text: x.id }),
+        el("td", { text: x.year ? String(x.year) : "—" }),
+        el("td", {}, x.summary, x.address ? el("div", { class: "cmp-note", text: x.address }) : null, x.on_property ? el("span", { class: "onprop", text: "On this property" }) : null),
+        el("td", { class: "dist" }, el("span", { class: "dbar", style: `width:${Math.max(2, Math.round(Math.min(1, x.distance_mi / r) * 48))}px` }), `${x.distance_mi.toFixed(2)} mi`),
+        el("td", { class: "st", text: x.city_status || "—" }),
+        links));
+    });
+    t.append(tb);
+    const s = el("section", { class: "blk" }, el("h3", { text: `Zoning cases within ${r} mi${yrs}` }), el("div", { class: "tablewrap" }, t));
+    if (a.older_count) s.append(el("p", { class: "cmp-note", text: `+${a.older_count} older case${a.older_count === 1 ? "" : "s"} not listed.` }));
+    kids.push(s);
+  }
+
+  // questions + sources
+  const foot = el("div", { class: "foot" });
+  const qs = (d && d.questions_to_ask) || [];
+  foot.append(qs.length ? el("section", { class: "limits" }, el("h3", { text: "Questions to ask" }), el("ol", { style: "margin:0;padding-left:20px" }, ...qs.map(q => el("li", { text: q })))) : el("div"));
+  const src = el("ol", { class: "sources" });
+  (a.sources || []).forEach((x, i) => { const u = safeUrl(x.url); src.append(el("li", {}, el("span", { class: "n", text: String(i + 1) }), el("div", {}, u ? el("a", { href: u, target: "_blank", rel: "noopener", text: x.label }) : el("b", { text: x.label }), el("div", { class: "meta", text: `${host(x.url)} · retrieved ${fmtShort(x.retrieved_at)}` })))); });
+  foot.append(el("section", {}, el("h3", { text: "Sources (all official)" }), src));
+  kids.push(foot);
+
+  kids.forEach((k, i) => k.style.setProperty("--i", i));
+  box.className = "rise"; box.append(...kids);
+}
+
 function renderTrace(stages, c, secs) {
   const timed = stages.filter(s => s.ms != null);
   const total = timed.reduce((a, s) => a + s.ms, 0);
@@ -481,6 +661,7 @@ function render(c, f) {
     if (c.legislation_id) chain.append(el("span", { class: "id", text: c.legislation_id, title: "City Council legislation number" }));
     head.append(chain);
     if (c.documented_status) head.append(el("div", { class: "status" + (/adopted|approved|denied|withdrawn/i.test(c.documented_status) ? " done" : /passed/i.test(c.documented_status) ? " past" : ""), text: c.documented_status }));
+    if (c.property_address) { const nb = el("button", { class: "linkbtn nearlink", type: "button", text: "See all zoning activity within ½ mile of this address →" }); nb.onclick = () => goArea(submittedText && !/^[A-Z]{1,3}-\d|^\d{2}-[A-Z]-\d/i.test(submittedText) ? submittedText : c.property_address); head.append(el("div", {}, nb)); }
     grid.append(ticket(c, ev));
   } else {
     const amb = c.match_status === "ambiguous", na = c.match_status === "unavailable";
@@ -565,14 +746,14 @@ function outcomeTicket(c, ev) {  // past case: the latest action printed in the 
 function timeline(c, f, ev) {  // what the sign shows vs. what happened next, from the record
   const ol = el("ol", { class: "tl" });
   const printed = (f && f.printed_hearing_date) || c.printed_hearing_date;
-  if (printed) ol.append(el("li", {}, el("span", { class: "when2", text: printed }), el("b", { text: "Hearing printed on the sign" }), el("span", { class: "act", text: (f && f.printed_hearing_type) || "" })));
   c.record_actions.forEach((a, i) => {
     const li = el("li", { class: i === c.record_actions.length - 1 ? "tl-rec tl-last" : "tl-rec" },
       el("span", { class: "when2", text: a.date ? fmtDay(a.date) : "Date not listed" }), el("b", { text: a.body || "" }), el("span", { class: "act", text: a.action || "" }));
     if (ev[a.evidence_id]) li.append(el("span", { class: "chips" }, chipFor(ev[a.evidence_id], li)));
     ol.append(li);
   });
-  return el("section", { class: "blk" }, el("h3", { text: "What happened after the sign went up" }), ol);
+  return el("section", { class: "blk" }, el("h3", { text: "The case in the official record" }),
+    printed ? el("p", { class: "prose", style: "margin:0 0 12px", text: `The sign shows a hearing on ${printed}. The official record continues past it:` }) : null, ol);
 }
 
 function ticket(c, ev) {
@@ -611,7 +792,7 @@ function quoteWithMark(quote, excerpt) {  // the claim's verbatim excerpt, highl
 const kindLabel = k => ({ official_agenda: "Official agenda", official_notice: "Official notice", official_guidance: "Official guidance", local_context: "Unofficial context" })[k] || k;
 function chipFor(e, holder, excerpt) {
   const off = e.kind !== "local_context";
-  const label = e.id.startsWith("meeting-") ? "Meeting agenda" : e.id.startsWith("item-") ? (e.title.split(" · ")[0] + " agenda item") : (host(e.url) || e.title) + (off ? "" : " · unofficial");
+  const label = e.id.startsWith("meeting-") ? "Meeting agenda" : e.id.startsWith("history-") ? "Legislative history" : e.id.startsWith("item-") ? (e.title.split(" · ")[0] + " agenda item") : (host(e.url) || e.title) + (off ? "" : " · unofficial");
   const b = el("button", { type: "button", class: "chip " + (off ? "off" : "ctx"), "aria-expanded": "false", title: e.title },
     el("span", { class: "n", text: String(e.n) }), label);
   b.onclick = () => {
@@ -681,8 +862,8 @@ function possible(c) {
 }
 
 function say(c) {
-  const s = el("section", { class: "say", id: "say" }, el("h3", { text: "Have your say" }),
-    el("p", { class: "sub", text: "A neutral draft to start from. Edit it, then confirm how the committee takes public comment before you send it. CivicLens never submits anything." }));
+  const s = el("section", { class: "say", id: "say" }, el("h3", { text: c.public_comment ? "Have your say" : "Questions to ask" }),
+    el("p", { class: "sub", text: c.public_comment ? "A neutral draft to start from. Edit it, then confirm how the committee takes public comment before you send it. CivicLens never submits anything." : "No hearing is listed for this case, so there is no comment to draft. These are questions to ask the City." }));
   const g = el("div", { class: "say-grid" });
   if (c.public_comment) {
     const t = el("textarea", { id: "comment", "aria-label": "Draft public comment" }); t.value = c.public_comment;
@@ -691,8 +872,8 @@ function say(c) {
     const row = el("div", { class: "row" }, copy);
     if (c.match_status === "matched" && c.next_listed_hearing && c.legislation_id) row.append(el("a", { class: "btn", href: "/api/ics?case=" + encodeURIComponent(c.legislation_id), text: "Add hearing to calendar" }));
     g.append(el("div", {}, t, row));
-  } else g.append(el("div"));
-  if ((c.questions_to_ask || []).length) g.append(el("div", {}, el("h4", { text: "Questions to ask" }), el("ol", {}, ...c.questions_to_ask.map(q => el("li", { text: q })))));
+  } else g.style.gridTemplateColumns = "minmax(0,1fr)";
+  if ((c.questions_to_ask || []).length) g.append(el("div", {}, c.public_comment ? el("h4", { text: "Questions to ask" }) : null, el("ol", {}, ...c.questions_to_ask.map(q => el("li", { text: q })))));
   s.append(g);
   return s;
 }
