@@ -236,11 +236,13 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
   <div class="shot reveal" style="left:260px;top:270px;width:1400px;--i:1"><img src="assets/app-hero-say.jpg" alt="Have your say: a neutral draft comment, questions to ask, copy and calendar buttons"></div>
 </section>
 
-<!-- 7 · 1:10 — optional: start from an address -->
-<section class="slide" aria-label="Around this address">
-  <h2 class="abs d x3 reveal" style="left:116px;top:130px;--i:0">Or start from your <em>address.</em></h2>
-  <div class="shot reveal" style="left:120px;top:290px;width:1200px;--i:1"><img src="assets/app-area-head.jpg" alt="Around 222 Kirkwood Road NE within half a mile since 2017: 1 on upcoming agendas, 13 rezonings, 2 special use permits"></div>
-  <div class="shot reveal" style="left:120px;top:660px;width:1680px;--i:2"><img src="assets/app-area-final-action.jpg" alt="Z-25-067 nearby: staff approval conditional, NPU denial, ZRB approval conditional, City Council adopted as amended 12 to 0 on May 18 2026, final action PDF read with Tavily"></div>
+<!-- 7 · 1:10 — optional: start from an address (today's venue) -->
+<section class="slide" aria-label="Around this building">
+  <h2 class="abs d x3 reveal" style="left:116px;top:120px;--i:0">Or start from <em>right here.</em></h2>
+  <div class="shot reveal" style="left:120px;top:280px;width:1200px;--i:1"><img src="assets/app-venue-head.jpg" alt="Around 90 Broad Street SW within half a mile since 2017: 0 on upcoming agendas, 14 rezonings, 13 special use permits"></div>
+  <div class="shot reveal" style="left:120px;top:600px;width:1200px;--i:2"><img src="assets/app-venue-news.jpg" alt="Local coverage found with Tavily Search: Urbanize Atlanta on a third new Centennial Yards hotel in the former Gulch, linked to case U-24-042"></div>
+  <p class="abs d x1 reveal" style="left:1420px;top:300px;--i:3">27</p>
+  <p class="abs bt reveal" style="left:1424px;top:590px;width:380px;color:var(--soft);--i:3">City zoning cases within ½ mile of this room since 2017</p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">07</span></div>
 </section>
 
@@ -294,41 +296,120 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 <!-- SPEAKER NOTES: your script (verbatim) + checks. "todo": true = open item. -->
 <script type="application/json" id="notesData">
 [
- {"t":"0:00","h":"Title",
-  "say":"This is CivicLens. You take a photo of a zoning sign in Atlanta, or type a case number or an address, and it tells you what's being proposed, where the case stands now, and drafts your public comment.",
-  "check":[{"todo":true,"x":"About 310 words without the optional address line (slide 7), about 2:05 spoken; 345 with it. If you run over, cut slide 7 first, then trim 0:10."}]},
- {"t":"0:10","h":"The problem: a real sign",
-  "say":"So, say I'm walking down my street and I see a zoning sign. What is it? Where does it stand? Can I still say something? This one is real, in Buckhead. WABE published this photo in September. The sign has one date, May 7th.",
-  "check":[{"x":"Real photo: DorMiya Vance / WABE, published Sep 17 2026 (New Hope AME Church, Arden Rd NW); byte-identical to WABE's original per SAMPLE_SOURCES.md. Only the publication date is verified, not when it was taken, so say 'published'. Keep the credit on screen."}]},
- {"t":"0:25","h":"Live: the sign vs. the record",
-  "say":"So I upload it. The number is handwritten, so CivicLens doesn't just trust the read. It checks the zoning change written on the sign against the council's record too. Both match: Z-26-21.",
-  "check":[
-   {"x":"In the app: click 'Try this sign →' on the featured WABE photo. It goes straight to the card (replayed, generated 2:51 PM). The match rule (commit cd1092a): one well-formed reading must match a record AND the sign's handwritten change 'From R-3 to R-3/LBS' must match the same record; otherwise the app asks."},
-   {"todo":true,"x":"Record with RESULT_CACHE=only TAVILY_CACHE=only so nothing waits on a live call. This slide is the fallback if the demo stalls."}]},
- {"t":"0:35","h":"Adopted June 1",
-  "say":"And here's the record. The Zoning Committee voted 5 to 0 in May, and City Council adopted it 13 to 0 on June 1st. So when WABE published that photo in September, the case had been decided for three months.",
-  "check":[{"x":"From the app's verbatim legislative history for 26-O-1218: Zoning Committee FAVORABLE [5 TO 0] May 27; City Council ADOPTED [13 TO 0] Jun 1 2026."}]},
- {"t":"0:48","h":"Still open: U-26-19",
-  "say":"So here's one that's still open. U-26-19 is council legislation 26-O-1700, a special use permit for a personal care home at 222 Kirkwood Road. Zoning Committee, Monday, 11 AM. Every claim quotes the official agenda, and here's the calendar event.",
-  "check":[
-   {"todo":true,"x":"Prewarm before recording (uv run python -m scripts.prewarm). In my run on port 8000 the U-26-19 card was generated live and took 28 seconds; the WABE and address results replayed instantly."},
-   {"x":"Click the 'U-26-19' chip under TRY, or type it."}]},
- {"t":"1:02","h":"Have your say",
-  "say":"And here's a drafted comment that cites the legislation number. It asks questions. It doesn't pick a side for me.",
-  "check":[{"x":"The draft and the five questions on the slide are the app's real output for U-26-19."}]},
- {"t":"1:10","h":"Optional: start from your address",
-  "say":"You can also start from your address. It shows the zoning cases within half a mile since 2017, from the City's own records, and Tavily reads each final decision out of the City's PDFs.",
-  "check":[{"x":"Optional. Cut this slide and line first if you're over time. In the app: type 222 Kirkwood Rd NE and click 'Or see all zoning activity within ½ mile'."}]},
- {"t":"1:20","h":"How it works",
-  "say":"So, how does it work? Claude does the reading: the sign, the summary and the comment. Tavily does the finding, with Search and Extract. The match is an exact ID, not a guess.",
-  "check":[{"x":"Matches the code: Search on the council site (app/discovery.py), Extract for agendas and legislative history (app/agendas.py, app/history.py). Map is named on slide 9 because it found nothing."}]},
- {"t":"1:40","h":"What didn't work",
-  "say":"What didn't work? Tavily Map came up empty, so we point Extract at the meeting pages. And the only real sign we found was already out of date, so that became the demo.",
-  "check":[
-   {"todo":true,"x":"All three are true in the repo history (Map 0 URLs in the app's own trace; recreations taken off the page; commit 4ec5a7a fixed the redaction that hid NPU/district). Keep the two you want to say; the third card is optional."}]},
- {"t":"1:55","h":"Close",
-  "say":"So today, a photo, a case number or an address gets you the decision, the hearing, and a comment to start from. Next is alcohol license and variance signs. Thank you!",
-  "check":[{"todo":true,"x":"The QR points at this deck. Share it publicly on claude.ai or scanners hit a sign-in page. To retarget it, change QR_URL near the bottom of the file."}]}
+ {
+  "t": "0:00",
+  "h": "Title",
+  "say": "This is CivicLens. You take a photo of a zoning sign in Atlanta, or type a case number or an address, and it tells you what's being proposed, where the case stands now, and drafts your public comment.",
+  "check": [
+   {
+    "todo": true,
+    "x": "About 311 words without the optional slide 7 line (about 2:05 spoken); 354 with it. If you run over, cut slide 7 first, then trim 0:10."
+   }
+  ]
+ },
+ {
+  "t": "0:10",
+  "h": "The problem: a real sign",
+  "say": "So, say I'm walking down my street and I see a zoning sign. What is it? Where does it stand? Can I still say something? This one is real, in Buckhead. WABE published this photo in September. The sign has one date, May 7th.",
+  "check": [
+   {
+    "x": "Real photo: DorMiya Vance / WABE, published Sep 17 2026 (New Hope AME Church, Arden Rd NW); byte-identical to WABE's original per SAMPLE_SOURCES.md. Only the publication date is verified, not when it was taken, so say 'published'. Keep the credit on screen."
+   }
+  ]
+ },
+ {
+  "t": "0:25",
+  "h": "Live: the sign vs. the record",
+  "say": "So I upload it. The number is handwritten, so CivicLens doesn't just trust the read. It checks the zoning change written on the sign against the council's record too. Both match: Z-26-21.",
+  "check": [
+   {
+    "x": "In the app: click 'Try this sign →' on the featured WABE photo. It goes straight to the card (replayed, generated 2:51 PM). The match rule (commit cd1092a): one well-formed reading must match a record AND the sign's handwritten change 'From R-3 to R-3/LBS' must match the same record; otherwise the app asks."
+   },
+   {
+    "todo": true,
+    "x": "Record with RESULT_CACHE=only TAVILY_CACHE=only so nothing waits on a live call. This slide is the fallback if the demo stalls."
+   }
+  ]
+ },
+ {
+  "t": "0:35",
+  "h": "Adopted June 1",
+  "say": "And here's the record. The Zoning Committee voted 5 to 0 in May, and City Council adopted it 13 to 0 on June 1st. So when WABE published that photo in September, the case had been decided for three months.",
+  "check": [
+   {
+    "x": "From the app's verbatim legislative history for 26-O-1218: Zoning Committee FAVORABLE [5 TO 0] May 27; City Council ADOPTED [13 TO 0] Jun 1 2026."
+   }
+  ]
+ },
+ {
+  "t": "0:48",
+  "h": "Still open: U-26-19",
+  "say": "So here's one that's still open. U-26-19 is council legislation 26-O-1700, a special use permit for a personal care home at 222 Kirkwood Road. Zoning Committee, Monday, 11 AM. Every claim quotes the official agenda, and here's the calendar event.",
+  "check": [
+   {
+    "todo": true,
+    "x": "Prewarm before recording (uv run python -m scripts.prewarm). In my run on port 8000 the U-26-19 card was generated live and took 28 seconds; the WABE and address results replayed instantly."
+   },
+   {
+    "x": "Click the 'U-26-19' chip under TRY, or type it."
+   }
+  ]
+ },
+ {
+  "t": "1:02",
+  "h": "Have your say",
+  "say": "And here's a drafted comment that cites the legislation number. It asks questions. It doesn't pick a side for me.",
+  "check": [
+   {
+    "x": "The draft and the five questions on the slide are the app's real output for U-26-19."
+   }
+  ]
+ },
+ {
+  "t": "1:10",
+  "h": "Optional: start from right here",
+  "say": "You can also start from an address. Here's this building, 90 Broad Street. 27 zoning cases within half a mile since 2017, from the City's own records, and Tavily Search found the local news, like a new hotel planned for the former Gulch.",
+  "check": [
+   {
+    "x": "Optional. Cut this slide and line first if you're over time. In the app: click 'Near today's venue · 90 Broad St SW', the first chip under TRY (prewarmed, replays). Data: 27 cases (14 rezonings, 13 special use permits), none on upcoming agendas; coverage is Urbanize Atlanta on Centennial Yards' third hotel, linked to U-24-042."
+   }
+  ]
+ },
+ {
+  "t": "1:20",
+  "h": "How it works",
+  "say": "So, how does it work? Claude does the reading: the sign, the summary and the comment. Tavily does the finding, with Search and Extract. The match is an exact ID, not a guess.",
+  "check": [
+   {
+    "x": "Matches the code: Search on the council site (app/discovery.py), Extract for agendas and legislative history (app/agendas.py, app/history.py). Map is named on slide 9 because it found nothing."
+   }
+  ]
+ },
+ {
+  "t": "1:40",
+  "h": "What didn't work",
+  "say": "What didn't work? Tavily Map came up empty, so we point Extract at the meeting pages. And the only real sign we found was already out of date, so that became the demo.",
+  "check": [
+   {
+    "todo": true,
+    "x": "All three are true in the repo history (Map 0 URLs in the app's own trace; recreations taken off the page; commit 4ec5a7a fixed the redaction that hid NPU/district). Keep the two you want to say; the third card is optional."
+   },
+   {
+    "x": "Alternative learning (commit a64db4f): a case can be re-filed under a new number. Z-25-67 came back and was adopted as 26-O-1173, so the app now follows every filing of a case."
+   }
+  ]
+ },
+ {
+  "t": "1:55",
+  "h": "Close",
+  "say": "So today, a photo, a case number or an address gets you the decision, the hearing, and a comment to start from. Next is alcohol license and variance signs. Thank you!",
+  "check": [
+   {
+    "todo": true,
+    "x": "The QR points at this deck. Share it publicly on claude.ai or scanners hit a sign-in page. To retarget it, change QR_URL near the bottom of the file."
+   }
+  ]
+ }
 ]
 </script>
 

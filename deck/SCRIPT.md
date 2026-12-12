@@ -1,7 +1,7 @@
 # CivicLens pitch script (one block per slide)
 
 Generated from the deck's speaker notes (press N in the deck): https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi
-Matches the app at main 5ddcc93 (Dec 12 2026, ~3:05 PM ET). 345 words with the optional slide 7 line, 311 without (about 2:05).
+Matches the app at main fbade8b (Dec 12 2026, ~3:15 PM ET). 311 words without the optional slide 7 line (about 2:05), 354 with it.
 
 ## 1 · Title (0:00)
 
@@ -27,9 +27,9 @@ Matches the app at main 5ddcc93 (Dec 12 2026, ~3:05 PM ET). 345 words with the o
 
 > And here's a drafted comment that cites the legislation number. It asks questions. It doesn't pick a side for me.
 
-## 7 · Optional: start from your address (1:10)
+## 7 · Optional: start from right here (1:10)
 
-> You can also start from your address. It shows the zoning cases within half a mile since 2017, from the City's own records, and Tavily reads each final decision out of the City's PDFs.
+> You can also start from an address. Here's this building, 90 Broad Street. 27 zoning cases within half a mile since 2017, from the City's own records, and Tavily Search found the local news, like a new hotel planned for the former Gulch.
 
 ## 8 · How it works (1:20)
 
@@ -45,10 +45,10 @@ Matches the app at main 5ddcc93 (Dec 12 2026, ~3:05 PM ET). 345 words with the o
 
 ## Before you record
 
-1. **Slide 1:** About 310 words without the optional address line (slide 7), about 2:05 spoken; 345 with it. If you run over, cut slide 7 first, then trim 0:10.
+1. **Slide 1:** About 311 words without the optional slide 7 line (about 2:05 spoken); 354 with it. If you run over, cut slide 7 first, then trim 0:10.
 2. **Slide 3:** Record with RESULT_CACHE=only TAVILY_CACHE=only so nothing waits on a live call. This slide is the fallback if the demo stalls.
 3. **Slide 5:** Prewarm before recording (uv run python -m scripts.prewarm). In my run on port 8000 the U-26-19 card was generated live and took 28 seconds; the WABE and address results replayed instantly.
 4. **Slide 9:** All three are true in the repo history (Map 0 URLs in the app's own trace; recreations taken off the page; commit 4ec5a7a fixed the redaction that hid NPU/district). Keep the two you want to say; the third card is optional.
 5. **Slide 10:** The QR points at this deck. Share it publicly on claude.ai or scanners hit a sign-in page. To retarget it, change QR_URL near the bottom of the file.
 
-Fact sources: `civiclens/SAMPLE_SOURCES.md` (WABE photo, published Sep 17 2026), `civiclens/fixtures/z26_21_card.json` (26-O-1218 history: favorable 5–0 May 27, adopted 13–0 Jun 1), `civiclens/fixtures/hero_card.json` (U-26-19 card), app trace ("Tavily Map found 0 calendar URLs").
+Fact sources: `civiclens/SAMPLE_SOURCES.md` (WABE photo, published Sep 17 2026), `civiclens/fixtures/z26_21_card.json` (26-O-1218: favorable 5–0 May 27, adopted 13–0 Jun 1), `civiclens/fixtures/hero_card.json` (U-26-19), the app trace ("Tavily Map found 0 calendar URLs"), and the venue address search (90 Broad St SW, 27 cases within ½ mile).
