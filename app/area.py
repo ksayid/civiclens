@@ -50,7 +50,7 @@ KIND_LABEL = {"rezoning": "Rezoning", "special_use_permit": "Special use permit"
               "land_use_amendment": "Land use amendment", "council_legislation": "Council legislation"}
 CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache" / "gis"
 RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
-AREA_VERSION = "1"
+AREA_VERSION = "2"  # 2: Tavily final actions + local coverage
 MIN_SCORE = 90  # locator score needed to treat a match as this address
 FT_PER_MI = 5280
 
@@ -259,7 +259,10 @@ def layer_cases(kind: str, lon: float, lat: float, radius_mi: float) -> tuple[li
 
 def _agenda_address(addr: str) -> str:
     """'2400 Leila Lane And 2413 Leila Lane SE' -> '2400 Leila Lane SE' (first parcel, keep the quadrant)."""
-    first = re.split(r"\s+(?:and|&)\s+", addr, flags=re.I)[0]
+    parts = re.split(r"\s+(?:and|&)\s+", addr, flags=re.I)
+    first = parts[0]
+    if first.strip().isdigit() and len(parts) > 1:  # "2400 and 2413 Leila Lane SE" -> "2400 Leila Lane SE"
+        first = first.strip() + " " + re.sub(r"^\d+\s+", "", parts[1])
     quad = re.search(r"\b(NE|NW|SE|SW)\s*$", addr)
     if quad and not re.search(r"\b(NE|NW|SE|SW)\s*$", first):
         first += " " + quad[1]
@@ -311,6 +314,188 @@ def agenda_cases(lon: float, lat: float, radius_mi: float) -> list[AreaCase]:
     return out
 
 
+# ---- Tavily: official final actions (Extract on the City's PDFs) + local coverage (Search) ----------------------
+
+MAX_FINAL_ACTIONS = 8
+REC_VALUE = r"(N/?A\b|[A-Z][a-z/]+(?:\s+(?:conditional|conditionally|with conditions|of conditions|deferral|as amended))*)"
+REC_RE = {k: re.compile(rf"{label} Recommendation\s+{REC_VALUE}") for k, label in
+          (("staff", "Staff"), ("npu", "NPU"), ("zrb", "ZRB"))}
+RESULT_RE = re.compile(r"(?P<date>\d{2}/\d{2}/\d{4}) Atlanta City Council (?P<action>[A-Z][A-Z ]+?) RESULT: "
+                       r"(?P<result>.+?)(?= MOVER:| SECONDER:| AYES:| NAYS:| ABSENT:| AWAY:|$)")
+FILED_RE = re.compile(r"Application File Date\s+(\d{1,2}/\d{1,2}/\d{2,4})")
+SKIP_NEWS = ["iqm2.com", "atlantaga.gov", "blob.core.windows.net", "facebook.com", "instagram.com", "x.com",
+             "twitter.com", "tiktok.com", "youtube.com", "reddit.com"]
+
+
+class FinalAction(BaseModel):
+    """Parsed by us (regex, not Claude) from the City's final-action PDF, which Tavily Extract read."""
+    case_id: str
+    ordinance_id: str | None
+    url: str
+    retrieved_at: str
+    property_address: str | None
+    caption: str | None                # ordinance caption, owner/applicant names removed
+    application_filed: str | None      # as printed, e.g. 10/07/2025
+    staff_recommendation: str | None
+    npu_recommendation: str | None
+    zrb_recommendation: str | None
+    council_result: str | None         # verbatim, e.g. "ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]"
+    council_result_date: str | None    # ISO date of that council action
+    quote: str | None                  # verbatim excerpt of the PDF containing the council result
+
+
+class NewsItem(BaseModel):
+    id: str                            # N1, N2, ... (the digest may cite it)
+    title: str
+    url: str
+    site: str
+    snippet: str | None
+    published_date: str | None
+    case_ids: list[str]                # nearby cases the article text names (by case number or street address)
+    mentions: list[str]                # the exact strings that matched
+    retrieved_at: str
+    query: str
+
+
+def parse_final_action(case_id: str, ordinance_id: str | None, url: str, raw: str, retrieved_at: str) -> FinalAction:
+    text = " ".join(raw.split())
+    cap_end = re.search(r"\bOWNERS?\s*:|\bAPPLICANTS?\s*:|Application File Date", text)
+    caption = agendas._clean(text[:cap_end.start()] if cap_end else text[:600])
+    caption = re.sub(r"^.*?Page \d+ of \d+\s*", "", caption)[:400] or None
+    recs = {k: (m[1].strip() if (m := r.search(text)) else None) for k, r in REC_RE.items()}
+    results = list(RESULT_RE.finditer(text))
+    last = results[-1] if results else None
+    when = None
+    if last:
+        try:
+            when = datetime.strptime(last["date"], "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            pass
+    filed = FILED_RE.search(text)
+    return FinalAction(case_id=case_id, ordinance_id=ordinance_id, url=url, retrieved_at=retrieved_at,
+                       property_address=agendas._address(caption or ""), caption=caption,
+                       application_filed=filed[1] if filed else None, staff_recommendation=recs["staff"],
+                       npu_recommendation=recs["npu"], zrb_recommendation=recs["zrb"],
+                       council_result=last["result"].strip() if last else None, council_result_date=when,
+                       quote=last[0].strip() if last else None)
+
+
+def final_actions(cases: list[dict]) -> tuple[list[FinalAction], int, bool]:
+    """One batched Tavily Extract of the newest decided cases' final-action PDFs. -> (actions, failed, cached)."""
+    todo = [c for c in cases if c.get("ordinance_url")][:MAX_FINAL_ACTIONS]
+    if not todo:
+        return [], {}, True
+    r = tavily_client.call("extract", urls=[c["ordinance_url"] for c in todo], extract_depth="basic", format="text")
+    by_url = {x["url"]: x for x in r["result"].get("results", [])}
+    out = []
+    for c in todo:
+        x = by_url.get(c["ordinance_url"])
+        if x and (x.get("raw_content") or "").strip():
+            out.append(parse_final_action(c["id"], c["ordinance_id"], c["ordinance_url"], x["raw_content"], r["retrieved_at"]))
+    fetched = len(out)
+    out = [a for a in out if a.council_result or a.staff_recommendation or a.npu_recommendation]  # older layouts parse to nothing
+    return out, {"not_fetched": len(todo) - fetched, "no_result_parsed": fetched - len(out)}, r["cached"]
+
+
+def _keys_for(case_id: str, ids: list[str | None], addresses: list[str | None]) -> list[tuple[str, str]]:
+    """-> [(case_id, needle)]: docket variants (Z-25-67 / Z-25-067), ordinance ids, 'house-number street-word'."""
+    out = []
+    for i in ids:
+        if not i:
+            continue
+        out.append((case_id, i.upper()))
+        if (z := norm_zoning(i)):
+            out += [(case_id, z), (case_id, re.sub(r"-(\d{2})$", r"-0\1", z) if re.search(r"-\d{2}$", z) else z)]
+    for a in addresses:
+        w = (a or "").upper().split()
+        if len(w) >= 2 and w[0].isdigit():
+            out.append((case_id, f"{w[0]} {w[1]}"))
+    return list(dict.fromkeys(out))
+
+
+LISTING_RE = re.compile(r"zillow|redfin|realtor\.com|homes\.com|xome|trulia|apartments\.com|loopnet|propertyshark|movoto|"
+                        r"compass\.com|estately|rent\.com|maps\.google|google\.com/maps|/homedetails/|/properties/|/property/|/listing")
+SUFFIX_WORDS = {"STREET": "ST", "ROAD": "RD", "AVENUE": "AVE", "DRIVE": "DR", "LANE": "LN", "BOULEVARD": "BLVD",
+                "PLACE": "PL", "COURT": "CT", "CIRCLE": "CIR", "PARKWAY": "PKWY", "WAY": "WAY", "TERRACE": "TER"}
+
+
+def _street(addr: str | None) -> str | None:
+    """'78 Howard Street And 88 Howard Street NE' -> 'Howard Street NE' (first parcel, no house number)."""
+    first = _agenda_address(addr or "")
+    m = re.match(r"\d+\s+(.+)$", first.strip())
+    return m[1] if m else None
+
+
+def _street_keys(addr: str | None) -> list[str]:
+    """'Howard Street NE' -> ['HOWARD STREET', 'HOWARD ST']: weak keys, only valid for that case's own search."""
+    w = (_street(addr) or "").upper().split()
+    for i, x in enumerate(w):
+        if x in SUFFIX_WORDS or x in SUFFIX_WORDS.values():
+            name = " ".join(w[:i])
+            full = next((k for k, v in SUFFIX_WORDS.items() if x in (k, v)), x)
+            return [f"{name} {full}", f"{name} {SUFFIX_WORDS[full]}"] if name else []
+    return []
+
+
+def local_coverage(area: dict, actions: list[FinalAction]) -> tuple[list[NewsItem], int]:
+    """Tavily Search for local reporting, one search per case (upcoming first, then decided cases where the NPU and the
+    final result differ, then the newest decided). A page is kept if it names a nearby case number / ordinance /
+    house-number address (strong), or, for the case its own search was about, that case's street on a non-government
+    web page that also says Atlanta and zoning (weak)."""
+    from concurrent.futures import ThreadPoolExecutor
+    act = {a.case_id: a for a in actions}
+    strong = []
+    for c in area["upcoming"] + area["cases"]:
+        a = act.get(c["id"])
+        strong += _keys_for(c["id"], [c["id"], c.get("legislation_id"), c.get("ordinance_id")],
+                            [c.get("address"), a and a.property_address])
+    here = [c["id"] for c in area["upcoming"] + area["cases"] if c["on_property"]]
+    m = (area["matched_address"] or "").split(",")[0]
+    strong += [(cid, k) for cid in here for _, k in _keys_for("", [], [m])]
+
+    def contested(a: FinalAction) -> bool:
+        return bool(a.npu_recommendation and a.council_result and
+                    a.npu_recommendation.lower().startswith("den") != ("DENIED" in a.council_result))
+    plans = [(u["id"], u.get("address")) for u in area["upcoming"] if u.get("address")][:2]
+    decided = sorted([a for a in actions if a.property_address], key=lambda a: (not contested(a), -(a.council_result_date or "0")[:4].isdigit()))
+    plans += [(a.case_id, a.property_address) for a in decided][: 4 - len(plans)]
+    queries = []
+    for cid, addr in plans:
+        z = norm_zoning(cid) or cid
+        queries.append((cid, f"{z} {_street(addr) or addr} Atlanta rezoning"))
+
+    def one(job):
+        cid, q = job
+        return cid, q, tavily_client.call("search", query=q, search_depth="basic", max_results=6, include_raw_content=True,
+                                          exclude_domains=SKIP_NEWS, include_favicon=False)
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(one, queries))
+    addr_of = dict(plans)
+    news, seen = [], set()
+    for cid, q, r in answers:
+        for x in r["result"].get("results", []):
+            url = x.get("url") or ""
+            if url in seen or any(d in url for d in SKIP_NEWS) or LISTING_RE.search(url):
+                continue
+            text = " ".join(f"{x.get('title', '')} {x.get('content', '')} {x.get('raw_content') or ''}".upper().split())
+            if "ATLANTA" not in text:
+                continue
+            hits = [(c, k) for c, k in strong if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", text)]
+            if not hits and not url.lower().endswith(".pdf") and ".gov" not in url and re.search(r"REZON|ZONING", text):
+                hits = [(cid, k) for k in _street_keys(addr_of.get(cid)) if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", text)][:1]
+            if not hits:
+                continue
+            seen.add(url)
+            news.append(NewsItem(id=f"N{len(news) + 1}", title=(x.get("title") or url)[:200], url=url,
+                                 site=urllib.parse.urlparse(url).netloc.removeprefix("www."),
+                                 snippet=" ".join((x.get("content") or "").split())[:300] or None,
+                                 published_date=x.get("published_date"),
+                                 case_ids=list(dict.fromkeys(c for c, _ in hits if c)),
+                                 mentions=list(dict.fromkeys(k for _, k in hits))[:5],
+                                 retrieved_at=r["retrieved_at"], query=q))
+    return news[:8], len(queries)
+
+
 # ---- Claude digest --------------------------------------------------------------------------------------------
 
 DIGEST_SYSTEM = """You summarise official City of Atlanta zoning records near one address for a resident.
@@ -321,7 +506,11 @@ Rules:
 - A listed hearing is a scheduled committee consideration, not a decision.
 - Never include people's names. Never include URLs.
 - Do not state hearing dates, times or rooms: the page shows them from the official record. Say "an upcoming committee hearing".
-- Plain language; explain zoning codes only in general terms (e.g. "a planned development district")."""
+- Plain language; explain zoning codes only in general terms (e.g. "a planned development district").
+- final_actions are parsed from the City's own final-action records: you may state the council result and vote as
+  printed (e.g. "adopted as amended, 12 to 0") and the staff / NPU / ZRB recommendations, citing the case id.
+- local_coverage is press or community reporting, not official. Attribute it to the outlet by name and cite its id
+  (N1, ...) together with the case id it is about. Say only what its title/snippet says."""
 
 
 def draft_digest(area: dict) -> AreaDigest:
@@ -330,10 +519,15 @@ def draft_digest(area: dict) -> AreaDigest:
                         for c in area["upcoming"]]
     data["history"] = [{k: c[k] for k in ("id", "kind_label", "year", "summary", "city_status", "distance_mi", "on_property")}
                        for c in area["cases"][:40]]
+    data["final_actions"] = [{k: a[k] for k in ("case_id", "property_address", "staff_recommendation", "npu_recommendation",
+                                                "zrb_recommendation", "council_result", "council_result_date")}
+                             for a in area.get("decisions", [])]
+    data["local_coverage"] = [{k: n[k] for k in ("id", "site", "title", "snippet", "published_date", "case_ids")}
+                              for n in area.get("news", [])]
     content = [{"type": "text", "text": "<area_records>\n" + json.dumps(data, ensure_ascii=False, default=str, indent=1)
                 + "\n</area_records>\nReturn: headline (one sentence on what has been happening near this address), "
-                  "points (3 to 5, upcoming hearings first, then patterns in the history such as repeated rezonings to "
-                  "multifamily or mixed use), questions_to_ask (2 to 3 neutral questions a resident could bring to their NPU)."}]
+                  "points (3 to 5, upcoming hearings first, then what was decided nearby and how (council results, "
+                  "where the NPU and the council differed), then patterns, then what local coverage reported), questions_to_ask (2 to 3 neutral questions a resident could bring to their NPU)."}]
     return claude._parse(system=DIGEST_SYSTEM, content=content, output_format=AreaDigest, effort="low")
 
 
@@ -347,17 +541,19 @@ DATE_RE = re.compile(rf"\b({MONTHS})\s+(\d{{1,2}})\b|\b\d{{1,2}}:\d{{2}}\s*[AP]\
 def check_digest(d: AreaDigest, known: set[str], hearing_days: set[str] = frozenset()) -> tuple[dict | None, list[str]]:
     """Drop text that cites unknown ids, names ids not in the data, has URLs, or states a time / a date that is not a
     listed hearing day (hearing details come only from the parsed agenda). -> (digest, fixes)."""
-    fixes, norm = [], {k.upper() for k in known}
+    def nid(x: str) -> str:
+        return norm_zoning(x) or x.upper()
+    fixes, norm = [], {nid(k) for k in known}
     def ok_dates(t: str) -> bool:
         for m in DATE_RE.finditer(t):
             if not m[1] or f"{m[1].lower()} {int(m[2])}" not in hearing_days:
                 return False
         return True
     def ok_text(t: str) -> bool:
-        return all(m.upper() in norm for m in ID_RE.findall(t)) and "http" not in t.lower() and ok_dates(t)
+        return all(nid(m) in norm for m in ID_RE.findall(t)) and "http" not in t.lower() and ok_dates(t)
     points = []
     for p in d.points:
-        ids = [i for i in p.case_ids if i.upper() in norm]
+        ids = [i for i in p.case_ids if nid(i) in norm]
         if not ids or not ok_text(p.text):
             fixes.append(f"dropped point: {p.text[:60]}")
             continue
@@ -380,11 +576,11 @@ def _step(steps, label, ok=True, detail="", t0=None):
 def _run(address: str, radius_mi: float, years: int, use_claude: bool) -> dict:
     steps: list[dict] = []
     t0 = time.time()
-    g = geocode(address)
+    g = geocode(_agenda_address(address))  # "2400 and 2413 Leila Lane SE" -> first parcel
     area = {"query": address, "match_status": "ok", "radius_mi": radius_mi, "matched_address": g["matched_address"],
             "location": None, "geocode_score": g["score"], "npu": None, "council_district": None,
             "since_year": None, "upcoming": [], "cases": [], "older_count": 0, "counts": {}, "digest": None,
-            "candidates": [], "sources": [], "input_request": None}
+            "candidates": [], "sources": [], "input_request": None, "decisions": [], "news": []}
     if not g["ok"]:
         area["match_status"], area["matched_address"] = "needs_input", None
         area["candidates"] = g["candidates"]
@@ -434,12 +630,39 @@ def _run(address: str, radius_mi: float, years: int, use_claude: bool) -> dict:
         area["sources"].append({"label": "Atlanta City Council committee agendas (IQM2)", "url": agendas.CALENDAR_URL,
                                 "retrieved_at": snap.get("retrieved_at")})
 
+    try:  # Tavily Extract: what the council actually decided (official PDFs). Optional: never blocks the list.
+        t0 = time.time()
+        actions, failed, cached = final_actions(area["cases"])
+        area["decisions"] = [a.model_dump() for a in actions]
+        for c in area["cases"]:
+            a = next((a for a in actions if a.case_id == c["id"]), None)
+            if a and not c["address"] and a.property_address:
+                c["address"] = a.property_address
+        if actions:
+            area["sources"].append({"label": "City final-action PDFs, read with Tavily Extract", "url": actions[0].url.rsplit("/", 1)[0] + "/",
+                                    "retrieved_at": actions[0].retrieved_at})
+        _step(steps, "Final actions read (Tavily Extract)", True, f"{len(actions)} City PDF(s) parsed"
+              + "".join(f" · {v} {k.replace('_', ' ')}" for k, v in failed.items() if v) + (" · cached" if cached else ""), t0)
+    except Exception as exc:
+        actions = []
+        _step(steps, "Final actions unavailable", False, type(exc).__name__)
+    try:  # Tavily Search: local coverage that names these cases. Optional.
+        t0 = time.time()
+        news, nq = local_coverage(area, actions)
+        area["news"] = [n.model_dump() for n in news]
+        _step(steps, "Local coverage searched (Tavily Search)", True, f"{len(news)} article(s) name a nearby case · {nq} searches", t0)
+    except Exception as exc:
+        _step(steps, "Local coverage unavailable", False, type(exc).__name__)
+
     if use_claude and (recent or upcoming):
         try:
             t0 = time.time()
             known = {c["id"] for c in area["cases"] + area["upcoming"]} | {c["legislation_id"] for c in area["upcoming"] if c["legislation_id"]}
+            known |= {c["ordinance_id"] for c in area["cases"] if c.get("ordinance_id")} | {n["id"] for n in area["news"]}
             days = {datetime.fromisoformat(u["upcoming_hearing"]["starts_at"]).strftime("%B %-d").lower()
                     for u in area["upcoming"] if u.get("upcoming_hearing") and u["upcoming_hearing"].get("starts_at")}
+            days |= {datetime.fromisoformat(a["council_result_date"]).strftime("%B %-d").lower()
+                     for a in area["decisions"] if a.get("council_result_date")}
             digest, fixes = check_digest(draft_digest(area), known, days)
             area["digest"] = digest
             _step(steps, "Neighbourhood digest ready" if digest else "Digest withheld", bool(digest),

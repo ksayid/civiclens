@@ -43,7 +43,8 @@ def go(job):
         return f"ERROR  {label if 'label' in dir() else x}: {type(exc).__name__}: {exc}"[:200]
 
 
-AREA = ["222 Kirkwood Rd NE", "432 Inman St SW", "2400 Leila Ln SE"]  # POST /api/area demo addresses (default radius/years)
+AREA = ["222 Kirkwood Rd NE", "432 Inman St SW", "2400 Leila Ln SE",  # POST /api/area demo addresses (default radius/years)
+        "222 Kirkwood Road NE", "3012 Arden Road NW", "2400 and 2413 Leila Lane SE"]  # as the card link sends them
 jobs += [("area", a) for a in AREA]
 print(f"{len(jobs)} inputs")
 with ThreadPoolExecutor(4) as pool:

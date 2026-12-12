@@ -17,6 +17,7 @@ def test_point_outside_polygon_distance():
 def test_agenda_address_first_parcel_keeps_quadrant():
     assert _agenda_address("2400 Leila Lane And 2413 Leila Lane SE") == "2400 Leila Lane SE"
     assert _agenda_address("222 Kirkwood Road NE") == "222 Kirkwood Road NE"
+    assert _agenda_address("2400 and 2413 Leila Lane SE") == "2400 Leila Lane SE"
 
 
 def test_docket_year():
@@ -49,3 +50,36 @@ def test_digest_dates_must_be_listed_hearings():
 def test_digest_strips_urls():
     d, _ = check_digest(_d([("See https://example.com", ["U-26-19"]), ("Fine.", ["U-26-19"])]), {"U-26-19"})
     assert [p["text"] for p in d["points"]] == ["Fine."]
+
+
+# Synthetic text in the layout of a City final-action PDF (real layout, invented parties).
+PDF = ("CITY COUNCIL ATLANTA, GEORGIA 26-O-1173 Last Updated: 05/15/26 Page 1 of 3 Z-25-67 AN AMENDED ORDINANCE BY ZONING "
+       "COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED "
+       "AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE. OWNER: JANE PRIVATE; APPLICANT: "
+       "JOHN PRIVATE, LLC; NPU O COUNCIL DISTRICT 5 Application File Date 10/07/2025 Zoning Number Z-25-67 Staff "
+       "Recommendation Approval conditional NPU Recommendation Denial ZRB Recommendation Approval conditional THE CITY "
+       "COUNCIL ... 03/02/26 Atlanta City Council REFERRED TO COMMITTEE RESULT: REFERRED TO COMMITTEE BY CONSENT VOTE [12 TO 0] "
+       "MOVER: A ... 05/18/2026 Atlanta City Council ADOPTED AS AMENDED RESULT: ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0] "
+       "MOVER: B SECONDER: C")
+
+
+def test_parse_final_action_reads_recommendations_and_last_result_without_names():
+    from app.area import parse_final_action
+    a = parse_final_action("Z-25-067", "26-O-1173", "https://x/26o1173.pdf", PDF, "2026-12-12T00:00:00+00:00")
+    assert (a.staff_recommendation, a.npu_recommendation, a.zrb_recommendation) == ("Approval conditional", "Denial", "Approval conditional")
+    assert a.council_result == "ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]" and a.council_result_date == "2026-05-18"
+    assert a.application_filed == "10/07/2025" and a.property_address.startswith("78 Howard Street")
+    dumped = a.model_dump_json()
+    assert "PRIVATE" not in dumped.upper()
+
+
+def test_street_keys_and_case_keys():
+    from app.area import _keys_for, _street_keys
+    assert _street_keys("78 Howard Street And 88 Howard Street NE") == ["HOWARD STREET", "HOWARD ST"]
+    keys = {k for _, k in _keys_for("Z-25-067", ["Z-25-067", "26-O-1173"], ["78 Howard Street NE"])}
+    assert {"Z-25-067", "Z-25-67", "26-O-1173", "78 HOWARD"} <= keys
+
+
+def test_digest_accepts_short_and_padded_docket_forms():
+    d, _ = check_digest(_d([("Z-25-67 was adopted.", ["Z-25-67"])]), {"Z-25-067"})
+    assert d and d["points"][0]["case_ids"] == ["Z-25-67"]

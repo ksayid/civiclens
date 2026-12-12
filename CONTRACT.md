@@ -320,6 +320,49 @@ type AreaCase = {
 };
 ```
 
+### Tavily stages (added ~14:45; optional fields, older responses simply lack them)
+
+Stages after "Upcoming hearings checked": `Final actions read (Tavily Extract)` → `Local coverage searched (Tavily Search)` →
+digest. Either can fail (`… unavailable`, ok=false) without blocking the list.
+
+```ts
+area.decisions: FinalAction[];   // City final-action PDFs (ordinance_url of the newest ≤8 decided cases), read by Tavily Extract,
+                                 // parsed by OUR regexes (not Claude). Only PDFs where something parsed are listed.
+type FinalAction = {
+  case_id: string;               // = AreaCase.id in area.cases (join on it)
+  ordinance_id: string | null; url: string /* the PDF */; retrieved_at: string;
+  property_address: string | null;     // from the ordinance caption (also copied into AreaCase.address when that was null)
+  caption: string | null;              // ordinance caption, owner/applicant names removed
+  application_filed: string | null;    // as printed, "10/07/2025"
+  staff_recommendation: string | null; npu_recommendation: string | null; zrb_recommendation: string | null;  // "Approval conditional", "Denial", …
+  council_result: string | null;       // verbatim, "ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]"
+  council_result_date: string | null;  // ISO date of that council action
+  quote: string | null;                // verbatim PDF excerpt containing the result
+};
+area.news: NewsItem[];           // Tavily Search, one search per case (upcoming first, then decided cases where the NPU and the result differ)
+type NewsItem = {
+  id: string;                    // "N1"… — the digest may cite it in points[].case_ids next to the case id
+  title: string; url: string; site: string; snippet: string | null; published_date: string | null;
+  case_ids: string[];            // nearby cases the page names
+  mentions: string[];            // what matched: "Z-25-067", "432 INMAN", or the case's street ("HOWARD STREET") for its own search
+  retrieved_at: string; query: string;
+};
+```
+
+Kept only if the page says Atlanta and names a nearby case number / ordinance / house-number address. A street-name-only
+match counts just for the case its own search was about, on a non-.gov, non-PDF page that also mentions zoning. Listing sites,
+social media, IQM2/atlantaga.gov/the PDFs themselves are excluded. Label news as "Local coverage (not official)".
+
+Suggested rendering: in each history row, if a `decisions` entry has the same `case_id`, show "Staff · NPU · ZRB" as three
+small labels plus `council_result` (verbatim) and its date, linked to `url` as "Final action (PDF, read with Tavily)". Under the
+digest, a "Local coverage" list: `site` · `title` (link) · `snippet`, with its case_ids as chips.
+
+Real example in `fixtures/area_hero.json`: Z-25-067 (78/88 Howard St NE) Staff "Approval conditional" · NPU "Denial" · ZRB
+"Approval conditional" · "ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]" 2026-05-18, plus Urbanize / Busybody / Rough Draft coverage (N1–N4).
+
+Prewarmed (`RESULT_CACHE=only` replays): 222 Kirkwood Rd NE, 222 Kirkwood Road NE, 432 Inman St SW, 2400 Leila Ln SE,
+2400 and 2413 Leila Lane SE, 3012 Arden Road NW. Multi-parcel inputs ("2400 and 2413 Leila Lane SE") are placed at the first parcel.
+
 Rendering rules:
 - Hearing date/time/room only from `upcoming_hearing`. The digest is told not to state them, and server-side checks drop any point that names a date or time that isn't a listed hearing day.
 - Digest `case_ids` always exist in `upcoming`/`cases`. Render them as chips that scroll to the case row. Points citing unknown ids are dropped server-side.
