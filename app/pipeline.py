@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import time
+from pathlib import Path
 from datetime import datetime, timezone
 
 from . import agendas, claude, tavily_client
@@ -103,8 +107,8 @@ def notice_type_card(fields: NoticeFields, items: list[AgendaItem], snap: dict, 
     return card
 
 
-def run(*, text: str | None = None, image: bytes | None = None, media_type: str | None = None,
-        stance: str = "questions", use_claude: bool = True) -> dict:
+def _run(*, text: str | None = None, image: bytes | None = None, media_type: str | None = None,
+         stance: str = "questions", use_claude: bool = True) -> dict:
     steps: list[dict] = []
     fields: NoticeFields | None = None
     if image:
@@ -168,3 +172,44 @@ def run(*, text: str | None = None, image: bytes | None = None, media_type: str 
             card.uncertainties.append(f"Claude summary unavailable: {exc}")
             _step(steps, "Claude summary unavailable", False, type(exc).__name__)
     return {"steps": steps, "fields": fields and fields.model_dump(), "card": card.model_dump(), "cache_mode": tavily_client.cache_mode()}
+
+
+# ---- Result cache: replay complete cards (Claude + Tavily) for demo inputs ------------------------------------
+# RESULT_CACHE=on (default) replay a saved card for identical input, else compute and save · off always recompute ·
+# only replay or fail. Replayed cards are labelled (card.result_cached + result_generated_at); never silent.
+RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
+RESULT_VERSION = "1"
+
+
+class ResultCacheMiss(RuntimeError):
+    pass
+
+
+def _result_key(text, image, stance, use_claude) -> str:
+    h = hashlib.sha256()
+    h.update(f"v{RESULT_VERSION}|{claude.MODEL}|{stance}|{use_claude}|".encode())
+    h.update(image if image else " ".join((text or "").upper().split()).encode())
+    return h.hexdigest()[:32]
+
+
+def run(*, text: str | None = None, image: bytes | None = None, media_type: str | None = None,
+        stance: str = "questions", use_claude: bool = True, fresh: bool = False) -> dict:
+    mode = "off" if fresh else os.getenv("RESULT_CACHE", "on").lower()
+    path = RESULT_DIR / f"{_result_key(text, image, stance, use_claude)}.json"
+    if mode != "off" and path.exists():
+        saved = json.loads(path.read_text())
+        out = saved["output"]
+        out["card"]["result_cached"], out["card"]["result_generated_at"] = True, saved["generated_at"]
+        out["steps"] = [{"label": "Replayed saved result", "ok": True, "detail": f"generated {saved['generated_at']}", "ms": None}] + out["steps"]
+        out["cache_mode"] = tavily_client.cache_mode()
+        return out
+    if mode == "only":
+        raise ResultCacheMiss("RESULT_CACHE=only and this input has no saved result")
+    out = _run(text=text, image=image, media_type=media_type, stance=stance, use_claude=use_claude)
+    card = out["card"]
+    complete = card["match_status"] != "unavailable" and not any("unavailable" in s["label"] for s in out["steps"])
+    if use_claude and complete:  # only save complete results, never a degraded card
+        RESULT_DIR.mkdir(parents=True, exist_ok=True)
+        generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        path.write_text(json.dumps({"generated_at": generated_at, "input": {"text": text, "image_sha256": image and hashlib.sha256(image).hexdigest()}, "output": out}))
+    return out

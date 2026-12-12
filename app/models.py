@@ -91,3 +91,5 @@ class ActionCard(BaseModel):
     notice_type: str | None = None
     printed_contact: str | None = None
     printed_hearing_date: str | None = None
+    result_cached: bool = False
+    result_generated_at: str | None = None

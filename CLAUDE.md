@@ -18,6 +18,8 @@ uv run python -m scripts.ask "U-26-19"                  # full card (needs Claud
 uv run python -m scripts.ask --image demo/notice.png    # vision path
 uv run uvicorn app.server:app --reload --port 8000      # UI at http://localhost:8000
 TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   # recording: replay saved Tavily results only
+uv run python -m scripts.prewarm          # save complete cards for every demo input (samples, text samples, U/Z cases)
+RESULT_CACHE=only TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   # fully offline replay (labelled in the UI)
 ```
 
 ## Files
@@ -61,7 +63,7 @@ fields: U/Z signs list same-type upcoming cases as *possible* matches; V/S/T/B s
 4. Never show owner/applicant names (private individuals). `agendas._clean` redacts them.
 5. Never invent a hearing date, a sign photo, a comment channel or an approval status. A recreated notice must be labelled as recreated.
 6. Context search is optional and must not block a valid card; results that don't mention the case/address are dropped.
-7. A cache miss in replay mode is an error, never synthetic evidence. Show "Cached source replay · retrieved …" when `TAVILY_CACHE=only`.
+7. A cache miss in replay mode is an error, never synthetic evidence. Replayed cards carry `result_cached` + `result_generated_at` and the UI labels them; only complete results are saved (`.cache/results/`). Show "Cached source replay · retrieved …" when `TAVILY_CACHE=only`.
 8. Keys live only in `.env` (gitignored). Claude needs credits in the Console org that owns `ANTHROPIC_API_KEY`.
 
 ## Out of scope

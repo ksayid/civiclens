@@ -42,6 +42,10 @@ textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--li
 .gallery { display:flex; gap:8px; overflow-x:auto; margin-top:12px; padding-bottom:4px; }
 .gallery button { padding:0; border-radius:8px; overflow:hidden; flex:none; }
 .gallery img { height:84px; display:block; }
+.gallery figure { margin:0; flex:none; display:flex; flex-direction:column; gap:4px; }
+.gallery figcaption { font-size:12px; color:var(--muted); display:flex; gap:6px; min-height:16px; }
+.gallery figcaption a { color:var(--accent); }
+.rec { background:var(--warnbg); color:var(--warn); padding:0 6px; border-radius:99px; }
 .kv { color:var(--muted); font-size:14px; margin:4px 0; }
 </style>
 </head>
@@ -92,11 +96,24 @@ function setFile(f) { if (!f) return; file = f; $("preview").replaceChildren(el(
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { file = null; $("preview").replaceChildren(); $("q").value = b.dataset.q; go(); });
 $("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-019.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-019.png", { type: "image/png" })); go(); };
-fetch("/api/samples").then(r => r.json()).then(list => list.forEach(name => {
-  const b = el("button", { type: "button", title: name }); b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: name, loading: "lazy" }));
-  b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
-  $("gallery").append(b);
-})).catch(() => {});
+Promise.all([
+  fetch("/api/samples").then(r => r.json()),
+  fetch("/static/sample-sources.json").then(r => r.ok ? r.json() : { samples: [] }).catch(() => ({ samples: [] })),
+]).then(([list, src]) => {
+  const meta = Object.fromEntries((src.samples || []).map(x => [x.file, x]));
+  list.forEach(name => {
+    const m = meta[name] || {};
+    const fig = el("figure", { class: "sample" });
+    const b = el("button", { type: "button", title: m.shows || name });
+    b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: m.shows || name, loading: "lazy" }));
+    b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
+    const cap = el("figcaption");
+    if (m.kind === "recreation") cap.append(el("span", { class: "rec", text: "Recreation" }));
+    if (typeof m.page === "string" && /^https?:\/\//.test(m.page)) cap.append(el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.credit || m.publisher || "", text: "Source ↗" }));
+    fig.append(b, cap);
+    $("gallery").append(fig);
+  });
+}).catch(() => {});
 $("go").onclick = go;
 $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 
@@ -120,6 +137,7 @@ async function go() {
 
 function render(c, fields) {
   const box = $("result"); box.replaceChildren(); box.hidden = false;
+  if (c.result_cached) box.append(el("p", { class: "kv", text: `Replayed saved result · generated ${c.result_generated_at} · sources retrieved ${c.snapshot_as_of || "?"}` }));
   const evIndex = Object.fromEntries((c.evidence || []).map((e, i) => [e.id, i + 1]));
   const cites = ids => el("span", { class: "cite", text: ids.map(i => `[${evIndex[i] || "?"}]`).join("") });
   const evidenceList = () => { if (!c.evidence.length) return; box.append(el("h3", { text: "Evidence" }));
