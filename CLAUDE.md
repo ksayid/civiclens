@@ -54,7 +54,7 @@ RESULT_CACHE=only TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   
 gallery. Credits: `SAMPLE_SOURCES.md` / `app/static/sample-sources.json`. Vision (P2) returns `sign_type` (Z/U/V/T only),
 `zoning_case_id`, `is_labelled_recreation`, `confidence`, `candidates`. Only a confidently read, well-formed ID (or a printed address)
 is routed to the resolver; otherwise the card is `match_status: "needs_input"` with `input_request` + `candidates` and no
-claims/hearing/evidence. The two recreations resolve to U-26-19 → 26-O-1700; the blank/unreadable photos ask the user to type the number.
+claims/hearing/evidence. The page no longer shows the recreated notices (user decision; files stay on disk for testing): they still resolve to U-26-19 → 26-O-1700 via upload/API. The blank/unreadable press photos ask the user to type the number. `index.html` is owned by the UI session: message it before editing.
 
 ## Guardrails (do not break these)
 
