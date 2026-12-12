@@ -91,7 +91,7 @@ $("file").onchange = e => setFile(e.target.files[0]);
 function setFile(f) { if (!f) return; file = f; $("preview").replaceChildren(el("img", { src: URL.createObjectURL(f), alt: "Uploaded notice" })); }
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { file = null; $("preview").replaceChildren(); $("q").value = b.dataset.q; go(); });
-$("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-19.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-19.png", { type: "image/png" })); go(); };
+$("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-019.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-019.png", { type: "image/png" })); go(); };
 fetch("/api/samples").then(r => r.json()).then(list => list.forEach(name => {
   const b = el("button", { type: "button", title: name }); b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: name, loading: "lazy" }));
   b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
