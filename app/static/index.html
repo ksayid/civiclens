@@ -147,6 +147,13 @@ details.orig blockquote { margin:8px 0 0; padding:10px 14px; border-left:3px sol
 .qbox { margin-top:8px; padding:10px 14px; border-left:3px solid var(--blue); background:var(--card); font-size:14px; }
 .qbox.ctx { border-left-color:var(--amber); }
 .qbox q { display:block; color:var(--muted); font-style:normal; margin:4px 0; }
+mark { background:var(--amber-soft); color:var(--ink); padding:0 2px; border-radius:2px; }
+.claims .ex { display:block; margin-top:5px; padding-left:10px; border-left:2px solid var(--blue); font:12.5px/1.5 var(--mono); color:var(--muted); }
+.claims .ex.ctx { border-left:2px dashed var(--amber); }
+.status { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:6px 12px; border:1.5px solid var(--blue); border-radius:99px; background:var(--blue-soft); color:var(--blue-deep); font:700 13.5px/1 var(--narrow); letter-spacing:.06em; text-transform:uppercase; }
+.status::before { content:""; width:8px; height:8px; border-radius:99px; background:var(--blue); }
+.status.past { border-color:var(--amber); background:var(--amber-soft); color:var(--amber-ink); }
+.status.past::before { background:var(--amber-ink); }
 
 .ticket .card { background:var(--card); border:2px solid var(--ink); box-shadow:var(--sh); border-radius:4px; padding:20px 20px 18px; }
 .when { display:flex; align-items:flex-end; gap:14px; margin:10px 0 4px; }
@@ -455,6 +462,7 @@ function render(c, f) {
     if (c.zoning_case_id && c.legislation_id) chain.append(el("span", { class: "arrow" }, "zoning case", el("i", { text: "→" }), "council legislation"));
     if (c.legislation_id) chain.append(el("span", { class: "id", text: c.legislation_id, title: "City Council legislation number" }));
     head.append(chain);
+    if (c.documented_status) head.append(el("div", { class: "status" + (/passed/i.test(c.documented_status) ? " past" : ""), text: c.documented_status }));
     grid.append(ticket(c, ev));
   } else {
     const amb = c.match_status === "ambiguous", na = c.match_status === "unavailable";
@@ -467,7 +475,6 @@ function render(c, f) {
     const s = el("section", { class: "blk" }, el("h3", { text: "What's proposed" }), el("p", { class: "lead", text: c.proposal_summary }));
     const item = (c.evidence || []).find(e => e.id.startsWith("item-") && e.quote);
     if (item) s.append(el("details", { class: "orig" }, el("summary", { text: "Show the official agenda wording" }), el("blockquote", { text: item.quote })));
-    if (c.documented_status) s.append(el("p", { class: "prose" }, el("b", { text: "Where it stands. " }), c.documented_status));
     body.append(s);
   }
   if (matched && c.next_listed_hearing && status && status.snapshot) body.append(el("section", { class: "blk" }, el("h3", { text: "Its hearing among the agendas loaded" }), week(c.next_listed_hearing.id)));
@@ -535,8 +542,14 @@ function ticket(c, ev) {
   return el("aside", { class: "ticket" }, card);
 }
 
+function quoteWithMark(quote, excerpt) {  // the claim's verbatim excerpt, highlighted inside the stored source quote
+  if (!quote) return el("q", { text: "No excerpt saved for this source." });
+  const i = excerpt ? quote.indexOf(excerpt) : -1;
+  if (i < 0) return el("q", { text: quote });
+  return el("q", {}, quote.slice(0, i), el("mark", { text: excerpt }), quote.slice(i + excerpt.length));
+}
 const kindLabel = k => ({ official_agenda: "Official agenda", official_notice: "Official notice", official_guidance: "Official guidance", local_context: "Unofficial context" })[k] || k;
-function chipFor(e, holder) {
+function chipFor(e, holder, excerpt) {
   const off = e.kind !== "local_context";
   const label = e.id.startsWith("meeting-") ? "Meeting agenda" : e.id.startsWith("item-") ? (e.title.split(" · ")[0] + " agenda item") : (host(e.url) || e.title) + (off ? "" : " · unofficial");
   const b = el("button", { type: "button", class: "chip " + (off ? "off" : "ctx"), "aria-expanded": "false", title: e.title },
@@ -550,7 +563,7 @@ function chipFor(e, holder) {
     const url = safeUrl(e.url);
     holder.append(el("div", { class: "qbox" + (off ? "" : " ctx") },
       el("div", { class: "k", text: `${kindLabel(e.kind)} · retrieved ${fmtShort(e.retrieved_at)}` }),
-      el("q", { text: e.quote || "No excerpt saved for this source." }),
+      quoteWithMark(e.quote, excerpt),
       url ? el("a", { href: url, target: "_blank", rel: "noopener", text: e.title + " ↗" }) : null));
   };
   return b;
@@ -560,8 +573,10 @@ function claims(list, ev, title) {
   const ul = el("ul", { class: "claims" });
   list.forEach(cl => {
     const li = el("li"), chips = el("span", { class: "chips" });
-    (cl.evidence_ids || []).forEach(id => ev[id] && chips.append(chipFor(ev[id], li)));
+    (cl.evidence_ids || []).forEach(id => ev[id] && chips.append(chipFor(ev[id], li, cl.quote)));
     li.append(el("span", { text: cl.text }), chips);
+    if (cl.quote) { const src = (cl.evidence_ids || []).map(id => ev[id]).find(e => e && (e.quote || "").includes(cl.quote));
+      li.append(el("span", { class: "ex" + (src && src.kind === "local_context" ? " ctx" : ""), text: `“${cl.quote}”` })); }
     ul.append(li);
   });
   return el("section", { class: "blk" }, el("h3", { text: title }), ul);
