@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CivicLens//Atlanta//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a09f7ed5-4f28-5d69-a4a5-886ecd9bf4b0@civiclens
+DTSTAMP:20261212T192951Z
+DTSTART:20261214T160000Z
+SUMMARY:Zoning Committee: U-26-19 / 26-O-1700
+LOCATION:Council Chamber
+DESCRIPTION:Zoning case: U-26-19\nLegislation: 26-O-1700\nProperty: 222 Kir
+ kwood Road NE\nOfficial agenda: https://atlantacityga.iqm2.com/Citizens/De
+ tail_Meeting.aspx?ID=4280\n\nU-26-19 AN ORDINANCE BY ZONING COMMITTEE FOR 
+ A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.0
+ 05(1)(G) FOR PROPERTY LOCATED AT 222 KIRKWOOD ROAD\, NE\, FRONTING 54 FEET
+  ON THE WEST SIDE OF KIRKWOOD ROAD\, NE\, BEING ALL THAT TRACT OR PARCEL O
+ F LAND LYING AND BEING IN LAND LOT 21\n\nEnd time is not published. Confir
+ m participation rules on the official agenda before attending.
+URL:https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4280
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hearing in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
