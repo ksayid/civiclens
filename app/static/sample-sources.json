@@ -31,7 +31,9 @@
    "credit": "File/Credit: David Pendered (SaportaReport)",
    "image_url": "https://i0.wp.com/saportareport.com/wp-content/uploads/2018/05/Carey-Park-boarded-house-e1525720329661.jpg",
    "sha256": "3a384e94024342653f0ec6507abd93b4a96e336128a51c5035ddea91f61d8366",
-   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12). Embedded Apple color profile, consistent with an iPhone photo"
+   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12). Embedded Apple color profile, consistent with an iPhone photo",
+   "gallery": false,
+   "off_gallery_reason": "The application number is too small to read in this photo (2018), so it cannot produce a card."
   },
   {
    "file": "template-U-special-use-permit-dezeen.jpg",
@@ -45,7 +47,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_5-1704x1193.jpg",
    "sha256": "ca58ab180c44fc8d4388080939819c83dda4b67a785b51166478968696bf8263",
-   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12)"
+   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12)",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "template-V-variance-dezeen.jpg",
@@ -59,7 +63,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_hero2-1704x959.jpg",
    "sha256": "35cb6f9e09417ecdb23fa363e207bf9c03e0c6cc56690231b4050bb2a51a1408",
-   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12)"
+   "verified": "Byte-identical to the publisher's image URL (re-downloaded 2026-12-12)",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_0.jpg",
@@ -73,7 +79,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_0.jpg",
    "sha256": "140e19f3f5ac6e7bbf83f370e23d2f03bf2d4b4e461b5f6ce469f21611b66965",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload. EXIF copyright: AARON COURY PHOTOGRAPHY"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload. EXIF copyright: AARON COURY PHOTOGRAPHY",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_2.jpg",
@@ -87,7 +95,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_2.jpg",
    "sha256": "cb400e535ed9042cc8aab170a4f9e0118ce68b7c63257f860d5da9b9192e3f56",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_3.jpg",
@@ -101,7 +111,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_3.jpg",
    "sha256": "aece5ec9ebed4b17ca405a34fda42e59c61911adb9a2ee613ba99594b5291e8f",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_6.jpg",
@@ -115,7 +127,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_6.jpg",
    "sha256": "c71e588f9e809eb85bcddb6d48eb1bb3fe4b9869505d0c56e07cea62b4b6cc41",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_8.jpg",
@@ -129,7 +143,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_8.jpg",
    "sha256": "d599857bd0cca11d0a2e9d95ef2773305e7e1cbf77967ce5aee432a1627a6e1b",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "dezeen_col_10.jpg",
@@ -143,7 +159,9 @@
    "credit": "Photo: Aaron Coury Photography for Matchstic / City of Atlanta Dept. of City Planning (via Dezeen)",
    "image_url": "https://static-2026.dezeen.com/uploads/2017/09/atlanta-department-city-planning-matchstic-design-poster_dezeen_2364_col_10.jpg",
    "sha256": "29a503396c3a0e6f7468e1f9aad2357b552f76ae5b3840cf0ceaefe27d90fbfd",
-   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload"
+   "verified": "Cloudflare serves a recompressed copy now; its header cf-polished reports orig_size equal to this file's exact byte size, so this is the original upload",
+   "gallery": false,
+   "off_gallery_reason": "Blank sign design: no application number is printed, so it cannot produce a card. Kept for the deck."
   },
   {
    "file": "recreated-U-26-019.png",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -34,7 +35,17 @@ def index():
 def samples():
     if not SAMPLES.is_dir():
         return []
-    return sorted(f.name for f in SAMPLES.iterdir() if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
+    return sorted(f.name for f in SAMPLES.iterdir()
+                  if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"} and f.name not in _off_gallery())
+
+
+def _off_gallery() -> set[str]:
+    """Samples flagged "gallery": false in sample-sources.json (no readable case number -> no card). Files stay on disk."""
+    try:
+        meta = json.loads((STATIC / "sample-sources.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    return {x["file"] for x in meta.get("samples", []) if x.get("gallery") is False}
 
 
 @app.get("/api/status")
