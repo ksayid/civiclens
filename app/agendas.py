@@ -33,7 +33,8 @@ TITLE_RE = re.compile(
 ADDR_RE = re.compile(r"LOCATED AT (?P<a>.+?)(?:,? FRONTING|,? BEING|;|\.\s)", re.I)
 NPU_RE = re.compile(r"\bNPU[\s-]+(?P<n>[A-Z])\b")
 DIST_RE = re.compile(r"COUNCIL DISTRICT (?P<d>\d{1,2})\b")
-PRIVATE_RE = re.compile(r"\b(?:OWNER|OWNERS|APPLICANT|APPLICANTS)\s*:\s*[^;]*;?\s*", re.I)
+# Names only: stop at ";", before ", NPU"/" NPU", or at the item's closing "]". Never cross into NPU/district or the next item.
+PRIVATE_RE = re.compile(r"\b(?:OWNERS?|APPLICANTS?)\s*:\s*[^;\]]*?(?=\s*;|,?\s*\bNPU\b|\]|$);?\s*", re.I)
 LOCATION_RE = re.compile(r"(Council Chambers?|Committee Room\s*\d+)", re.I)
 
 
@@ -109,13 +110,25 @@ def ingest(meeting_ids: list[str] | None = None) -> dict:
     """Map (discover) + one batched Extract of the meeting pages -> snapshot dict, saved to data/."""
     found = discover()
     ids = meeting_ids or sorted(set(SEED_MEETING_IDS) | (set(found) & set(SEED_MEETING_IDS)))
-    r = tavily_client.call("extract", urls=[meeting_url(i) for i in ids], extract_depth="basic", format="markdown")
-    meetings, items, evidence, failed = [], [], [], []
-    for page in r["result"].get("results", []):
-        mid = re.search(r"ID=(\d+)", page["url"]).group(1)
-        mt, its, evs = parse_meeting(mid, page["url"], page.get("title") or "", page.get("raw_content") or "", r["retrieved_at"])
-        meetings.append(mt.model_dump()); items += [i.model_dump() for i in its]; evidence += [e.model_dump() for e in evs]
-    failed = [f.get("url") for f in r["result"].get("failed_results", [])]
+    # One Extract per page: a batched call returned truncated item text (lost NPU/district on 26-O-1702).
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(mid):
+        try:
+            return mid, tavily_client.call("extract", urls=[meeting_url(mid)], extract_depth="basic", format="markdown")
+        except Exception as exc:  # a failed page is reported, never fabricated
+            return mid, exc
+    meetings, items, evidence, failed, times, cached = [], [], [], [], [], []
+    with ThreadPoolExecutor(5) as pool:
+        for mid, r in pool.map(one, ids):
+            if isinstance(r, Exception) or not r["result"].get("results"):
+                failed.append(meeting_url(mid))
+                continue
+            page = r["result"]["results"][0]
+            mt, its, evs = parse_meeting(mid, page["url"], page.get("title") or "", page.get("raw_content") or "", r["retrieved_at"])
+            meetings.append(mt.model_dump()); items += [i.model_dump() for i in its]; evidence += [e.model_dump() for e in evs]
+            times.append(r["retrieved_at"]); cached.append(r["cached"])
+    r = {"retrieved_at": min(times) if times else None, "cached": all(cached) if cached else False}
     snap = {"retrieved_at": r["retrieved_at"], "from_cache": r["cached"], "map_found": found,
             "meetings": meetings, "items": items, "evidence": evidence, "failed_urls": failed}
     SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)

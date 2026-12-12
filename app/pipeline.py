@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from datetime import datetime, timezone
 
-from . import agendas, claude, tavily_client
+from . import agendas, card as cardcheck, claude, tavily_client
 from .models import ActionCard, AgendaItem, Evidence, NoticeFields
 from .resolve import resolve
 
@@ -119,16 +119,19 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
         _step(steps, "Context search unavailable", False, type(exc).__name__)
 
     card.evidence = list({e.id: e for e in evidence}.values())
+    gaps = cardcheck.known_gaps(item)
+    card.documented_status = cardcheck.STATUS_LISTED if future else cardcheck.STATUS_PAST
+    card.uncertainties = list(gaps)
     if use_claude:
         try:
             t0 = time.time()
-            d = claude.draft_card(user_input={"text": text, "notice": fields and fields.model_dump()},
-                                  matches=res["matches"], evidence=card.evidence, stance=stance)
-            valid = {e.id for e in card.evidence}
-            card.proposal_summary, card.documented_status = d.proposal_summary, d.documented_status
-            card.claims = [c for c in d.claims if c.evidence_ids and set(c.evidence_ids) <= valid]  # drop uncited claims
-            card.questions_to_ask, card.public_comment, card.uncertainties = d.questions_to_ask, d.public_comment, d.uncertainties
-            _step(steps, "Action card ready", True, f"{len(card.claims)} cited claims", t0)
+            draft = claude.draft_card(user_input={"text": text, "notice": fields and fields.model_dump()},
+                                      matches=res["matches"], evidence=card.evidence, known_gaps=gaps, stance=stance)
+            checked, fixes = cardcheck.finalize(draft, item=item, matches=res["matches"], evidence=card.evidence, future=bool(future))
+            for k, v in checked.items():
+                setattr(card, k, v)
+            _step(steps, "Action card ready", True, f"{len(card.claims)} cited claims"
+                  + (f" · {len(fixes)} correction(s): " + "; ".join(fixes) if fixes else " · all checks passed"), t0)
         except Exception as exc:
             card.uncertainties.append(f"Claude summary unavailable: {exc}")
             _step(steps, "Claude summary unavailable", False, type(exc).__name__)
@@ -139,7 +142,7 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 # RESULT_CACHE=on (default) replay a saved card for identical input, else compute and save · off always recompute ·
 # only replay or fail. Replayed cards are labelled (card.result_cached + result_generated_at); never silent.
 RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
-RESULT_VERSION = "2"  # bump when card semantics change; old results are never replayed
+RESULT_VERSION = "3"  # bump when card semantics change; old results are never replayed
 
 
 class ResultCacheMiss(RuntimeError):

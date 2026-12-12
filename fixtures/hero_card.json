@@ -3,8 +3,8 @@
   {
    "label": "Official agendas loaded",
    "ok": true,
-   "detail": "4 meetings · retrieved 2026-12-12T18:41:25+00:00 · cached",
-   "ms": 1
+   "detail": "4 meetings · retrieved 2026-12-12T19:18:24+00:00 · cached",
+   "ms": 0
   },
   {
    "label": "Matching legislation found",
@@ -27,8 +27,8 @@
   {
    "label": "Action card ready",
    "ok": true,
-   "detail": "6 cited claims",
-   "ms": 24748
+   "detail": "7 cited claims · all checks passed",
+   "ms": 32231
   }
  ],
  "extracted": null,
@@ -37,8 +37,8 @@
   "zoning_case_id": "U-26-19",
   "legislation_id": "26-O-1700",
   "property_address": "222 Kirkwood Road NE",
-  "proposal_summary": "Case U-26-19 is a request for a special use permit to operate a personal care home at 222 Kirkwood Road NE. It is filed as City of Atlanta legislation 26-O-1700. The official agenda text describes a parcel of about 0.37 acres with 54 feet of frontage on the west side of Kirkwood Road NE, in NPU O and Council District 5. The request is made under Section 16-06A.005(1)(G) of the zoning code. This is a proposed use under review, not an approved one.",
-  "documented_status": "Ordinance 26-O-1700 (zoning case U-26-19) is listed on the agenda for the Atlanta City Council Zoning Committee Regular Committee Meeting on December 14, 2026 at 11:00 AM. The supplied meeting metadata gives the location as the Council Chamber. Being on the agenda means the item is scheduled for consideration. It does not mean the permit has been recommended, voted on, or approved. The supplied records include no recommendation, vote, or final action.",
+  "proposal_summary": "This is a request for a special use permit that would allow a personal care home at 222 Kirkwood Road NE, under Section 16-06A.005(1)(G) of the City of Atlanta zoning code. The request is filed as ordinance 26-O-1700, which carries zoning case number U-26-19. It is a proposal only. Being listed on a committee agenda does not mean it has been recommended, voted on, or approved.",
+  "documented_status": "Listed on upcoming committee agenda",
   "next_listed_hearing": {
    "id": "4280",
    "committee": "Zoning Committee",
@@ -49,61 +49,73 @@
   },
   "claims": [
    {
-    "text": "Zoning case U-26-19 corresponds to council legislation 26-O-1700. The official agenda item for 26-O-1700 begins with 'U-26-19'.",
+    "text": "Zoning case U-26-19 appears on the Zoning Committee agenda as ordinance (legislation) 26-O-1700.",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "U-26-19 AN ORDINANCE BY ZONING COMMITTEE"
    },
    {
-    "text": "The item is 'AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G) FOR PROPERTY LOCATED AT 222 KIRKWOOD ROAD, NE.'",
+    "text": "The ordinance concerns a special use permit for a personal care home under Section 16-06A.005(1)(G).",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G)"
    },
    {
-    "text": "The property fronts 54 feet on the west side of Kirkwood Road NE and lies in Land Lot 211 of the 15th District of DeKalb County, Georgia.",
+    "text": "The property is 222 Kirkwood Road NE.",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "FOR PROPERTY LOCATED AT 222 KIRKWOOD ROAD, NE"
    },
    {
-    "text": "According to the matched official record, the property is about 0.37 acres with a depth of 280 feet, in NPU O and Council District 5.",
+    "text": "The parcel fronts 54 feet on the west side of Kirkwood Road NE and lies in Land Lot 211 of the 15th District of DeKalb County.",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "FRONTING 54 FEET ON THE WEST SIDE OF KIRKWOOD ROAD, NE"
    },
    {
-    "text": "The item appears on the agenda for the Zoning Committee Regular Committee Meeting on December 14, 2026 at 11:00 AM. The supplied meeting metadata lists the location as the Council Chamber.",
+    "text": "According to the full agenda item text, the property is in NPU O and Council District 5. This appears in the matched agenda record, though not in the truncated evidence excerpt.",
     "evidence_ids": [
-     "meeting-4280",
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": null
    },
    {
-    "text": "Unofficial context: a Zillow listing describes 222 Kirkwood Rd NE as a 5-bed, 4-bath single-family home built in 2018 and currently not for sale. This is not an official record and has not been verified.",
+    "text": "The item is listed for the Zoning Committee Regular Committee Meeting on December 14, 2026 at 11:00 AM. The supplied meeting metadata gives the location as the Council Chamber.",
+    "evidence_ids": [
+     "meeting-4280"
+    ],
+    "quote": null
+   },
+   {
+    "text": "A non-official real estate listing (Zillow) describes the property as a 5-bed, 4-bath single family home built in 2018. This is context only, not an official record of the property's current or permitted use.",
     "evidence_ids": [
      "ctx-0"
-    ]
+    ],
+    "quote": "The -- sqft single family home is a 5 beds, 4 baths property"
    }
   ],
   "questions_to_ask": [
-   "How many residents would the proposed personal care home serve, and what does the application say about staffing and operations?",
-   "Are any conditions proposed to be attached to the special use permit?",
-   "Has NPU-O reviewed U-26-19, and what was its recommendation?",
-   "Is a city staff report or recommendation available, and where can residents read it?",
-   "How can residents speak or submit written comment at the December 14, 2026 Zoning Committee meeting, and what is the deadline?",
-   "After the Zoning Committee considers the item, what are the remaining steps before any final decision on the permit?"
+   "How many residents would the proposed personal care home serve, and what staffing or operating arrangements are described in the application?",
+   "What criteria does the City use to evaluate a special use permit under Section 16-06A.005(1)(G)?",
+   "Have NPU O and the Zoning Review Board issued recommendations on U-26-19, and where can residents read them?",
+   "How can residents submit written or in-person public comment for the December 14, 2026 Zoning Committee meeting?",
+   "After the Zoning Committee considers 26-O-1700, what further steps, such as full City Council action, are required before any final decision?"
   ],
-  "public_comment": "To the Atlanta City Council Zoning Committee: My name is [name], and I am [your connection to the property]. I am writing about U-26-19 (legislation 26-O-1700), a proposed special use permit for a personal care home at 222 Kirkwood Road NE. I am not taking a position at this time, but I would appreciate clarification on several points. How many residents would the personal care home serve? What conditions, if any, are proposed with the permit? Has NPU-O reviewed the application, and what was its recommendation? Where can residents view the full application and staff report? Thank you for considering these questions and for making the case materials available to the public.",
+  "public_comment": "My name is [name]. I am writing as [your connection to the property] regarding zoning case U-26-19, legislation 26-O-1700, a proposed special use permit for a personal care home at 222 Kirkwood Road NE, listed on the December 14, 2026 Zoning Committee agenda. I would appreciate clarification on several points before the Committee acts. How many residents would the personal care home serve, and what staffing is planned? What criteria does the City apply when reviewing a special use permit under Section 16-06A.005(1)(G)? Has NPU O or the Zoning Review Board made a recommendation, and where can residents read it? Thank you for considering these questions.",
   "uncertainties": [
-   "No public notice was supplied, so this card relies only on the matched official agenda record and meeting listing.",
-   "The supplied evidence contains no public-comment procedures, sign-up instructions, deadlines, or contact details. Check these with the City of Atlanta before the meeting.",
-   "The agenda was retrieved on 2026-12-12, two days before the meeting. Agendas can change, and the meeting could be rescheduled or the item deferred or withdrawn. Confirm on the official meeting page before attending.",
-   "The meeting location ('Council Chamber') comes from the supplied meeting metadata. The meeting evidence record (meeting-4280) contains no quoted text confirming it.",
-   "The evidence includes no NPU-O recommendation, staff report, applicant name, or committee vote.",
-   "The supplied evidence does not show what steps, if any, follow the Zoning Committee's consideration before a final decision.",
-   "The Zillow description is unofficial local context. It has not been verified and does not describe the proposed use.",
-   "The quoted agenda excerpt is truncated. Some details (depth, area, NPU, district) come from the matched record's full item text rather than the quoted excerpt."
+   "The agenda record shows no Zoning Review Board (ZRB) or NPU recommendation for this item.",
+   "No printed public notice was supplied. Only the typed case number U-26-19 was provided, so no notice text or earlier printed hearing date could be checked against the agenda.",
+   "The meeting evidence (meeting-4280) has no quoted excerpt. The date and time come from its title, and the location (Council Chamber) comes only from the supplied meeting metadata.",
+   "The agenda evidence excerpt is truncated. The NPU O and Council District 5 details appear only in the full agenda text, not in the quoted excerpt.",
+   "The agenda was retrieved on December 12, 2026, two days before the meeting. Agendas can be amended, deferred, or withdrawn, so check the official meeting page before attending.",
+   "No official public-comment procedure, sign-up deadline, or contact information was supplied. Confirm how to comment with the City of Atlanta.",
+   "The Zillow property description is non-official context. It does not establish the property's current use, zoning, or the details of the proposed personal care home.",
+   "The supplied records do not describe the application's details, such as the applicant, number of residents, or staffing.",
+   "Being listed on the Zoning Committee agenda does not indicate a recommendation, vote, or approval. The outcome and any later Council action are unknown."
   ],
   "evidence": [
    {
@@ -111,7 +123,7 @@
     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4280&MediaPosition=&ID=41811&CssClass=",
     "title": "26-O-1700 · Zoning Committee",
     "quote": "U-26-19 AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G) FOR PROPERTY LOCATED AT 222 KIRKWOOD ROAD, NE, FRONTING 54 FEET ON THE WEST SIDE OF KIRKWOOD ROAD, NE, BEING ALL THAT TRACT OR PARCEL OF LAND LYING AND BEING IN LAND LOT 211 OF THE 15TH DISTRICT OF DEKALB COUNTY, GEORGIA, BEING LOT 1, FINAL SUBDIVISION PLAT FOR 230 KIRKWO",
-    "retrieved_at": "2026-12-12T18:41:25+00:00",
+    "retrieved_at": "2026-12-12T19:18:26+00:00",
     "kind": "official_agenda"
    },
    {
@@ -119,7 +131,7 @@
     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4280",
     "title": "2026/12/14 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
     "quote": null,
-    "retrieved_at": "2026-12-12T18:41:25+00:00",
+    "retrieved_at": "2026-12-12T19:18:26+00:00",
     "kind": "official_agenda"
    },
    {
@@ -131,7 +143,7 @@
     "kind": "local_context"
    }
   ],
-  "snapshot_as_of": "2026-12-12T18:41:25+00:00",
+  "snapshot_as_of": "2026-12-12T19:18:24+00:00",
   "possible_matches": [],
   "notice_type": null,
   "printed_contact": null,

@@ -57,16 +57,28 @@ class NoticeFields(BaseModel):
 class Claim(BaseModel):
     text: str
     evidence_ids: list[str]
+    quote: str | None = None  # verbatim substring of the cited stored excerpt, else None
 
 
-class CardDraft(BaseModel):
-    """The prose Claude writes. Hearing date/time/place and evidence come from the app, not from here."""
+class ClaudeClaim(BaseModel):
+    text: str
+    evidence_ids: list[str]
+    quote: str | None  # exact substring copied from the cited record, or null
+
+
+class ClaudeCard(BaseModel):
+    """What Claude returns for a matched case (ActionCard shape). Every field is re-checked in app/card.py."""
+    zoning_case_id: str | None
+    legislation_id: str | None
+    property_address: str | None
     proposal_summary: str
     documented_status: str
-    claims: list[Claim]
+    next_listed_hearing: Meeting | None
+    claims: list[ClaudeClaim]
     questions_to_ask: list[str]
     public_comment: str
     uncertainties: list[str]
+    evidence: list[Evidence]
 
 
 # ---- What the UI renders -------------------------------------------------------------------
