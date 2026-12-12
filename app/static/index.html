@@ -595,7 +595,7 @@ function renderArea(a) {
         el("td", { text: x.year ? String(x.year) : "—" }),
         el("td", {}, x.summary, x.address ? el("div", { class: "cmp-note", text: x.address }) : null, x.on_property ? el("span", { class: "onprop", text: "On this property" }) : null),
         el("td", { class: "dist" }, el("span", { class: "dbar", style: `width:${Math.max(2, Math.round(Math.min(1, x.distance_mi / r) * 48))}px` }), `${x.distance_mi.toFixed(2)} mi`),
-        el("td", { class: "st" }, el("small", { text: "City record" }), x.city_status || "—"),
+        el("td", { class: "st", text: x.city_status || "—" }),
         links));
     });
     t.append(tb);
@@ -746,14 +746,14 @@ function outcomeTicket(c, ev) {  // past case: the latest action printed in the 
 function timeline(c, f, ev) {  // what the sign shows vs. what happened next, from the record
   const ol = el("ol", { class: "tl" });
   const printed = (f && f.printed_hearing_date) || c.printed_hearing_date;
-  if (printed) ol.append(el("li", {}, el("span", { class: "when2", text: printed }), el("b", { text: "Hearing printed on the sign" }), el("span", { class: "act", text: (f && f.printed_hearing_type) || "" })));
   c.record_actions.forEach((a, i) => {
     const li = el("li", { class: i === c.record_actions.length - 1 ? "tl-rec tl-last" : "tl-rec" },
       el("span", { class: "when2", text: a.date ? fmtDay(a.date) : "Date not listed" }), el("b", { text: a.body || "" }), el("span", { class: "act", text: a.action || "" }));
     if (ev[a.evidence_id]) li.append(el("span", { class: "chips" }, chipFor(ev[a.evidence_id], li)));
     ol.append(li);
   });
-  return el("section", { class: "blk" }, el("h3", { text: "What happened after the sign went up" }), ol);
+  return el("section", { class: "blk" }, el("h3", { text: "The case in the official record" }),
+    printed ? el("p", { class: "prose", style: "margin:0 0 12px", text: `The sign shows a hearing on ${printed}. The official record continues past it:` }) : null, ol);
 }
 
 function ticket(c, ev) {
@@ -792,7 +792,7 @@ function quoteWithMark(quote, excerpt) {  // the claim's verbatim excerpt, highl
 const kindLabel = k => ({ official_agenda: "Official agenda", official_notice: "Official notice", official_guidance: "Official guidance", local_context: "Unofficial context" })[k] || k;
 function chipFor(e, holder, excerpt) {
   const off = e.kind !== "local_context";
-  const label = e.id.startsWith("meeting-") ? "Meeting agenda" : e.id.startsWith("item-") ? (e.title.split(" · ")[0] + " agenda item") : (host(e.url) || e.title) + (off ? "" : " · unofficial");
+  const label = e.id.startsWith("meeting-") ? "Meeting agenda" : e.id.startsWith("history-") ? "Legislative history" : e.id.startsWith("item-") ? (e.title.split(" · ")[0] + " agenda item") : (host(e.url) || e.title) + (off ? "" : " · unofficial");
   const b = el("button", { type: "button", class: "chip " + (off ? "off" : "ctx"), "aria-expanded": "false", title: e.title },
     el("span", { class: "n", text: String(e.n) }), label);
   b.onclick = () => {
@@ -862,8 +862,8 @@ function possible(c) {
 }
 
 function say(c) {
-  const s = el("section", { class: "say", id: "say" }, el("h3", { text: "Have your say" }),
-    el("p", { class: "sub", text: "A neutral draft to start from. Edit it, then confirm how the committee takes public comment before you send it. CivicLens never submits anything." }));
+  const s = el("section", { class: "say", id: "say" }, el("h3", { text: c.public_comment ? "Have your say" : "Questions to ask" }),
+    el("p", { class: "sub", text: c.public_comment ? "A neutral draft to start from. Edit it, then confirm how the committee takes public comment before you send it. CivicLens never submits anything." : "No hearing is listed for this case, so there is no comment to draft. These are questions to ask the City." }));
   const g = el("div", { class: "say-grid" });
   if (c.public_comment) {
     const t = el("textarea", { id: "comment", "aria-label": "Draft public comment" }); t.value = c.public_comment;
@@ -872,8 +872,8 @@ function say(c) {
     const row = el("div", { class: "row" }, copy);
     if (c.match_status === "matched" && c.next_listed_hearing && c.legislation_id) row.append(el("a", { class: "btn", href: "/api/ics?case=" + encodeURIComponent(c.legislation_id), text: "Add hearing to calendar" }));
     g.append(el("div", {}, t, row));
-  } else g.append(el("div"));
-  if ((c.questions_to_ask || []).length) g.append(el("div", {}, el("h4", { text: "Questions to ask" }), el("ol", {}, ...c.questions_to_ask.map(q => el("li", { text: q })))));
+  } else g.style.gridTemplateColumns = "minmax(0,1fr)";
+  if ((c.questions_to_ask || []).length) g.append(el("div", {}, c.public_comment ? el("h4", { text: "Questions to ask" }) : null, el("ol", {}, ...c.questions_to_ask.map(q => el("li", { text: q })))));
   s.append(g);
   return s;
 }
