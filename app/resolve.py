@@ -66,14 +66,16 @@ def classify(query: str) -> tuple[str, str]:
 
 def _future_first(items: list[AgendaItem]) -> list[AgendaItem]:
     now = datetime.now(timezone.utc)
-    def key(i: AgendaItem):
+    def key(i: AgendaItem):  # upcoming meetings soonest first, then past meetings most recent first, undated last
         t = datetime.fromisoformat(i.meeting.starts_at) if i.meeting.starts_at else None
-        return (t is None or t < now, t or now)
+        if t is None:
+            return (2, 0.0)
+        return (0, t.timestamp()) if t >= now else (1, -t.timestamp())
     return sorted(items, key=key)
 
 
 def resolve(query: str, items: list[AgendaItem]) -> dict:
-    """-> {status: matched|ambiguous|not_found, kind, matches: [AgendaItem] (earliest future meeting first)}"""
+    """-> {status: matched|ambiguous|not_found, kind, matches: [AgendaItem] (soonest upcoming, then latest past)}"""
     kind, q = classify(query)
     if kind == "zoning":
         hits = [i for i in items if norm_zoning(i.zoning_case_id) == q]
