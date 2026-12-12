@@ -68,3 +68,13 @@ def test_multi_address_and_clause_cut(parsed):
         r = resolve(q, items)
         assert r["status"] == "matched" and r["matches"][0].legislation_id == "26-O-1702", q
     assert all("From The" not in (i.property_address or "") for i in items)
+
+
+def test_parse_accepts_absolute_legifile_links():
+    """extract_depth=advanced (used for meeting 4351) returns absolute item links; basic returns relative ones."""
+    raw = ("1.[26-C-5103 : A COMMUNICATION SUBMITTING AN APPOINTMENT.](https://atlantacityga.iqm2.com/Citizens/"
+           "Detail_LegiFile.aspx?Frame=&MeetingID=4351&ID=41712&CssClass=) 2.[26-O-1424 : AN ORDINANCE.](Detail_LegiFile.aspx?ID=1)")
+    _, items, ev = parse_meeting("4351", "u", "2026/12/14 01:00 PM Public Safety Committee Regular", raw, "t")
+    assert [i.legislation_id for i in items] == ["26-C-5103", "26-O-1424"]
+    assert ev[1].url == "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&ID=41712&CssClass="
+    assert ev[2].url == "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=1"

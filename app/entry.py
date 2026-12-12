@@ -10,7 +10,7 @@ import re
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-from . import claude, pipeline, tavily_client
+from . import agendas, claude, pipeline, tavily_client
 
 router = APIRouter()
 MAX_IMAGE = 5 * 1024 * 1024
@@ -41,6 +41,9 @@ def build(*, text: str = "", image: bytes | None = None, media_type: str | None 
     card["is_labelled_recreation"] = is_labelled_recreation(extracted)
     card["source_mode"] = source_mode
     card.setdefault("snapshot_as_of", None)
+    snap = agendas.load_snapshot() or {}
+    card["coverage"] = snap.get("coverage")      # e.g. {"loaded": 4, "expected": 5, "label": "4 of 5 committees", ...}
+    card["discovery"] = snap.get("discovery")    # "seeded": Tavily Map found no meeting URLs; seed IDs were extracted
     return {"stages": out["steps"], "extracted": extracted, "card": card}
 
 
