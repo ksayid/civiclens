@@ -1,0 +1,22 @@
+[project]
+name = "civiclens"
+version = "0.1.0"
+description = "Scan the sign. Find the decision. Have your say. (Atlanta Claude x Tavily Build Day)"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.12.0",
+    "tavily-python>=0.8.5",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

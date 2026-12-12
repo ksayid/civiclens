@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicLens</title>
+<style>
+:root { --bg:#f5f4ef; --panel:#fff; --ink:#1c1c1a; --muted:#66645d; --line:#e2dfd6; --accent:#1f5fa8; --soft:#e8f0fa; --warn:#8a5a00; --warnbg:#fff4dc; --err:#a3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141413; --panel:#1e1e1c; --ink:#ecebe6; --muted:#a5a39b; --line:#34332f; --accent:#7fb2ee; --soft:#1d2a3a; --warn:#f0c46b; --warnbg:#3a2f15; --err:#f2867e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
+header { padding:22px 28px 10px; max-width:1100px; margin:0 auto; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+header h1 { margin:0; font-size:26px; letter-spacing:-.01em; } header p { margin:0; color:var(--muted); flex:1; }
+.badge { font:12px ui-monospace,Menlo,monospace; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+.badge.replay { color:var(--warn); background:var(--warnbg); border-color:var(--warn); }
+main { max-width:1100px; margin:0 auto; padding:8px 28px 60px; display:grid; gap:18px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+#drop { border:2px dashed var(--line); border-radius:12px; padding:26px; text-align:center; cursor:pointer; }
+#drop.over { border-color:var(--accent); background:var(--soft); }
+#drop img { max-height:160px; max-width:100%; border-radius:8px; margin-top:10px; }
+.row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+input[type=text] { flex:1; min-width:220px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); font:inherit; }
+button { padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:600 15px inherit; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; } button:disabled { opacity:.5; cursor:wait; }
+.samples { color:var(--muted); font-size:14px; margin-top:10px; } .samples button { padding:5px 10px; font-size:13px; }
+#steps { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:15px; }
+#steps li::before { content:"✓ "; color:var(--accent); font-weight:700; } #steps li.no::before { content:"• "; color:var(--warn); }
+#steps small { color:var(--muted); margin-left:6px; }
+.card h2 { margin:0 0 2px; font-size:24px; } .card .proposal { color:var(--muted); margin:0 0 12px; }
+.ids { font:14px ui-monospace,Menlo,monospace; background:var(--soft); display:inline-block; padding:4px 10px; border-radius:8px; }
+.hearing { margin:16px 0; padding:14px 16px; border-left:4px solid var(--accent); background:var(--soft); border-radius:6px; }
+.hearing b { display:block; font-size:19px; } .hearing .k { font-size:12px; letter-spacing:.04em; color:var(--muted); }
+.card h3 { font-size:15px; margin:18px 0 6px; color:var(--muted); }
+.card ul { margin:0; padding-left:20px; } .card li { margin:4px 0; }
+.cite { font-size:12px; color:var(--accent); margin-left:4px; }
+textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); font:inherit; }
+.ev { border-top:1px solid var(--line); padding:10px 0; font-size:14px; } .ev a { color:var(--accent); font-weight:600; }
+.ev q { display:block; color:var(--muted); margin-top:4px; font-style:normal; } .ev small { color:var(--muted); }
+.note { color:var(--warn); background:var(--warnbg); padding:10px 12px; border-radius:8px; font-size:14px; }
+.err { color:var(--err); }
+.match { display:block; width:100%; text-align:left; margin-top:8px; font-weight:400; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicLens</h1>
+  <p>Scan the sign. Find the decision. Have your say.</p>
+  <span class="badge" id="mode"></span>
+</header>
+<main>
+  <section class="panel">
+    <div id="drop" tabindex="0" role="button" aria-label="Upload a public notice">
+      <strong>Upload a public notice</strong><br><span class="samples">Photo or screenshot · JPEG, PNG, WebP</span>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      <div id="preview"></div>
+    </div>
+    <div class="row">
+      <input id="q" type="text" placeholder="…or enter an Atlanta address or case number (e.g. U-26-19)">
+      <button class="primary" id="go">Find the decision</button>
+    </div>
+    <div class="samples">Try: <button data-q="U-26-19">U-26-19</button> <button data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button> <button data-q="26-O-1700">26-O-1700</button></div>
+  </section>
+  <section class="panel" id="progress" hidden><ul id="steps"></ul></section>
+  <section class="panel card" id="result" hidden></section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+let file = null;
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else e.setAttribute(k, v); } kids.forEach(k => k && e.append(k)); return e; };
+const fmt = iso => iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" : "Not listed";
+
+fetch("/api/status").then(r => r.json()).then(s => {
+  const replay = s.cache_mode === "only";
+  $("mode").textContent = replay ? `Cached source replay · retrieved ${s.snapshot ? s.snapshot.retrieved_at : "?"}` : (s.snapshot ? `Official agendas · retrieved ${s.snapshot.retrieved_at}` : "No agenda snapshot yet");
+  if (replay) $("mode").classList.add("replay");
+});
+
+const drop = $("drop");
+drop.onclick = () => $("file").click();
+drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") $("file").click(); };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); setFile(e.dataTransfer.files[0]); };
+$("file").onchange = e => setFile(e.target.files[0]);
+function setFile(f) { if (!f) return; file = f; $("preview").replaceChildren(el("img", { src: URL.createObjectURL(f), alt: "Uploaded notice" })); }
+
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { file = null; $("preview").replaceChildren(); $("q").value = b.dataset.q; go(); });
+$("go").onclick = go;
+$("q").onkeydown = e => { if (e.key === "Enter") go(); };
+
+async function go() {
+  const fd = new FormData();
+  fd.append("text", $("q").value);
+  if (file) fd.append("file", file);
+  $("go").disabled = true;
+  $("progress").hidden = false; $("steps").replaceChildren(el("li", { class: "no", text: file ? "Reading the notice and checking official agendas…" : "Checking official agendas…" }));
+  $("result").hidden = true;
+  try {
+    const r = await fetch("/api/resolve", { method: "POST", body: fd });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    $("steps").replaceChildren(...data.steps.map(s => el("li", { class: s.ok ? "" : "no" }, s.label, s.detail ? el("small", { text: s.detail }) : null)));
+    render(data.card, data.fields);
+  } catch (e) {
+    $("steps").replaceChildren(el("li", { class: "no err", text: "Error: " + e.message }));
+  } finally { $("go").disabled = false; }
+}
+
+function render(c, fields) {
+  const box = $("result"); box.replaceChildren(); box.hidden = false;
+  if (c.match_status !== "matched") {
+    box.append(el("h2", { text: c.match_status === "ambiguous" ? "Possible matches" : "No matching case found in the loaded agendas" }));
+    if (fields) box.append(el("p", { class: "proposal", text: `Read from the image: ${fields.visible_text}` }));
+    if (c.match_status === "not_found") box.append(el("p", { class: "note", text: "This doesn't mean the case was cancelled, approved or doesn't exist; it isn't on the agendas loaded here." }));
+    (c.possible_matches || []).forEach(m => { const b = el("button", { class: "match", text: `${m.property_address || ""} · ${m.zoning_case_id || ""} ${m.legislation_id} · ${m.meeting.committee}` }); b.onclick = () => { $("q").value = m.legislation_id; file = null; go(); }; box.append(b); });
+    (c.uncertainties || []).forEach(u => box.append(el("p", { class: "note", text: u })));
+    return;
+  }
+  const evIndex = Object.fromEntries(c.evidence.map((e, i) => [e.id, i + 1]));
+  const cites = ids => el("span", { class: "cite", text: ids.map(i => `[${evIndex[i] || "?"}]`).join("") });
+  box.append(el("h2", { text: c.property_address || "Case " + (c.zoning_case_id || c.legislation_id) }));
+  if (c.proposal_summary) box.append(el("p", { class: "proposal", text: c.proposal_summary }));
+  box.append(el("span", { class: "ids", text: `Zoning case ${c.zoning_case_id || "—"}  →  Council legislation ${c.legislation_id || "—"}` }));
+  if (c.documented_status) box.append(el("p", { text: "Status: " + c.documented_status }));
+  const h = c.next_listed_hearing;
+  box.append(el("div", { class: "hearing" }, el("span", { class: "k", text: "NEXT LISTED HEARING" }),
+    el("b", { text: h ? fmt(h.starts_at) : "No future hearing listed in the loaded agendas" }),
+    h ? el("span", { text: `${h.committee}${h.location ? " · " + h.location : ""}` }) : null));
+  const actions = el("div", { class: "row" });
+  if (h) { const a = el("a", { href: "/api/ics?case=" + encodeURIComponent(c.legislation_id) }); a.append(el("button", { class: "primary", text: "Add to calendar" })); actions.append(a); }
+  if (c.public_comment) { const b = el("button", { text: "Copy public comment" }); b.onclick = async () => { try { await navigator.clipboard.writeText($("comment").value); b.textContent = "Copied"; } catch { b.textContent = "Select the text and copy"; } }; actions.append(b); }
+  box.append(actions);
+  if (c.claims.length) { box.append(el("h3", { text: "What the records say" })); const ul = el("ul"); c.claims.forEach(cl => ul.append(el("li", {}, cl.text, cites(cl.evidence_ids)))); box.append(ul); }
+  if (c.questions_to_ask.length) { box.append(el("h3", { text: "Questions to ask" })); const ul = el("ul"); c.questions_to_ask.forEach(q => ul.append(el("li", { text: q }))); box.append(ul); }
+  if (c.public_comment) { box.append(el("h3", { text: "Draft public comment (edit before using; confirm how to submit)" })); const t = el("textarea", { id: "comment" }); t.value = c.public_comment; box.append(t); }
+  if (c.uncertainties.length) { box.append(el("h3", { text: "Limits" })); c.uncertainties.forEach(u => box.append(el("p", { class: "note", text: u }))); }
+  box.append(el("h3", { text: "Evidence" }));
+  c.evidence.forEach((e, i) => box.append(el("div", { class: "ev" }, `[${i + 1}] `, el("a", { href: e.url, target: "_blank", rel: "noopener", text: e.title }),
+    el("small", { text: ` · ${e.kind.replace("_", " ")} · retrieved ${e.retrieved_at}` }), e.quote ? el("q", { text: e.quote }) : null)));
+}
+}
+</script>
+</body>
+</html>
