@@ -81,6 +81,15 @@ mark.hl { color: inherit; background: linear-gradient(100deg, transparent 1%, va
 .raw { position: absolute; background: var(--panel); border-radius: var(--rad); padding: 48px 52px; }
 .raw .tx { font: 400 21px/1.62 'DM Mono', ui-monospace, monospace; letter-spacing: .02em; color: var(--soft); margin-top: 22px; }
 .x45 { font-size: calc(64px * var(--ds)); line-height: 1; }
+.fb { position: absolute; width: 480px; height: 206px; padding: 26px 32px; border-radius: var(--rad); border: var(--rw) solid var(--kb); display: flex; flex-direction: column; gap: 10px; }
+.fb.k1 { background: var(--k1); color: var(--k1i); --hi: var(--k1i); --em: var(--k1i); --soft: var(--k1i); }
+.fb.k2 { background: var(--k2); color: var(--k2i); --hi: var(--k2i); --em: var(--k2i); --soft: var(--k2i); }
+.fb.kw { background: var(--bg); color: var(--ink); border: var(--rw) solid var(--ink); }
+.fb.out { height: auto; padding: 20px 32px; background: var(--bg); border: var(--rw) dashed var(--ink); }
+.x6 { font-size: calc(44px * var(--ds)); line-height: 1.05; }
+.bt.sm { font-size: calc(25px * var(--bs)); line-height: 1.3; }
+.flow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; pointer-events: none; color: var(--ink); z-index: 4; }
+.flow path { fill: none; stroke: currentColor; stroke-width: 4; }
 .shot { position: absolute; border: var(--rw) solid var(--rule); border-radius: var(--prad); overflow: hidden; background: #fff; }
 .shot img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
 .chips { display: flex; gap: 14px; margin-top: 40px; }
@@ -188,31 +197,37 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage" aria-label="CivicLens pitch deck">
 
-<!-- 1 · 0:00 — what it is -->
-<section class="slide s-title active" aria-label="Title">
-  <h1 class="abs d x1 reveal" style="left:112px;top:250px;--i:0">CivicLens</h1>
-  <p class="abs d x5 reveal" style="left:120px;top:580px;width:1000px;--i:1">Scan the sign.<br><em>Find the decision.</em><br>Have your say.</p>
-  <div class="abs photo reveal" style="left:1240px;top:150px;width:560px;height:700px;--i:2"><img src="assets/u-sign-fence-dezeen.jpg" data-fb="../demo/samples/dezeen_col_8.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="City of Atlanta 'U — Special Use Permit' notice sign on a fence"></div>
-  <div class="chrome"><span class="lab">Photo: Aaron Coury / Matchstic, via Dezeen</span><span class="lab">01</span></div>
-</section>
-
-<!-- 2 · 0:10 — the problem: a real sign with one date -->
-<section class="slide" aria-label="The problem">
+<!-- 1 · 0:00 — the problem: a real sign -->
+<section class="slide active" aria-label="The problem">
   <div class="abs photo reveal" style="left:120px;top:120px;width:616px;height:840px;--i:0"><img src="assets/z-26-21_sign_crop_1400.jpg" data-fb="../demo/samples/z-26-21_sign_crop_1400.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="A real posted Z zoning sign, filled in by hand: hearing May 7, 2026, application Z-26-21"></div>
-  <h2 class="abs d x2 reveal" style="left:860px;top:300px;width:940px;--i:1">The sign has <em>one</em> date.</h2>
+  <h2 class="abs d x2 reveal" style="left:860px;top:260px;width:940px;--i:1">The sign has <em>one</em> date.</h2>
+  <p class="abs bt reveal" style="left:864px;top:640px;width:900px;color:var(--soft);--i:2">The rest is public, but scattered across agendas, City websites and PDFs.</p>
   <svg class="mk" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M520 210 C620 196 684 226 678 262 C671 300 600 314 540 310 C470 305 440 282 450 250 C460 222 520 205 610 208"/></svg>
-  <div class="chrome"><span class="lab">Photo: DorMiya Vance / WABE</span><span class="lab">02</span></div>
+  <div class="chrome"><span class="lab">Photo: DorMiya Vance / WABE</span><span class="lab">01</span></div>
 </section>
 
-<!-- 3 · 0:25 — live: the sign, checked against the record -->
+<!-- 2 · 0:16 — what CivicLens is: three questions, three ways in -->
+<section class="slide s-title" aria-label="CivicLens">
+  <h1 class="abs d x1 reveal" style="left:112px;top:230px;font-size:200px;--i:0">CivicLens</h1>
+  <p class="abs d x5 reveal" style="left:120px;top:470px;width:820px;--i:1">Understand what's changing around you, <em>and have your say.</em></p>
+  <p class="abs bt reveal" style="left:120px;top:660px;width:820px;--i:2">Start from a photo, a case number or an address.</p>
+  <div class="abs" style="left:1040px;top:240px;width:760px">
+    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;--i:2"><span class="lab">Around me</span><span class="d x5">What's happening near me?</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;--i:3"><span class="lab">Decided</span><span class="d x5">What's already been decided?</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;border-bottom:var(--rw) solid var(--rule);--i:4"><span class="lab">Get involved</span><span class="d x5">Where can I still have a say?</span></div>
+  </div>
+  <div class="chrome"><span class="lab">Atlanta · City Hall Decoded</span><span class="lab">02</span></div>
+</section>
+
+<!-- 3 · 0:22 — demo: the sign, checked against the record -->
 <section class="slide" aria-label="The sign, checked against the record">
   <h2 class="abs d x2 reveal" style="left:116px;top:130px;--i:0">The sign vs. <em>the record.</em></h2>
   <div class="shot reveal" style="left:120px;top:300px;width:940px;--i:1"><img src="assets/app-sign-vs-record.jpg" alt="On the sign: Z-26-21, hearing May 7 handwritten. In the official record: 26-O-1218, 3012 Arden Road NW, adopted 13 to 0 on June 1 2026"></div>
-  <p class="abs bt reveal" style="left:1160px;top:380px;width:640px;color:var(--soft);--i:2">The number is handwritten, so it has to match the record twice: the case number and the zoning change written on the sign.</p>
+  <p class="abs bt reveal" style="left:1160px;top:380px;width:640px;color:var(--soft);--i:2">Claude reads the sign. Tavily finds the record. The handwritten number has to match twice: the case number and the zoning change.</p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">03</span></div>
 </section>
 
-<!-- 4 · 0:35 — the record kept going -->
+<!-- 4 · 0:40 — what's already been decided -->
 <section class="slide" aria-label="Adopted June 1">
   <h2 class="abs d x2 reveal" style="left:116px;top:140px;--i:0">Adopted<br><em>June 1.</em></h2>
   <div class="shot reveal" style="left:120px;top:450px;width:470px;--i:1"><img src="assets/app-decided-ticket.jpg" alt="Latest recorded action: adopted 13 to 0, Monday June 1 2026, Atlanta City Council"></div>
@@ -221,24 +236,24 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">04</span></div>
 </section>
 
-<!-- 5 · 0:48 — one that's still open -->
+<!-- 5 · 0:51 — where you can still have a say -->
 <section class="slide" aria-label="Still open">
   <h2 class="abs d x2 reveal" style="left:116px;top:140px;--i:0">Still <em>open.</em></h2>
   <div class="shot reveal" style="left:120px;top:380px;width:1060px;--i:1"><img src="assets/app-hero-head.jpg" alt="222 Kirkwood Road NE, U-26-19 to 26-O-1700, listed on upcoming committee agenda"></div>
-  <p class="abs bt reveal" style="left:120px;top:810px;width:1060px;color:var(--soft);--i:2">Every claim quotes the official agenda.</p>
+  <p class="abs bt reveal" style="left:120px;top:810px;width:1060px;color:var(--soft);--i:2">Read the source. Add the hearing to your calendar.</p>
   <div class="shot reveal" style="left:1340px;top:140px;width:460px;--i:2"><img src="assets/app-hero-ticket.jpg" alt="Next listed hearing: Monday Dec 14, 11:00 AM, Zoning Committee, Add to calendar"></div>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">05</span></div>
 </section>
 
-<!-- 6 · 1:02 — have your say -->
+<!-- 6 · 1:05 — have your say -->
 <section class="slide" aria-label="Have your say">
   <h2 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">It asks. <em>It doesn't pick a side.</em></h2>
   <div class="shot reveal" style="left:260px;top:270px;width:1400px;--i:1"><img src="assets/app-hero-say.jpg" alt="Have your say: a neutral draft comment, questions to ask, copy and calendar buttons"></div>
 </section>
 
-<!-- 7 · 1:10 — optional: start from an address (today's venue) -->
-<section class="slide" aria-label="Around this building">
-  <h2 class="abs d x3 reveal" style="left:116px;top:120px;--i:0">Or start from <em>right here.</em></h2>
+<!-- 7 · 1:11 — what's happening around me (today's venue) -->
+<section class="slide" aria-label="No sign needed">
+  <h2 class="abs d x3 reveal" style="left:116px;top:120px;--i:0">No sign <em>needed.</em></h2>
   <div class="shot reveal" style="left:120px;top:280px;width:1200px;--i:1"><img src="assets/app-venue-head.jpg" alt="Around 90 Broad Street SW within half a mile since 2017: 0 on upcoming agendas, 14 rezonings, 13 special use permits"></div>
   <div class="shot reveal" style="left:120px;top:600px;width:1200px;--i:2"><img src="assets/app-venue-news.jpg" alt="Local coverage found with Tavily Search: Urbanize Atlanta on a third new Centennial Yards hotel in the former Gulch, linked to case U-24-042"></div>
   <p class="abs d x1 reveal" style="left:1420px;top:300px;--i:3">27</p>
@@ -246,38 +261,44 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">07</span></div>
 </section>
 
-<!-- 8 · 1:20 — how it works -->
+<!-- 8 · 1:28 — how it works: the flow -->
 <section class="slide" aria-label="How it works">
-  <h2 class="abs d x2 reveal" style="left:116px;top:290px;--i:0">Claude <em>reads.</em><br>Tavily <em>finds.</em></h2>
-  <div class="abs" style="left:1080px;top:200px;width:720px">
-    <p class="lab reveal" style="margin-bottom:14px;--i:1">Claude</p>
-    <div class="row reveal" style="grid-template-columns:1fr;padding:20px 0;--i:1"><span class="bt">Reads the sign, then checks the reading against the record</span></div>
-    <div class="row reveal" style="grid-template-columns:1fr;padding:20px 0;--i:1"><span class="bt">Writes the card and the comment</span></div>
-    <p class="lab reveal" style="margin:56px 0 14px;--i:2">Tavily</p>
-    <div class="row reveal" style="grid-template-columns:1fr;padding:20px 0;--i:2"><span class="bt">Search finds the case on the council's site</span></div>
-    <div class="row reveal" style="grid-template-columns:1fr;padding:20px 0;border-bottom:var(--rw) solid var(--rule);--i:2"><span class="bt">Extract reads the agendas, case history and City PDFs</span></div>
-  </div>
-  <p class="abs d x5 reveal" style="left:120px;top:800px;width:1600px;--i:3"><em>Exact ID match, not a guess.</em></p>
+  <h2 class="abs d x4 reveal" style="left:116px;top:120px;--i:0">Claude reads. Tavily finds. <em>Code checks.</em></h2>
+  <div class="fb k1 reveal" style="left:120px;top:270px;--i:1"><span class="lab">Claude + City GIS</span><span class="d x6">Read the input</span><span class="bt sm">Photo, case number or address</span></div>
+  <div class="fb k2 reveal" style="left:720px;top:270px;--i:2"><span class="lab">Tavily Search</span><span class="d x6">Find the records</span><span class="bt sm">Council site · local news</span></div>
+  <div class="fb k2 reveal" style="left:1320px;top:270px;--i:3"><span class="lab">Tavily Extract</span><span class="d x6">Read the records</span><span class="bt sm">Agendas · case history · final-action PDFs</span></div>
+  <div class="fb kw reveal" style="left:1320px;top:540px;--i:4"><span class="lab">Our code</span><span class="d x6">Pin down the facts</span><span class="bt sm">Case identity · hearing · votes</span></div>
+  <div class="fb k1 reveal" style="left:720px;top:540px;--i:5"><span class="lab">Claude Opus 5.5</span><span class="d x6">Explain it</span><span class="bt sm">Summary · digest · questions · comment</span></div>
+  <div class="fb kw reveal" style="left:120px;top:540px;--i:6"><span class="lab">Our code</span><span class="d x6">Check it</span><span class="bt sm">Known sources · verbatim quotes · our URLs</span></div>
+  <div class="fb out reveal" style="left:120px;top:800px;--i:7"><span class="d x6">Action card · Neighborhood digest</span></div>
+  <svg class="flow" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+    <path d="M606 370 H710" marker-end="url(#ah)"/><path d="M1206 370 H1310" marker-end="url(#ah)"/>
+    <path d="M1560 476 V530" marker-end="url(#ah)"/>
+    <path d="M1314 640 H1210" marker-end="url(#ah)"/><path d="M714 640 H610" marker-end="url(#ah)"/>
+    <path d="M360 746 V790" marker-end="url(#ah)"/>
+  </svg>
+  <p class="abs d x5 reveal" style="left:720px;top:800px;width:1080px;--i:8"><em>Without Tavily, we could read the sign, but not what happened after it was posted.</em></p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">08</span></div>
 </section>
 
-<!-- 9 · 1:40 — what didn't work (true as of the current app) -->
-<section class="slide" aria-label="What didn't work">
-  <h2 class="abs d x3 reveal" style="left:116px;top:140px;--i:0">What didn't <em>work</em></h2>
-  <div class="kc k1 reveal" style="left:120px;top:330px;width:540px;height:600px;--i:1"><span class="lab">Tavily Map</span><div><p class="d x5">Found nothing on the council calendar</p><p class="bt" style="margin-top:20px;font-size:28px">So Extract reads the meeting pages directly.</p></div></div>
-  <div class="kc k2 reveal" style="left:690px;top:330px;width:540px;height:600px;--i:2"><span class="lab">The photo</span><div><p class="d x5">No real sign for an open case</p><p class="bt" style="margin-top:20px;font-size:28px">The one real sign we found was out of date. It became the demo.</p></div></div>
-  <div class="kc k1 reveal" style="left:1260px;top:330px;width:540px;height:600px;--i:3"><span class="lab">Our own bug</span><div><p class="d x5">Redaction hid the NPU and district</p><p class="bt" style="margin-top:20px;font-size:28px">Fixed: owner names stay hidden, the rest shows.</p></div></div>
-  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">09</span></div>
-</section>
-
-<!-- 10 · 1:55 — close -->
+<!-- 9 · 1:45 — close -->
 <section class="slide closer" aria-label="Close">
-  <h2 class="abs d x3 reveal" style="left:116px;top:170px;width:1190px;line-height:1.02;--i:0">A photo, a case number or an address gets you <em>the decision, the hearing, and a comment to start from.</em></h2>
-  <p class="abs bt reveal" style="left:120px;top:830px;--i:1">Next: alcohol license and variance signs.</p>
+  <h2 class="abs d x3 reveal" style="left:116px;top:190px;width:1200px;line-height:1.02;--i:0">Understand what's changing.<br><em>Have your say.</em></h2>
+  <p class="abs bt reveal" style="left:120px;top:460px;width:1100px;--i:1">For residents and local business owners.</p>
   <div class="abs qrbox reveal" style="left:1360px;top:170px;--i:2"><div id="qr" role="img" aria-label="QR code">QR loads here</div></div>
   <p class="abs" id="qrText" style="left:1360px;top:620px;width:436px;font:400 19px 'DM Mono',monospace;overflow-wrap:anywhere"></p>
   <p class="abs d x4 reveal" style="left:1358px;top:800px;--i:3"><em>Thank you.</em></p>
-  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">10</span></div>
+  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">09</span></div>
+</section>
+
+<!-- 10 · backup for questions: what didn't work -->
+<section class="slide" aria-label="What didn't work (backup)">
+  <h2 class="abs d x3 reveal" style="left:116px;top:140px;--i:0">What didn't <em>work</em></h2>
+  <div class="kc k1 reveal" style="left:120px;top:330px;width:540px;height:600px;--i:1"><span class="lab">Tavily Map</span><div><p class="d x5">Found nothing on the council calendar</p><p class="bt" style="margin-top:20px;font-size:28px">So Extract reads the known meeting pages, and Search finds cases beyond them.</p></div></div>
+  <div class="kc k2 reveal" style="left:690px;top:330px;width:540px;height:600px;--i:2"><span class="lab">The photo</span><div><p class="d x5">No real sign for an open case</p><p class="bt" style="margin-top:20px;font-size:28px">The one real sign we found was out of date. It became the demo.</p></div></div>
+  <div class="kc k1 reveal" style="left:1260px;top:330px;width:540px;height:600px;--i:3"><span class="lab">Our own bug</span><div><p class="d x5">Redaction hid the NPU and district</p><p class="bt" style="margin-top:20px;font-size:28px">Fixed: owner names stay hidden, the rest shows.</p></div></div>
+  <div class="chrome"><span class="lab">Backup · for questions</span><span class="lab">10</span></div>
 </section>
 
 </main>
@@ -296,114 +317,137 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 [
  {
   "t": "0:00",
-  "h": "Title",
-  "say": "This is CivicLens. You take a photo of a zoning sign in Atlanta, or type a case number or an address, and it tells you what's being proposed, where the case stands now, and drafts your public comment.",
-  "check": [
-   {
-    "todo": true,
-    "x": "About 311 words without the optional slide 7 line (about 2:05 spoken); 354 with it. If you run over, cut slide 7 first, then trim 0:10."
-   }
-  ]
- },
- {
-  "t": "0:10",
   "h": "The problem: a real sign",
-  "say": "So, say I'm walking down my street and I see a zoning sign. What is it? Where does it stand? Can I still say something? This one is real, in Buckhead. WABE published this photo in September. The sign has one date, May 7th.",
-  "check": [
-   {
-    "x": "Real photo: DorMiya Vance / WABE, published Sep 17 2026 (New Hope AME Church, Arden Rd NW); byte-identical to WABE's original per SAMPLE_SOURCES.md. Only the publication date is verified, not when it was taken, so say 'published'. Keep the credit on screen."
-   }
-  ]
- },
- {
-  "t": "0:25",
-  "h": "Live: the sign vs. the record",
-  "say": "So I upload it. The number is handwritten, so CivicLens doesn't just trust the read. It checks the zoning change written on the sign against the council's record too. Both match: Z-26-21.",
-  "check": [
-   {
-    "x": "In the app: click 'Try this sign →' on the featured WABE photo. It goes straight to the card (replayed, generated 2:51 PM). The match rule (commit cd1092a): one well-formed reading must match a record AND the sign's handwritten change 'From R-3 to R-3/LBS' must match the same record; otherwise the app asks."
-   },
-   {
-    "todo": true,
-    "x": "Record with RESULT_CACHE=only TAVILY_CACHE=only so nothing waits on a live call. This slide is the fallback if the demo stalls."
-   }
-  ]
- },
- {
-  "t": "0:35",
-  "h": "Adopted June 1",
-  "say": "And here's the record. The Zoning Committee voted 5 to 0 in May, and City Council adopted it 13 to 0 on June 1st. So when WABE published that photo in September, the case had been decided for three months.",
-  "check": [
-   {
-    "x": "From the app's verbatim legislative history for 26-O-1218: Zoning Committee FAVORABLE [5 TO 0] May 27; City Council ADOPTED [13 TO 0] Jun 1 2026."
-   }
-  ]
- },
- {
-  "t": "0:48",
-  "h": "Still open: U-26-19",
-  "say": "So here's one that's still open. U-26-19 is council legislation 26-O-1700, a special use permit for a personal care home at 222 Kirkwood Road. Zoning Committee, Monday, 11 AM. Every claim quotes the official agenda, and here's the calendar event.",
+  "say": "So, say I'm walking down the street and I see this zoning sign. What's being proposed? Has it already been decided? Can I still have a say? That information is public, but it's scattered across government websites, agendas and PDFs.",
   "check": [
    {
     "todo": true,
-    "x": "Prewarm before recording (uv run python -m scripts.prewarm). In my run on port 8000 the U-26-19 card was generated live and took 28 seconds; the WABE and address results replayed instantly."
+    "x": "About 290 words, about 1:57 at 150 words a minute plus clicks. Aim for 1:50–2:00. If you run over, shorten slide 7's last sentence first."
    },
    {
-    "x": "Click the 'U-26-19' chip under TRY, or type it."
+    "x": "Photo: DorMiya Vance / WABE, published Sep 17 2026. Only the publication date is verified, so say 'published'."
    }
   ]
  },
  {
-  "t": "1:02",
+  "t": "0:16",
+  "h": "CivicLens: three questions, three ways in",
+  "say": "So we built CivicLens. You can start from a photo, a case number or an address.",
+  "check": [
+   {
+    "x": "Core message if you remember nothing else: CivicLens helps people understand what's happening in their community, what's already been decided, and where they can still have a say."
+   }
+  ]
+ },
+ {
+  "t": "0:22",
+  "h": "Demo: the sign vs. the record",
+  "say": "This is a real sign from a WABE article published in September. The date on it is May 7th. Claude reads the sign, and Tavily finds the government records. Since the number is handwritten, we also cross-check the zoning change against the record.",
+  "check": [
+   {
+    "x": "In the app: click 'Try this sign →'. It replays from the saved result."
+   },
+   {
+    "todo": true,
+    "x": "Start the server fully offline: RESULT_CACHE=only TAVILY_CACHE=only GIS_CACHE=only uv run uvicorn app.server:app --port 8000. Test all three buttons first: a cache miss fails instead of making something up."
+   }
+  ]
+ },
+ {
+  "t": "0:40",
+  "h": "What's already been decided",
+  "say": "It turns out City Council adopted this 13 to 0 on June 1st. By the time the article came out, it had been decided for three months.",
+  "check": [
+   {
+    "x": "From the app's verbatim legislative history for 26-O-1218: Zoning Committee favorable 5–0 on May 27; City Council adopted 13–0 on Jun 1 2026."
+   }
+  ]
+ },
+ {
+  "t": "0:51",
+  "h": "Where you can still have a say",
+  "say": "Now here's a case that's coming up: a proposed personal care home on Kirkwood Road, on Monday's Zoning Committee agenda at 11 AM. I can read the original source and add the meeting to my calendar.",
+  "check": [
+   {
+    "x": "In the app: click the 'U-26-19' button under Try."
+   },
+   {
+    "todo": true,
+    "x": "Prewarm first (uv run python -m scripts.prewarm). Earlier the U-26-19 card took 28 seconds when it wasn't cached."
+   }
+  ]
+ },
+ {
+  "t": "1:05",
   "h": "Have your say",
-  "say": "And here's a drafted comment that cites the legislation number. It asks questions. It doesn't pick a side for me.",
+  "say": "And I can draft a public comment that asks questions without taking a position for me.",
   "check": [
    {
-    "x": "The draft and the five questions on the slide are the app's real output for U-26-19."
+    "x": "Say 'the next documented committee consideration', not 'when public comment closes'; the app doesn't know comment deadlines."
    }
   ]
  },
  {
-  "t": "1:10",
-  "h": "Optional: start from right here",
-  "say": "You can also start from an address. Here's this building, 90 Broad Street. 27 zoning cases within half a mile since 2017, from the City's own records, and Tavily Search found the local news, like a new hotel planned for the former Gulch.",
+  "t": "1:11",
+  "h": "No sign needed: around this building",
+  "say": "But you shouldn't need to stumble across a sign to know what's happening around you. If I search the building we're in right now, I see 27 zoning cases within half a mile since 2017, plus the decisions and local news coverage.",
   "check": [
    {
-    "x": "Optional. Cut this slide and line first if you're over time. In the app: click 'Near today's venue · 90 Broad St SW', the first chip under TRY (prewarmed, replays). Data: 27 cases (14 rezonings, 13 special use permits), none on upcoming agendas; coverage is Urbanize Atlanta on Centennial Yards' third hotel, linked to U-24-042."
+    "x": "In the app: click 'Near today's venue · 90 Broad St SW', the first button under Try (prewarmed). Data: 27 cases (14 rezonings, 13 special use permits), none on upcoming agendas; local coverage from Tavily Search (Urbanize Atlanta on Centennial Yards' third hotel, U-24-042)."
    }
   ]
  },
  {
-  "t": "1:20",
+  "t": "1:28",
   "h": "How it works",
-  "say": "So, how does it work? Claude does the reading: the sign, the summary and the comment. Tavily does the finding, with Search and Extract. The match is an exact ID, not a guess.",
+  "say": "So, how does it work? We combine Atlanta's GIS data with Tavily Search to find records and local reporting, and Tavily Extract to read agendas, legislative histories and final decisions. Our code pins down the facts, and Claude Opus 5.5 makes them understandable.",
   "check": [
    {
-    "x": "Matches the code: Search on the council site (app/discovery.py), Extract for agendas and legislative history (app/agendas.py, app/history.py). Map is named on slide 9 because it found nothing."
-   }
-  ]
- },
- {
-  "t": "1:40",
-  "h": "What didn't work",
-  "say": "What didn't work? Tavily Map came up empty, so we point Extract at the meeting pages. And the only real sign we found was already out of date, so that became the demo.",
-  "check": [
-   {
-    "todo": true,
-    "x": "All three are true in the repo history (Map 0 URLs in the app's own trace; recreations taken off the page; commit 4ec5a7a fixed the redaction that hid NPU/district). Keep the two you want to say; the third card is optional."
+    "x": "If asked for more: Tavily Search finds candidate sources; Extract retrieves the actual official records. We don't treat search snippets as evidence of government decisions."
    },
    {
-    "x": "Alternative learning (commit a64db4f): a case can be re-filed under a new number. Z-25-67 came back and was adopted as 26-O-1173, so the app now follows every filing of a case."
+    "x": "Say 'we check citations and quotations against the retrieved records', not 'every claim is verified'. Say 'we constrain critical facts to official records and show what we couldn't verify', not 'we never hallucinate'."
    }
   ]
  },
  {
-  "t": "1:55",
+  "t": "1:45",
   "h": "Close",
-  "say": "So today, a photo, a case number or an address gets you the decision, the hearing, and a comment to start from. Next is alcohol license and variance signs. Thank you!",
+  "say": "Whether you're a resident or a local business owner, we want to help you understand what's changing in your community, and have your say. Thank you!",
   "check": [
    {
-    "x": "The deck is public (anyone with the link), so the QR opens it for everyone. To retarget it, change QR_URL near the bottom of the file."
+    "x": "The deck is public; the QR opens it for anyone."
+   }
+  ]
+ },
+ {
+  "t": "Q&A",
+  "h": "Backup: what didn't work + judges' questions",
+  "say": "What didn't work? We tried Tavily Map to discover the council's meeting pages automatically, but it returned no URLs. So we read the known meeting pages with Tavily Extract, and use Tavily Search to find cases beyond them.",
+  "check": [
+   {
+    "x": "Why not just ChatGPT or Claude? A general assistant can explain a zoning document. CivicLens connects the physical notice to its legislative record, pulls its history, checks for an upcoming hearing, and gives you a way to take part. The City's map data also surfaces cases you didn't know existed."
+   },
+   {
+    "x": "Why Tavily? The records change and are scattered. Search finds them; Extract lets us work from the government documents themselves instead of the model's memory or search snippets."
+   },
+   {
+    "x": "Hallucinations? Claude doesn't decide case identity, hearing dates or vote outcomes; those come from the official records. Claims must cite known sources and their quotes must appear in the records. If we can't identify a case, we ask instead of guessing."
+   },
+   {
+    "x": "Unreadable sign? We try to confirm a reading with a second printed field (the zoning change or the address). No unique match: we ask the user to type the number."
+   },
+   {
+    "x": "Small business owner? Search your shop's address: what's been proposed or approved nearby, land-use changes, what's still pending. Say 'understand nearby development', not 'stay compliant'."
+   },
+   {
+    "x": "Is it live? We're replaying real, timestamped retrieval results to avoid network delays on stage. The app does live retrievals too, and it labels saved results versus new ones."
+   },
+   {
+    "x": "What's next? Variance hearings, alcohol-license notices and other Atlanta notices; then a general government-record layer for other cities; then neighborhood alerts when a case is filed, scheduled or decided nearby (a natural fit for Tavily's monitoring)."
+   },
+   {
+    "x": "Coverage: say 'we retrieve the official agendas and discover more cases on demand', not 'we monitor all Atlanta hearings in real time'. Say 'Search and Extract power the workflow; we also tried Map', not 'we use three Tavily capabilities'."
    }
   ]
  }
@@ -418,7 +462,7 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
    =========================================== */
 const QR_URL = 'https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi';
 const LOOKS = [['notice', 'Notice'], ['soft', 'Soft Editorial'], ['forest', 'Editorial Forest'], ['cobalt', 'Cobalt Grid']];
-const STORE_KEY = 'civiclens-deck-edits-v4', LOOK_KEY = 'civiclens-deck-look-v3';
+const STORE_KEY = 'civiclens-deck-edits-v5', LOOK_KEY = 'civiclens-deck-look-v3';
 
 const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => { t.style.display = 'none'; }, 2200); };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
