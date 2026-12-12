@@ -3,6 +3,20 @@
  "how_found": "Google Images, query: City of Atlanta rezoning sign \"Zoning Review Board\" public hearing sign",
  "samples": [
   {
+   "file": "z-26-21_sign_crop_1400.jpg",
+   "kind": "real_photo",
+   "featured": true,
+   "shows": "A real City of Atlanta 'Z / Zoning Application' sign: application Z-26-21, change from R-3 to R-3/LBS, hearing May 7, 2026 (New Hope AME Church, Buckhead)",
+   "page": "https://www.wabe.org/157-years-later-one-of-buckheads-last-black-communities-finally-recognized-as-a-historical-landmark/",
+   "page_title": "157 years later, one of Buckhead's last Black communities finally recognized as a historical landmark",
+   "publisher": "WABE",
+   "published": "2026-09",
+   "credit": "Photo: DorMiya Vance / WABE",
+   "credit_line": "Photo: DorMiya Vance / WABE",
+   "sha256": "006b2b02f90357ba6964354667d4d8c8ed1df3cdf67eadb01106e57a582b4e09",
+   "verified": "Crop (1026x1400) of the WABE article photo wabe_9925.jpg; provenance in ~/claude-build-day/sign-samples/README.md"
+  },
+  {
    "file": "carey-park-Z-sign-2018-saportareport.jpg",
    "kind": "real_photo",
    "shows": "A real City of Atlanta 'Z / Zoning Application' notice staked in a Carey Park front yard (NW Atlanta), beside a 'We Buy Houses' sign",

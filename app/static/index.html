@@ -74,7 +74,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .strip-head small { color:var(--faint); font-size:13px; }
 .gallery { display:flex; gap:14px; overflow-x:auto; padding:4px 6px 12px 2px; scroll-snap-type:x proximity; }
 .gallery figure { margin:0; flex:none; display:flex; flex-direction:column; gap:6px; scroll-snap-align:start; }
-.gallery button { padding:0; border:2px solid var(--ink); border-radius:3px; overflow:hidden; background:var(--card); transition:transform .15s var(--ease), box-shadow .15s var(--ease); }
+.gallery button { align-self:flex-start; padding:0; border:2px solid var(--ink); border-radius:3px; overflow:hidden; background:var(--card); transition:transform .15s var(--ease), box-shadow .15s var(--ease); }
 .gallery button:hover { transform:translate(-2px,-2px); box-shadow:var(--sh-s); }
 .gallery img { height:110px; display:block; }
 .gallery figcaption { font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center; min-height:18px; }
@@ -154,6 +154,22 @@ mark { background:var(--amber-soft); color:var(--ink); padding:0 2px; border-rad
 .status::before { content:""; width:8px; height:8px; border-radius:99px; background:var(--blue); }
 .status.past { border-color:var(--amber); background:var(--amber-soft); color:var(--amber-ink); }
 .status.past::before { background:var(--amber-ink); }
+.status.done { border-color:var(--ink); background:var(--ink); color:#fff; }
+.status.done::before { background:var(--amber); }
+.verdict { font:clamp(40px,4vw,52px)/.9 var(--slab); text-transform:uppercase; color:var(--blue); margin:12px 0 6px; overflow-wrap:anywhere; }
+.verdict-full { font:600 15px/1.35 var(--narrow); }
+.vdate { font:700 22px/1.2 var(--narrow); margin-top:10px; }
+.credit { display:block; margin-top:6px; font:12px/1.35 var(--mono); color:var(--muted); }
+.credit a { color:var(--muted); }
+.tl { list-style:none; margin:0; padding:0 0 0 22px; position:relative; max-width:72ch; }
+.tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--ink); }
+.tl li { position:relative; padding:4px 0 14px; }
+.tl li::before { content:""; position:absolute; left:-21px; top:9px; width:12px; height:12px; border-radius:99px; background:var(--card); border:2px solid var(--ink); }
+.tl li.tl-rec::before { background:var(--blue); border-color:var(--blue); }
+.tl li.tl-last::before { background:var(--amber); border-color:var(--ink); }
+.tl .when2 { font:500 13px var(--mono); color:var(--muted); }
+.tl b { font:700 17px/1.3 var(--narrow); display:block; }
+.tl .act { font-size:15.5px; }
 
 .ticket .card { background:var(--card); border:2px solid var(--ink); box-shadow:var(--sh); border-radius:4px; padding:20px 20px 18px; }
 .when { display:flex; align-items:flex-end; gap:14px; margin:10px 0 4px; }
@@ -188,6 +204,7 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
 .ask details { margin-top:12px; font-size:13.5px; color:var(--muted); }
 .ask details summary { cursor:pointer; font:600 14px var(--narrow); color:var(--blue); }
 .ask .try { margin-top:12px; }
+.ask .try button { font:600 15px var(--body); letter-spacing:.02em; }  /* body font tells 1 from l in candidate readings */
 
 .pms { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
 .pm { text-align:left; background:var(--card); border:2px solid var(--ink); border-radius:4px; padding:14px; display:flex; flex-direction:column; gap:6px; transition:transform .15s var(--ease), box-shadow .15s var(--ease); }
@@ -311,7 +328,7 @@ const shortCommittee = c => (c || "").replace(/ Committee$/, "").replace("Commun
 const SIGN_TYPES = { Z: "Rezoning", U: "Special Use Permit", V: "Variance", T: "Tree Appeal" };
 const typeOf = c => SIGN_TYPES[c.sign_type] || (/^[UZ]-\d/i.test(c.zoning_case_id || "") ? SIGN_TYPES[c.zoning_case_id[0].toUpperCase()] : null);
 
-let file = null, fileURL = null, submittedURL = null, submittedText = "", status = null, timer = null;
+let file = null, fileURL = null, fileMeta = null, submittedURL = null, submittedMeta = null, submittedText = "", status = null, timer = null;
 
 /* ---------- header: what is loaded ---------- */
 fetch("/api/status").then(r => r.json()).then(s => {
@@ -356,14 +373,14 @@ window.addEventListener("paste", e => {
   const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/"));
   if (f) { setFile(f); go(); }
 });
-function setFile(f) {
-  if (!f) return; file = f; fileURL = URL.createObjectURL(f);
+function setFile(f, meta = null) {
+  if (!f) return; file = f; fileURL = URL.createObjectURL(f); fileMeta = meta;
   const rm = el("button", { type: "button", class: "linkbtn", text: "Remove" }); rm.onclick = clearFile;
   $("preview").replaceChildren(el("img", { src: fileURL, alt: "Selected notice" }), el("div", {}, el("div", { class: "name", text: f.name }), rm));
   $("preview").hidden = false;
 }
-function clearFile() { file = null; $("preview").replaceChildren(); $("preview").hidden = true; $("file").value = ""; }
-function runText(t) { clearFile(); $("q").value = t; go(); }
+function clearFile() { file = null; fileMeta = null; $("preview").replaceChildren(); $("preview").hidden = true; $("file").value = ""; }
+function runText(t, carry = null) { clearFile(); $("q").value = t; go(carry); }
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => runText(b.dataset.q));
 $("go").onclick = () => go();
@@ -377,13 +394,14 @@ Promise.all([
   const meta = Object.fromEntries((src.samples || []).map(x => [x.file, x]));
   const real = list.filter(n => (meta[n] || {}).kind !== "recreation" && !/recreat/i.test(n));  // recreated notices are not shown
   if (!real.length) return;
-  real.forEach(name => {
+  const feat = n => (meta[n] || {}).featured ? 0 : 1;
+  real.sort((a, b) => feat(a) - feat(b)).forEach(name => {
     const m = meta[name] || {};
     const b = el("button", { type: "button", title: m.shows || name, "aria-label": "Try sample: " + (m.shows || name) });
     b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: "", loading: "lazy" }));
-    b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
+    b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type }), m); go(); };
     const cap = el("figcaption");
-    if (safeUrl(m.page)) cap.append(el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.credit || m.publisher || "", text: (m.publisher || "Source") + " ↗" }));
+    if (safeUrl(m.page)) cap.append(el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.credit || m.publisher || "", text: (m.credit_line || m.publisher || "Source") + " ↗" }));
     $("gallery").append(el("figure", {}, b, cap));
   });
   $("samplesWrap").hidden = false;
@@ -391,11 +409,11 @@ Promise.all([
 
 /* ---------- run ---------- */
 const PLAN = ["Read the notice", "Load official agendas", "Match the case", "Check the hearing", "Search for context", "Write the cited card"];
-async function go() {
+async function go(carry = null) {  // carry: photo + vision fields kept for display after the user confirms a reading
   const text = $("q").value;
   if (!file && !text.trim()) { $("q").focus(); return; }
   const fd = new FormData(); fd.append("text", text); if (file) fd.append("file", file);
-  submittedURL = file ? fileURL : null; submittedText = file ? "" : text.trim();
+  submittedURL = file ? fileURL : carry ? carry.url : null; submittedMeta = file ? fileMeta : carry ? carry.meta : null; submittedText = file ? "" : text.trim();
   $("go").disabled = true; $("go").textContent = "Finding…";
   const t0 = performance.now(), plan = file ? PLAN : PLAN.slice(1);
   const clock = el("span", { class: "k mono", text: "0.0 s" });
@@ -412,7 +430,7 @@ async function go() {
     if (!r.ok) throw new Error(data.detail || r.statusText);
     clearInterval(timer);
     renderTrace(data.stages || [], data.card, (performance.now() - t0) / 1000);
-    render(data.card, data.extracted);
+    render(data.card, data.extracted || (carry && carry.f) || null);
   } catch (e) {
     clearInterval(timer);
     $("trace").replaceChildren(el("div", { class: "err" }, el("b", { text: "Couldn't build a card. " }), e.message));
@@ -462,7 +480,7 @@ function render(c, f) {
     if (c.zoning_case_id && c.legislation_id) chain.append(el("span", { class: "arrow" }, "zoning case", el("i", { text: "→" }), "council legislation"));
     if (c.legislation_id) chain.append(el("span", { class: "id", text: c.legislation_id, title: "City Council legislation number" }));
     head.append(chain);
-    if (c.documented_status) head.append(el("div", { class: "status" + (/passed/i.test(c.documented_status) ? " past" : ""), text: c.documented_status }));
+    if (c.documented_status) head.append(el("div", { class: "status" + (/adopted|approved|denied|withdrawn/i.test(c.documented_status) ? " done" : /passed/i.test(c.documented_status) ? " past" : ""), text: c.documented_status }));
     grid.append(ticket(c, ev));
   } else {
     const amb = c.match_status === "ambiguous", na = c.match_status === "unavailable";
@@ -478,6 +496,7 @@ function render(c, f) {
     body.append(s);
   }
   if (matched && c.next_listed_hearing && status && status.snapshot) body.append(el("section", { class: "blk" }, el("h3", { text: "Its hearing among the agendas loaded" }), week(c.next_listed_hearing.id)));
+  if (matched && (c.record_actions || []).length) body.append(timeline(c, f, ev));
   if (f) body.append(signPanel(f, c, matched));
   if (c.match_status === "ambiguous" && (c.possible_matches || []).length) body.append(possible(c));
   if (c.match_status === "not_found" && submittedText) body.append(el("p", { class: "lead", text: `“${submittedText}” isn't on the official agendas loaded here. Check the number printed on the sign, or try the property address.` }));
@@ -497,7 +516,8 @@ function needsInput(c, f, box) {
   const type = typeOf(c);
   const input = el("input", { type: "text", placeholder: "U-26-19 or 222 Kirkwood Rd NE", autocomplete: "off", spellcheck: "false", "aria-label": "Case number or address from the sign" });
   const submit = el("button", { class: "btn primary", type: "button", text: "Look it up →" });
-  const send = () => { if (input.value.trim()) runText(input.value.trim()); else input.focus(); };
+  const carry = v => submittedURL ? { url: submittedURL, meta: submittedMeta, f: f ? { ...f, [/^[A-Z]{1,3}-\d/i.test(v) ? "zoning_case_id" : "property_address"]: `${v} (you confirmed)` } : null } : null;
+  const send = () => { const v = input.value.trim(); if (v) runText(v, carry(v)); else input.focus(); };
   submit.onclick = send; input.onkeydown = e => { if (e.key === "Enter") send(); };
   const right = el("div", {},
     el("p", { class: "eyebrow", text: type ? `${type} notice · case number not readable` : "Case number not readable" }),
@@ -505,16 +525,54 @@ function needsInput(c, f, box) {
     el("div", { class: "qrow" }, input, submit));
   if ((c.candidates || []).length) {
     const t = el("div", { class: "try" }, el("span", { class: "k", text: "Did it say" }));
-    c.candidates.forEach(x => { const b = el("button", { type: "button", text: x }); b.onclick = () => runText(x); t.append(b); });
+    c.candidates.forEach(x => { const b = el("button", { type: "button", text: x }); b.onclick = () => runText(x, carry(x)); t.append(b); });
     right.append(t);
   }
   right.append(el("p", { class: "cmp-note", text: "CivicLens won't guess a case number. Nothing was looked up yet." }));
   if (f && f.visible_text) right.append(el("details", {}, el("summary", { text: "What Claude could read" }), el("p", { text: f.visible_text })));
-  const fig = submittedURL ? el("figure", { style: "margin:0" }, el("img", { src: submittedURL, alt: "The notice you submitted" })) : el("div");
+  const fig = submittedURL ? el("figure", { style: "margin:0" }, el("img", { src: submittedURL, alt: "The notice you submitted" }), credit()) : el("div");
   const kids = [provenance(c), el("div", { class: "ask" }, fig, right)];
   kids.forEach((k, i) => k.style.setProperty("--i", i));
   box.className = "rise"; box.append(...kids);
   setTimeout(() => input.focus({ preventScroll: true }), 50);
+}
+
+const fmtDay = iso => fmt(iso, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+function credit() {  // on-screen photo credit for gallery samples that require one
+  const m = submittedMeta; if (!m || !m.credit_line) return null;
+  const u = safeUrl(m.page);
+  return el("figcaption", { class: "credit" }, u ? el("a", { href: u, target: "_blank", rel: "noopener", text: m.credit_line }) : m.credit_line);
+}
+
+function outcomeTicket(c, ev) {  // past case: the latest action printed in the official record, verbatim
+  const acts = c.record_actions, a = acts[acts.length - 1];
+  const card = el("div", { class: "card" }, el("div", { class: "k", text: "Latest recorded action" }),
+    el("div", { class: "verdict", text: (a.action || "").split(/\s+/)[0] || "Recorded" }),
+    el("div", { class: "verdict-full", text: a.action || "" }),
+    el("div", { class: "vdate", text: a.date ? fmtDay(a.date) : "Date not listed" }));
+  const src = ev[a.evidence_id];
+  const where = el("div", { class: "where" }, el("b", { text: a.body || "" }), el("span", { text: "No future hearing listed in the loaded agendas" }));
+  if (src) where.append(el("div", { style: "margin-top:6px" }, chipFor(src, where)));
+  card.append(where);
+  const btns = el("div", { class: "acts" });
+  if (src && safeUrl(src.url)) btns.append(el("a", { class: "btn primary", href: src.url, target: "_blank", rel: "noopener", text: "Official record ↗" }));
+  if (c.public_comment) { const b = el("button", { class: "btn", type: "button", text: "Draft a comment ↓" }); b.onclick = () => $("say").scrollIntoView({ behavior: "smooth" }); btns.append(b); }
+  if (btns.children.length) card.append(btns);
+  if (c.printed_hearing_date) card.append(el("p", { class: "printed", text: `The sign still shows a hearing on ${c.printed_hearing_date}. The action above comes from the official record.` }));
+  return el("aside", { class: "ticket" }, card);
+}
+
+function timeline(c, f, ev) {  // what the sign shows vs. what happened next, from the record
+  const ol = el("ol", { class: "tl" });
+  const printed = (f && f.printed_hearing_date) || c.printed_hearing_date;
+  if (printed) ol.append(el("li", {}, el("span", { class: "when2", text: printed }), el("b", { text: "Hearing printed on the sign" }), el("span", { class: "act", text: (f && f.printed_hearing_type) || "" })));
+  c.record_actions.forEach((a, i) => {
+    const li = el("li", { class: i === c.record_actions.length - 1 ? "tl-rec tl-last" : "tl-rec" },
+      el("span", { class: "when2", text: a.date ? fmtDay(a.date) : "Date not listed" }), el("b", { text: a.body || "" }), el("span", { class: "act", text: a.action || "" }));
+    if (ev[a.evidence_id]) li.append(el("span", { class: "chips" }, chipFor(ev[a.evidence_id], li)));
+    ol.append(li);
+  });
+  return el("section", { class: "blk" }, el("h3", { text: "What happened after the sign went up" }), ol);
 }
 
 function ticket(c, ev) {
@@ -535,6 +593,8 @@ function ticket(c, ev) {
     if (safeUrl(h.url)) acts.append(el("a", { class: "btn", href: h.url, target: "_blank", rel: "noopener", text: "Official agenda ↗" }));
     if (c.public_comment) { const b = el("button", { class: "btn", type: "button", text: "Draft a comment ↓" }); b.onclick = () => $("say").scrollIntoView({ behavior: "smooth" }); acts.append(b); }
     card.append(acts);
+  } else if ((c.record_actions || []).length) {
+    return outcomeTicket(c, ev);
   } else {
     card.append(el("p", { class: "nohear", text: "No future hearing listed in the loaded agendas" }));
   }
@@ -590,6 +650,7 @@ function signPanel(f, c, matched) {
     ["Council legislation", f.legislation_id, c.legislation_id],
     ["Address", f.property_address, c.property_address],
     ["Hearing", [f.printed_hearing_date, f.printed_hearing_type].filter(Boolean).join(" · "), h ? `${fmtLong(h.starts_at)} · ${h.committee}${h.location ? " · " + h.location : ""}` : null],
+    ...((c.record_actions || []).length && !h ? [["Latest action", null, (a => `${a.action} · ${a.body}${a.date ? " · " + fmtDay(a.date) : ""}`)(c.record_actions[c.record_actions.length - 1])]] : []),
   ];
   const t = el("table", { class: "cmp" },
     el("thead", {}, el("tr", {}, el("th", { text: "" }), el("th", { text: "On the sign" }), matched ? el("th", { text: "In the official record" }) : null)),
@@ -598,8 +659,9 @@ function signPanel(f, c, matched) {
       matched ? el("td", { class: none(b) ? "none" : "v", text: none(b) ? "—" : b }) : null))));
   const notes = [`Read by Claude from your image · confidence ${f.confidence}.`];
   if (matched) notes.push("The right column comes only from the official agenda record, never from the model.");
-  if (matched && f.zoning_case_id && c.zoning_case_id && f.zoning_case_id !== c.zoning_case_id) notes.push(`${f.zoning_case_id} and ${c.zoning_case_id} are the same number written two ways.`);
-  const fig = submittedURL ? el("figure", {}, el("img", { src: submittedURL, alt: "The notice you submitted" }), c.is_labelled_recreation ? el("figcaption", {}, el("span", { class: "rec", text: "Labelled recreation" })) : null) : el("div");
+  const signId = (f.zoning_case_id || "").replace(/ \(you confirmed\)$/, "");
+  if (matched && signId && c.zoning_case_id && signId !== c.zoning_case_id) notes.push(`${signId} and ${c.zoning_case_id} are the same number written two ways.`);
+  const fig = submittedURL ? el("figure", {}, el("img", { src: submittedURL, alt: "The notice you submitted" }), c.is_labelled_recreation ? el("figcaption", {}, el("span", { class: "rec", text: "Labelled recreation" })) : null, credit()) : el("div");
   return el("section", { class: "blk" }, el("h3", { text: matched ? "The sign, checked against the record" : "What Claude read on the sign" }),
     el("div", { class: "cmp-wrap" }, fig, el("div", {}, t, el("p", { class: "cmp-note", text: notes.join(" ") }))));
 }
