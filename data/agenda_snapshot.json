@@ -2,6 +2,21 @@
  "retrieved_at": "2026-12-12T19:29:51+00:00",
  "from_cache": true,
  "map_found": [],
+ "map_call": {
+  "url": "https://atlantacityga.iqm2.com/Citizens/Calendar.aspx",
+  "urls_found": 0,
+  "ids": [],
+  "retrieved_at": "2026-12-12T19:29:50+00:00",
+  "cached": true,
+  "error": null
+ },
+ "discovery": "seeded",
+ "coverage": {
+  "loaded": 5,
+  "expected": 5,
+  "label": "5 of 5 committees",
+  "missing_urls": []
+ },
  "meetings": [
   {
    "id": "4280",
@@ -26,6 +41,14 @@
    "location": "Committee Room 55",
    "source_id": "meeting-4341",
    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4341"
+  },
+  {
+   "id": "4351",
+   "committee": "Public Safety & Legal Administration Committee",
+   "starts_at": "2026-12-14T13:00:00-05:00",
+   "location": "Committee Room 55",
+   "source_id": "meeting-4351",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
   },
   {
    "id": "4434",
@@ -1953,6 +1976,1964 @@
   },
   {
    "zoning_case_id": null,
+   "legislation_id": "26-C-5103",
+   "property_address": null,
+   "raw_item_text": "A COMMUNICATION FROM CHARIS JOHNSON, PRESIDENT, LEAGUE OF WOMEN VOTERS OF ATLANTA \u2013 FULTON COUNTY SUBMITTING THE APPOINTMENT OF DR. NYKIA GREENE-YOUNG TO SERVE ON THE ATLANTA CITIZEN REVIEW BOARD. THIS APPOINTMENT IS FOR A TERM OF THREE (3) YEARS.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-C-5103",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41712&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4479",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 03/02/2026 at the intersection of Peachtree Road, NE and Sheridan Drive, NE. (APD/06 - $6,192.50) #41730",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4479",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41730&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4480",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as result of a vehicular accident on 04/16/2026 at 844 Cleveland Avenue, SW. (ADOT/NA - $6,155.96) #40774",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4480",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40774&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4481",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Alleged to Have Been Sustained as a Result of an Airport Incident on 01/06/2026 at Hartsfield Jackson Atlanta International Airport. (AV/NA) #41662",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4481",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41662&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4482",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a trash bin incident on 08/19/2025 at the intersection of I-675 S and Anvil Block Road. (NA/NA) #41689",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4482",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41689&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4483",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a water valve leak incident on 04/03/2025 at the intersection of Moreland Avenue, SW and Portland Avenue, SW. (DWM/01) #41710",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4483",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41710&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4484",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a construction cut incident on 05/29/2025 at the intersection of Piedmont Circle, NE and I-85 Southbound. (DWM/06) #41711",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4484",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41711&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4485",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a sanitation truck incident on 10/16/2025 at 2218 Bolling Brook Drive, SW. (NA/10) #41715",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4485",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41715&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4486",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 01/21/2025 at the intersection of I-75 Northbound and Exit 244. (ADOT/NA) #41716",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4486",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41716&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4487",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a metal plate incident on 02/27/2025 at the intersection of 1214 Spring Street, NW and 15th Street, NW. (NA/09) #41717",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4487",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41717&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4488",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 02/07/2026 on I-75 North. (APD/04) #41718",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4488",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41718&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4489",
+   "property_address": null,
+   "raw_item_text": "For Bodily Damages Alleged to Have Been Sustained as a Result of a trip and fall incident on 06/10/2026 at 6000 N. Terminal Pkwy. (AV/NA) #41726",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4489",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41726&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4490",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Vehicular Accident on 04/19/2026 at 2020 Peachtree Road, NE. (AFR/08) #41728",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4490",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41728&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4491",
+   "property_address": null,
+   "raw_item_text": "For Bodily Damages Alleged to Have Been Sustained as a Result of a fall incident on 10/08/2024 at 6000 N Terminal Pkwy. (AV/NA ) #41729",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4491",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41729&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4492",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 04/20/2025 at the intersection of 3314 Piedmont Road, NE and GA Highway 237. (ADOT/07) #41752",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4492",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41752&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4493",
+   "property_address": null,
+   "raw_item_text": "For Bodily Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 03/13/2026 at the intersection of McLendon Avenue, NE and Clifton Road, NE. (APD/05) #41755",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4493",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41755&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4494",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 02/10/2026 at the intersection of 3566 Piedmont Road, NE and Atlanta Buckhead Triangle, NE. (ADOT/07) #41763",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4494",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41763&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4495",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Pothole incident on 05/27/2026 on Langston Drive, SW. (ADOT/12) #41764",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4495",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41764&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4496",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of driving over a construction cut on 06/27/2025 at 2984 Howell Mill Road, NW. (DWM/08) #41767",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4496",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41767&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4497",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Fallen Tree incident on 06/04/2025 at 663 Langston Drive, SW. (DPR/12) #41768",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4497",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41768&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4498",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Manhole incident on 10/03/2024 at the intersection of Ralph David Abernathy Boulevard, SW and Lee Street, SW. (DWM/10) #41769",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4498",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41769&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4499",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a water main incident on 08/02/2025 at 765 Old Dove Lane. (DWM/11) #41770",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4499",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41770&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4500",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 11/30/2023 on Northside Drive, NW near 14th Street, NW. (DPR/03) #41771",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4500",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41771&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4501",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Alleged to Have Been Sustained as a Result of a civil rights incident on 04/14/2026 at 150 Garnett Street, NW. (APD/04) #41772",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4501",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41772&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4502",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen tree incident on 10/06/2024 at 1612 Beatie Avenue, SW. (DPR/12) #41773",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4502",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41773&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4503",
+   "property_address": null,
+   "raw_item_text": "For Property Damages Alleged to Have Been Sustained as a Result of a Civil Rights incident on 11/23/2025 at 62 Harwell Road, NW. (NA/NA) #41774",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4503",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41774&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4504",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 02/14/2025 at 495 Whitehall Street, NE. (NA/04) #41775",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4504",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41775&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4505",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 01/22/2024 at the intersection of Courtland Street, SE and Edgewood Avenue, SE. (DFR/05) #41783",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4505",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41783&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4506",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a water meter incident on 10/02/2022 at 1710 Rogers Avenue, SW. (DWM/04) #41785",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4506",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41785&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4507",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a fence incident on 02/25/2026 at 5675 Mason Road. (DWM/NA) #41788",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4507",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41788&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4508",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen tree incident on 02/20/2025 at 2242 Venetian Drive, SW. (DPR/11) #41790",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4508",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41790&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4509",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Alleged to Have Been Sustained as a Result of a hit and run incident on 12/30/2024 at the intersection of 5200 Riverdale Road and Greenwood Lane. (NA/02) #41791",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4509",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41791&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4510",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 05/25/2024 on 3570 Benjamin E. Mays Drive, SW. (NA/10) #41792",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4510",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41792&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4511",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of Fallen Tree incident on 01/29/2025 at 2194 Monterey Drive, NW. (DPR/08) #41793",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4511",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41793&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4512",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 05/19/2023 at the Atlanta Beltline at Lee Street. (NA/02) #41794",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4512",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41794&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4513",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Alleged to Have Been Sustained as a Result of a Slip and Fall incident on 04/20/2024 at 215 Peachtree Street, NE. (NA/02) #41795",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4513",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41795&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4514",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a fiber line incident on 08/01/2023 at the intersection of 61 Wilson Avenue, NW and 2119 Martin Luther King, NW. (ADOT/10) #41796",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4514",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41796&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4515",
+   "property_address": null,
+   "raw_item_text": "For Property Damage alleged to Have Been Sustained as a Result of a vehicular accident on 04/17/2026 at University Avenue near McDonough Street, SE and Hank Aaron Boulevard, SW. (NA/01) #41797",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4515",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41797&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4516",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Sanitary Sewer incident on 08/07/2022 at 2495 Sharondale Drive, NE. (DWM/12) #41798",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4516",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41798&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4517",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 07/17/2024 at Piedmont Road, NE. (ADOT/07) #41799",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4517",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41799&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4518",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Alleged to Have Been Sustained as a Result of a vehicular accident on 07/09/2025 at the intersection of Key Road. SE and Moreland Avenue SE. (NA/01) #41800",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4518",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41800&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4519",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 07/28/2025 on I-285. (GDOT/NA) #41801",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4519",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41801&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4520",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a Water Meter incident on 03/12/2025 at 175 Inland Ridge Way. (NA/NA) #41802",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4520",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41802&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4521",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 10/15/2023 at the intersection of Butler Road and Union Road. (APD/04) #41803",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4521",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41803&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4522",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a water main break incident on 06/01/2024 at 191 Peachtree Street, NE. (DWM/04) #41804",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4522",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41804&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4524",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen debris incident on 09/28/2023 at GA 400 Southbound near I-285. (DWM/NA) #41806",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4524",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41806&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4525",
+   "property_address": null,
+   "raw_item_text": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 05/26/2025 at the intersection of I-85 South and Exit 86. (GDOT/07) #41807",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4525",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41807&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4526",
+   "property_address": null,
+   "raw_item_text": "For Bodily Injury and Property Damages Alleged to Have Been Sustained as a Result of a vehicular accident on 11/21/2024 at 160 Northside Drive, NW. (ADOT/03) #41808",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4526",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41808&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1714",
+   "property_address": null,
+   "raw_item_text": "AN ORDINANCE BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AMENDING THE 2027 (INTERGOVERNMENTAL GRANT FUND) BUDGET, DEPARTMENT OF POLICE, BY ADDING TO ANTICIPATIONS AND APPROPRIATIONS IN THE AMOUNT OF THREE HUNDRED NINETY-SEVEN THOUSAND EIGHT HUNDRED FIFTY-FIVE DOLLARS AND FIFTY CENTS ($397,855.50), FOR THE 2027 HIGHWAY ENFORCEMENT OF AGGRESSIVE TRAFFIC (\u201cHEAT 2027\u201d) GRANT FROM GOVERNORS OFFICE OF HIGHWAY SAFETY; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1714",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41727&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1715",
+   "property_address": null,
+   "raw_item_text": "AN ORDINANCE BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND THE 2027 INTERGOVERNMENTAL GRANT FUND BUDGET, BY ADDING TO ANTICIPATIONS AND APPROPRIATIONS IN THE AMOUNT OF THREE HUNDRED FIFTY-EIGHT THOUSAND, SEVEN HUNDRED THIRTEEN DOLLARS AND TWENTY-EIGHT CENTS ($358,713.28), ON BEHALF OF THE ATLANTA FIRE RESCUE DEPARTMENT, FOR THE PURPOSE OF FUNDING THE CAR SEAT FITTING STATION PROGRAM DEVELOPED BY THE ATLANTA FIRE RESCUE DEPARTMENT; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1715",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41731&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4468",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY COUNCILMEMBERS DUSTIN HILLIS AND ANDREA L. BOONE AUTHORIZING THE MAYOR OR HIS DESIGNEE, TO ACCEPT ON BEHALF OF THE ATLANTA POLICE DEPARTMENT, A DONATION FROM THE ATLANTA POLICE FOUNDATION, OF FOUR (\u201c4\u201d) 2025 FORD EXPLORER POLICE INTERCEPTORS VALUED AT APPROXIMATELY TWO HUNDRED SEVENTY-THREE THOUSAND NINE HUNDRED SEVENTY-FIVE DOLLARS AND EIGHTY-EIGHT CENTS ($273,975.88), TO BE ACCEPTED AS A DONATION AS OF NOVEMBER 17, 2026, FOR USE AS ADDITIONAL ATLANTA POLICE DEPARTMENT VEHICLES IN ORDER TO AUGMENT THE POLICE PRESENCE THROUGHOUT THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4468",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41777&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4527",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE MAYOR OR HIS DESIGNEE, TO ENTER INTO \u201cPIGGYBACK\u201d CONTRACT CP/AFRD/2610-1270101/AFRD ONLINE TRAINING MANAGEMENT SYSTEM UTILIZING SOURCEWELL CONTRACT MASTER AGREEMENT NUMBER 030425-ENV TO PROVIDE ONLINE ANNUAL FIREFIGHTING AND MEDICAL CERTIFICATION WITH CONTRACTOR, ENVISAGE TECHNOLOGIES, LLC., ON BEHALF OF THE ATLANTA FIRE RESCUE DEPARTMENT, FOR A TERM OF ONE (1) YEAR, WITH THREE (3) ONE (1) YEAR RENEWAL OPTIONS, EFFECTIVE FROM JULY 01, 2027 THROUGH JULY 17, 2029, IN AN AMOUNT NOT TO EXCEED ONE HUNDRED THOUSAND FOUR HUNDRED THIRTY-FIVE DOLLARS AND ZERO CENTS ($100,435.00); TO RATIFY SERVICES RENDERED IN CONNECTION WITH THE AGREEMENT, ALL CONTRACT WORK TO BE CHARGED TO AND PAID FROM THE FUND DEPARTMENT ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4527",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41732&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4528",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ADRIANNE CADDLE, POLICE INVESTIGATOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4528",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41735&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4529",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ADRIENNE TAYLOR LEE, POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4529",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41736&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4530",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL CLAYTON, POLICE INVESTIGATOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4530",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41737&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4531",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, WILLIAM DEAN, JR., POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4531",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41739&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4532",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE MAYOR, ON BEHALF OF THE CITY OF ATLANTA, TO ENTER INTO AMENDMENT NUMBER 1 FOR SP/PS/APD/2601-1260100/E911, ESINET UPGRADE, WITH AT&T, FOR THE PURPOSE OF ADDING THE DEPARTMENT OF AVIATION AS AN AUTHORIZED USER AND ADDING FUNDS IN AN AMOUNT NOT TO EXCEED ONE MILLION EIGHT HUNDRED THIRTY-NINE THOUSAND THREE HUNDRED EIGHTY-FIVE DOLLARS AND ZERO CENTS ($1,839,385.00); ALL CONTRACTED WORK TO BE CHARGED TO AND PAID FROM ACCOUNTS LISTED BELOW; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4532",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41740&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4533",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF NICOLE BLUH v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 25EV000649, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF THIRTY FIVE THOUSAND DOLLARS AND ZERO CENTS ($35,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4533",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41756&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4534",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF NORTAVIOUS DEAN v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 26EV000071, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF NINETY THOUSAND DOLLARS AND ZERO CENTS ($90,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4534",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41761&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4535",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF KELLY JONES v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 25EV000800, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF FIVE HUNDRED THOUSAND DOLLARS AND ZERO CENTS ($500,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4535",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41762&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4536",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF STATE FARM MUTUAL AUTOMOBILE INSURANCE COMPANY A/S/O DAMION LITTLE V. CITY OF ATLANTA, CIVIL ACTION FILE NO. 26EV003445, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF FOUR THOUSAND EIGHT HUNDRED TWENTY-SEVEN DOLLARS AND SEVENTEEN CENTS ($4,827.17) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4536",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41754&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4537",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST CITY DEFENDANTS IN THE CASE OF BRITTANY DAVIS V. CITY OF ATLANTA, ET AL., CIVIL ACTION FILE NO. 2023CV380379, PENDING IN THE SUPERIOR COURT OF FULTON COUNTY, IN THE AMOUNT OF ONE HUNDRED TWENTY-FIVE THOUSAND DOLLARS AND ZERO CENTS ($125,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4537",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41778&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4538",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF VALERIE L. ROUSE-BELIARD V. CITY OF ATLANTA, CIVIL ACTION FILE NO. 24A06843, PENDING IN THE STATE COURT OF DEKALB COUNTY, GEORGIA, IN THE AMOUNT OF THREE HUNDRED THIRTY THOUSAND DOLLARS AND ZERO CENTS ($330,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT TO BE CHARGED TO AND PAID FROM THE FUND, DEPARTMENT, ORGANIZATION AND ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4538",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41830&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4539",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND RESOLUTION NUMBER 26-R-3130 WHICH AUTHORIZED PAYMENT IN THE AMOUNT OF ONE THOUSAND THREE HUNDRED FIFTY-ONE DOLLARS AND NINETY-FOUR CENTS ($1,351.94), IN SETTLEMENT OF THE PROPERTY DAMAGE CLAIM OF AVERY CARTER, AGAINST THE CITY OF ATLANTA, IN ORDER TO CORRECT THE ACCIDENT LOCATION; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4539",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41789&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-3852",
+   "property_address": null,
+   "raw_item_text": "****A RESOLUTION BY COUNCILMEMBERS KELSEA BOND, LILIANA BAKHTIARI, JASON DOZIER, MATT WESTMORELAND, JASON H. WINSTON AND ESH\u00c9 COLLINS DENOUNCING IMMIGRATION ENFORCEMENT ACTIONS AT HARTSFIELD-JACKSON ATLANTA INTERNATIONAL AIRPORT THAT CREATE FEAR, DISRUPT TRAVEL, AND UNDERMINE PUBLIC CONFIDENCE; REAFFIRMING THE CITY OF ATLANTA'S COMMITMENT TO WELCOMING ALL PEOPLE REGARDLESS OF IMMIGRATION STATUS; URGING THE FEDERAL GOVERNMENT TO ENSURE THAT IMMIGRATION ENFORCEMENT ACTIVITIES DO NOT INTERFERE WITH THE SAFE AND EFFICIENT OPERATION OF THE WORLD'S BUSIEST AIRPORT; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-3852",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40876&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1424",
+   "property_address": null,
+   "raw_item_text": "AN ORDINANCE BY COUNCILMEMBER ANDREA L. BOONE TO AMEND CHAPTER 10, ARTICLE II, DIVISION 2, SUBDIVISION I, SECTION 10-48, ENTITLED APPLICATION, AND CHAPTER 30, ARTICLE II, SECTION 30-28, ENTITLED FEES, TO INCREASE THE INITIAL APPLICATION FEE FOR A LICENSE TO SELL ALCOHOLIC BEVERAGES PURSUANT TO A PHASED APPROACH; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1424",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40715&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1451",
+   "property_address": null,
+   "raw_item_text": "AN ORDINANCE BY COUNCILMEMBERS WAYNE MARTIN AND ANDREA L. BOONE AS AMENDED (2) BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND CHAPTER 78, ARTICLE III, SECTION 78-57, ENTITLED \u201cFIRE PREVENTION CODE ADOPTED, INCORPORATED BY REFERENCE; \u201cAMENDMENTS\u201d FOR THE PURPOSE OF INCREASING AND OTHERWISE ADJUSTING EXISTING FIRE INSPECTION FEES, FIRE PLAN REVIEW FEES AND FIRE PERMIT FEES, SUCH THAT THEY MORE CLOSELY APPROXIMATE THE COST TO THE CITY FOR PERFORMING THE REGULATORY SERVICES RELATED THERETO, PURSUANT TO A PHASED APPROACH; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1451",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40865&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1547",
+   "property_address": null,
+   "raw_item_text": "AN ORDINANCE BY COUNCILMEMBER ANDREA L. BOONE AS SUBSTITUTED BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND CHAPTER 162 (VEHICLES FOR HIRE), ARTICLE V (VEHICLE IMMOBILIZATION SERVICES) OF THE CITY OF ATLANTA CODE OF ORDINANCES TO AMEND ITS REGULATIONS OF VEHICLE IMMOBILIZATION SERVICES TO ENSURE COMPLIANCE WITH STATE LAW; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1547",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41263&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4126",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY COUNCILMEMBER KELSEA BOND REAFFIRMING SUPPORT FOR CLOSING AND REPURPOSING THE ATLANTA CITY DETENTION CENTER (ACDC); AFFIRMING SUPPORT FOR THE COMMUNITY OVER CAGES PATH TO 1,000 REPORT RECOMMENDATIONS; APOLOGIZING TO THE TASK FORCE TO REIMAGINE ACDC FOR FAILING TO COMMUNICATE A DEPARTURE FROM THE TASK FORCE RECOMMENDATIONS; REAFFIRMING ATLANTA CITY COUNCIL\u2019S BELIEF THAT ANY PROCEEDS FROM THE LEASE OR SALE OF ACDC SHOULD BE USED EXCLUSIVELY FOR THE PURPOSE OF CONSTRUCTING A CENTER FOR EQUITY AND TRANSITIONAL HOUSING; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4126",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41256&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4233",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, BRUCE FORD, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4233",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41277&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4234",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL BRADY, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4234",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41278&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4235",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, PATRICK FITE, RETIRED SENIOR POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4235",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41280&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4236",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL WILLIS, RETIRED POLICE OFFICER, SR., UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4236",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41281&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4237",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ANGELA MOORE, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4237",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41282&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4238",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, RICHARD BUTLER, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4238",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41283&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4239",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, KIMBERLY BENNETT, RETIRED CUSTOMER SERVICE SUPERVISOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4239",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41284&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4240",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CHARLES LONG, RETIRED POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4240",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41286&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4241",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, RODERICK WILLIAMS, RETIRED SENIOR POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4241",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41287&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4242",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CHANQUEATA PITTS, RETIRED ADMINISTRATIVE ASSISTANT III, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4242",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41288&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4243",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DAVID CLEMONS, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4243",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41289&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4244",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DERRICK DAVIS, RETIRED QUALITY ASSURANCE & TRAINING MANAGER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4244",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41290&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4245",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CLAUDE MOORE, III, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4245",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41291&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4246",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, TRACY GRAHAM, RETIRED COMMUNICATIONS DISPATCHER III, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4246",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41292&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4247",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, SHIRLEY LEWIS, RETIRED TELECOMMUNICATIONS MANAGER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4247",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41293&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4248",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, JACQUELYN GAMBLE, RETIRED COMMUNICATIONS TRAINING COORDINATOR, ASSISTANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4248",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41294&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4249",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, GREGORY HAYNES, RETIRED IT MANAGER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4249",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41295&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-O-1607",
+   "property_address": "3381 Donald Lee Hollowell Parkway NW 3373 Donald Lee Hollowell Parkway NW And 3100 Atlanta Industrial Parkway NW",
+   "raw_item_text": "AN ORDINANCE BY COUNCILMEMBERS ANDREA L. BOONE, WAYNE MARTIN, MICHAEL JULIAN BOND, AND ESH\u00c9 COLLINS TO AMEND CHAPTER 10, ARTICLE II, DIVISION 2, SUBDIVISION II, SECTION 10-92(b) OF THE CITY OF ATLANTA CODE OF ORDINANCES SO AS TO PROVIDE AN EXEMPTION FROM THE DISTANCE REQUIREMENTS LISTED IN SECTION 10-88.1 FOR ONE ESTABLISHMENT LICENSED TO SELL MALT BEVERAGES/BEER AND/OR WINE, BUT NOT DISTILLED SPIRITS, BY THE PACKAGE FOR CONSUMPTION OFF THE PREMISES, LOCATED AT 3381 DONALD LEE HOLLOWELL PARKWAY, NW, 3373 DONALD LEE HOLLOWELL PARKWAY, NW, AND 3100 ATLANTA INDUSTRIAL PARKWAY, NW, ATLANTA, GEORGIA 30318 (FULTON COUNTY TAX PARCEL NOS. 17 0267 LL0151, 17 0267 LL0169, AND 17 0267 LL0912); TO PROVIDE THAT ANY APPLICANT FOR SUCH LICENSE SHALL OTHERWISE MEET ALL QUALIFICATIONS AND REQUIREMENTS OF CHAPTER 10, INCLUDING THE PAYMENT OF ALL APPLICABLE LICENSE FEES; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-O-1607",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41472&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4320",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DEBRA POWELL, COMMUNICATIONS DISPATCHER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4320",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41412&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
+   "legislation_id": "26-R-4321",
+   "property_address": null,
+   "raw_item_text": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRTION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ROTUNDA TYSON, COMMUNICATIONS DISPATCHER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4351",
+    "committee": "Public Safety & Legal Administration Committee",
+    "starts_at": "2026-12-14T13:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4351",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4351-26-R-4321",
+    "meeting-4351"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41413&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": null,
    "legislation_id": "26-O-1713",
    "property_address": null,
    "raw_item_text": "AN ORDINANCE BY TRANSPORTATION COMMITTEE TO AUTHORIZE THE MAYOR OR HIS DESIGNEE, TO EXECUTE AMENDMENT NO. 2 TO AGREEMENTS RFP-AM-DOA-2502-1250136, ON-CALL HEATING, VENTILATION AND AIR CONDITIONING (HVAC) MECHANICAL SERVICES (A) ARS MECHANICAL, LLC AND RFP-AM-DOA-2502-1250136 (B) HART MECHANICAL FACILITIES & SERVICES, LLC ON BEHALF OF THE DEPARTMENT OF AVIATION AT HARTSFIELD-JACKSON ATLANTA INTERNATIONAL AIRPORT, TO AMEND AND CLARIFY RESOLUTION 25-R-3848, TO PROVIDE FOR AN ANNUAL NOT-TO-EXCEED AMOUNT OF THREE HUNDRED THOUSAND DOLLARS AND ZERO CENTS ($300,000.00) DURING THE INITIAL THREE (3) YEAR TERM, FOR A TOTAL INITIAL-TERM AMOUNT NOT TO EXCEED NINE HUNDRED THOUSAND DOLLARS AND ZERO CENTS ($900,000.00); TO ADD CAPITAL FUNDING IN AN AMOUNT NOT TO EXCEED ONE MILLION THREE HUNDRED THOUSAND DOLLARS AND ZERO CENTS ($1,300,000.00); ALL OTHER TERMS AND CONDITIONS OF THE AGREEMENTS REMAIN UNCHANGED; ALL CONTRACTED WORK WILL BE CHARGED TO AND PAID FROM ACCOUNT NUMBERS LISTED HEREIN; AND FOR OTHER PURPOSES.",
@@ -3180,6 +5161,726 @@
    "kind": "official_agenda"
   },
   {
+   "id": "meeting-4351",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351",
+   "title": "2026/12/14 01:00 PM Public Safety & Legal Administration Committee Regular Committee Meeting - Web Outline",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-C-5103",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41712&CssClass=",
+   "title": "26-C-5103 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A COMMUNICATION FROM CHARIS JOHNSON, PRESIDENT, LEAGUE OF WOMEN VOTERS OF ATLANTA \u2013 FULTON COUNTY SUBMITTING THE APPOINTMENT OF DR. NYKIA GREENE-YOUNG TO SERVE ON THE ATLANTA CITIZEN REVIEW BOARD. THIS APPOINTMENT IS FOR A TERM OF THREE (3) YEARS.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4479",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41730&CssClass=",
+   "title": "26-R-4479 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 03/02/2026 at the intersection of Peachtree Road, NE and Sheridan Drive, NE. (APD/06 - $6,192.50) #41730",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4480",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40774&CssClass=",
+   "title": "26-R-4480 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as result of a vehicular accident on 04/16/2026 at 844 Cleveland Avenue, SW. (ADOT/NA - $6,155.96) #40774",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4481",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41662&CssClass=",
+   "title": "26-R-4481 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Alleged to Have Been Sustained as a Result of an Airport Incident on 01/06/2026 at Hartsfield Jackson Atlanta International Airport. (AV/NA) #41662",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4482",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41689&CssClass=",
+   "title": "26-R-4482 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a trash bin incident on 08/19/2025 at the intersection of I-675 S and Anvil Block Road. (NA/NA) #41689",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4483",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41710&CssClass=",
+   "title": "26-R-4483 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a water valve leak incident on 04/03/2025 at the intersection of Moreland Avenue, SW and Portland Avenue, SW. (DWM/01) #41710",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4484",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41711&CssClass=",
+   "title": "26-R-4484 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a construction cut incident on 05/29/2025 at the intersection of Piedmont Circle, NE and I-85 Southbound. (DWM/06) #41711",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4485",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41715&CssClass=",
+   "title": "26-R-4485 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a sanitation truck incident on 10/16/2025 at 2218 Bolling Brook Drive, SW. (NA/10) #41715",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4486",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41716&CssClass=",
+   "title": "26-R-4486 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 01/21/2025 at the intersection of I-75 Northbound and Exit 244. (ADOT/NA) #41716",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4487",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41717&CssClass=",
+   "title": "26-R-4487 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a metal plate incident on 02/27/2025 at the intersection of 1214 Spring Street, NW and 15th Street, NW. (NA/09) #41717",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4488",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41718&CssClass=",
+   "title": "26-R-4488 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 02/07/2026 on I-75 North. (APD/04) #41718",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4489",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41726&CssClass=",
+   "title": "26-R-4489 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Damages Alleged to Have Been Sustained as a Result of a trip and fall incident on 06/10/2026 at 6000 N. Terminal Pkwy. (AV/NA) #41726",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4490",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41728&CssClass=",
+   "title": "26-R-4490 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Vehicular Accident on 04/19/2026 at 2020 Peachtree Road, NE. (AFR/08) #41728",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4491",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41729&CssClass=",
+   "title": "26-R-4491 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Damages Alleged to Have Been Sustained as a Result of a fall incident on 10/08/2024 at 6000 N Terminal Pkwy. (AV/NA ) #41729",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4492",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41752&CssClass=",
+   "title": "26-R-4492 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 04/20/2025 at the intersection of 3314 Piedmont Road, NE and GA Highway 237. (ADOT/07) #41752",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4493",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41755&CssClass=",
+   "title": "26-R-4493 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 03/13/2026 at the intersection of McLendon Avenue, NE and Clifton Road, NE. (APD/05) #41755",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4494",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41763&CssClass=",
+   "title": "26-R-4494 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 02/10/2026 at the intersection of 3566 Piedmont Road, NE and Atlanta Buckhead Triangle, NE. (ADOT/07) #41763",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4495",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41764&CssClass=",
+   "title": "26-R-4495 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Pothole incident on 05/27/2026 on Langston Drive, SW. (ADOT/12) #41764",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4496",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41767&CssClass=",
+   "title": "26-R-4496 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of driving over a construction cut on 06/27/2025 at 2984 Howell Mill Road, NW. (DWM/08) #41767",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4497",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41768&CssClass=",
+   "title": "26-R-4497 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Fallen Tree incident on 06/04/2025 at 663 Langston Drive, SW. (DPR/12) #41768",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4498",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41769&CssClass=",
+   "title": "26-R-4498 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Manhole incident on 10/03/2024 at the intersection of Ralph David Abernathy Boulevard, SW and Lee Street, SW. (DWM/10) #41769",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4499",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41770&CssClass=",
+   "title": "26-R-4499 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a water main incident on 08/02/2025 at 765 Old Dove Lane. (DWM/11) #41770",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4500",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41771&CssClass=",
+   "title": "26-R-4500 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 11/30/2023 on Northside Drive, NW near 14th Street, NW. (DPR/03) #41771",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4501",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41772&CssClass=",
+   "title": "26-R-4501 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Alleged to Have Been Sustained as a Result of a civil rights incident on 04/14/2026 at 150 Garnett Street, NW. (APD/04) #41772",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4502",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41773&CssClass=",
+   "title": "26-R-4502 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen tree incident on 10/06/2024 at 1612 Beatie Avenue, SW. (DPR/12) #41773",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4503",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41774&CssClass=",
+   "title": "26-R-4503 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damages Alleged to Have Been Sustained as a Result of a Civil Rights incident on 11/23/2025 at 62 Harwell Road, NW. (NA/NA) #41774",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4504",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41775&CssClass=",
+   "title": "26-R-4504 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 02/14/2025 at 495 Whitehall Street, NE. (NA/04) #41775",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4505",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41783&CssClass=",
+   "title": "26-R-4505 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 01/22/2024 at the intersection of Courtland Street, SE and Edgewood Avenue, SE. (DFR/05) #41783",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4506",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41785&CssClass=",
+   "title": "26-R-4506 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a water meter incident on 10/02/2022 at 1710 Rogers Avenue, SW. (DWM/04) #41785",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4507",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41788&CssClass=",
+   "title": "26-R-4507 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a fence incident on 02/25/2026 at 5675 Mason Road. (DWM/NA) #41788",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4508",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41790&CssClass=",
+   "title": "26-R-4508 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen tree incident on 02/20/2025 at 2242 Venetian Drive, SW. (DPR/11) #41790",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4509",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41791&CssClass=",
+   "title": "26-R-4509 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Alleged to Have Been Sustained as a Result of a hit and run incident on 12/30/2024 at the intersection of 5200 Riverdale Road and Greenwood Lane. (NA/02) #41791",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4510",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41792&CssClass=",
+   "title": "26-R-4510 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 05/25/2024 on 3570 Benjamin E. Mays Drive, SW. (NA/10) #41792",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4511",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41793&CssClass=",
+   "title": "26-R-4511 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of Fallen Tree incident on 01/29/2025 at 2194 Monterey Drive, NW. (DPR/08) #41793",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4512",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41794&CssClass=",
+   "title": "26-R-4512 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 05/19/2023 at the Atlanta Beltline at Lee Street. (NA/02) #41794",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4513",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41795&CssClass=",
+   "title": "26-R-4513 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Alleged to Have Been Sustained as a Result of a Slip and Fall incident on 04/20/2024 at 215 Peachtree Street, NE. (NA/02) #41795",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4514",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41796&CssClass=",
+   "title": "26-R-4514 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a fiber line incident on 08/01/2023 at the intersection of 61 Wilson Avenue, NW and 2119 Martin Luther King, NW. (ADOT/10) #41796",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4515",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41797&CssClass=",
+   "title": "26-R-4515 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage alleged to Have Been Sustained as a Result of a vehicular accident on 04/17/2026 at University Avenue near McDonough Street, SE and Hank Aaron Boulevard, SW. (NA/01) #41797",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4516",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41798&CssClass=",
+   "title": "26-R-4516 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Sanitary Sewer incident on 08/07/2022 at 2495 Sharondale Drive, NE. (DWM/12) #41798",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4517",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41799&CssClass=",
+   "title": "26-R-4517 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 07/17/2024 at Piedmont Road, NE. (ADOT/07) #41799",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4518",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41800&CssClass=",
+   "title": "26-R-4518 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Alleged to Have Been Sustained as a Result of a vehicular accident on 07/09/2025 at the intersection of Key Road. SE and Moreland Avenue SE. (NA/01) #41800",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4519",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41801&CssClass=",
+   "title": "26-R-4519 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 07/28/2025 on I-285. (GDOT/NA) #41801",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4520",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41802&CssClass=",
+   "title": "26-R-4520 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a Water Meter incident on 03/12/2025 at 175 Inland Ridge Way. (NA/NA) #41802",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4521",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41803&CssClass=",
+   "title": "26-R-4521 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury Damage Alleged to Have Been Sustained as a Result of a vehicular accident on 10/15/2023 at the intersection of Butler Road and Union Road. (APD/04) #41803",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4522",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41804&CssClass=",
+   "title": "26-R-4522 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a water main break incident on 06/01/2024 at 191 Peachtree Street, NE. (DWM/04) #41804",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4524",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41806&CssClass=",
+   "title": "26-R-4524 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a fallen debris incident on 09/28/2023 at GA 400 Southbound near I-285. (DWM/NA) #41806",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4525",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41807&CssClass=",
+   "title": "26-R-4525 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Property Damage Alleged to Have Been Sustained as a Result of a pothole incident on 05/26/2025 at the intersection of I-85 South and Exit 86. (GDOT/07) #41807",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4526",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41808&CssClass=",
+   "title": "26-R-4526 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "For Bodily Injury and Property Damages Alleged to Have Been Sustained as a Result of a vehicular accident on 11/21/2024 at 160 Northside Drive, NW. (ADOT/03) #41808",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1714",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41727&CssClass=",
+   "title": "26-O-1714 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AMENDING THE 2027 (INTERGOVERNMENTAL GRANT FUND) BUDGET, DEPARTMENT OF POLICE, BY ADDING TO ANTICIPATIONS AND APPROPRIATIONS IN THE AMOUNT OF THREE HUNDRED NINETY-SEVEN THOUSAND EIGHT HUNDRED FIFTY-FIVE DOLLARS AND FIFTY CENTS ($397,855.50), FOR THE 2027 HIGHWAY ENFORCEMENT OF AGGRESSIVE TRAFFIC (\u201cHEAT 2027\u201d) GRANT FROM GOVERNORS OFF",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1715",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41731&CssClass=",
+   "title": "26-O-1715 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND THE 2027 INTERGOVERNMENTAL GRANT FUND BUDGET, BY ADDING TO ANTICIPATIONS AND APPROPRIATIONS IN THE AMOUNT OF THREE HUNDRED FIFTY-EIGHT THOUSAND, SEVEN HUNDRED THIRTEEN DOLLARS AND TWENTY-EIGHT CENTS ($358,713.28), ON BEHALF OF THE ATLANTA FIRE RESCUE DEPARTMENT, FOR THE PURPOSE OF FUNDING THE CAR SEAT FITTING STATION PROGRAM",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4468",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41777&CssClass=",
+   "title": "26-R-4468 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY COUNCILMEMBERS DUSTIN HILLIS AND ANDREA L. BOONE AUTHORIZING THE MAYOR OR HIS DESIGNEE, TO ACCEPT ON BEHALF OF THE ATLANTA POLICE DEPARTMENT, A DONATION FROM THE ATLANTA POLICE FOUNDATION, OF FOUR (\u201c4\u201d) 2025 FORD EXPLORER POLICE INTERCEPTORS VALUED AT APPROXIMATELY TWO HUNDRED SEVENTY-THREE THOUSAND NINE HUNDRED SEVENTY-FIVE DOLLARS AND EIGHTY-EIGHT CENTS ($273,975.88), TO BE ACCEP",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4527",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41732&CssClass=",
+   "title": "26-R-4527 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE MAYOR OR HIS DESIGNEE, TO ENTER INTO \u201cPIGGYBACK\u201d CONTRACT CP/AFRD/2610-1270101/AFRD ONLINE TRAINING MANAGEMENT SYSTEM UTILIZING SOURCEWELL CONTRACT MASTER AGREEMENT NUMBER 030425-ENV TO PROVIDE ONLINE ANNUAL FIREFIGHTING AND MEDICAL CERTIFICATION WITH CONTRACTOR, ENVISAGE TECHNOLOGIES, LLC., ON BEHALF OF THE ATLANTA F",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4528",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41735&CssClass=",
+   "title": "26-R-4528 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ADRIANNE CADDLE, POLICE INVESTIGATOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4529",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41736&CssClass=",
+   "title": "26-R-4529 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ADRIENNE TAYLOR LEE, POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4530",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41737&CssClass=",
+   "title": "26-R-4530 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL CLAYTON, POLICE INVESTIGATOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4531",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41739&CssClass=",
+   "title": "26-R-4531 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, WILLIAM DEAN, JR., POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4532",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41740&CssClass=",
+   "title": "26-R-4532 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE MAYOR, ON BEHALF OF THE CITY OF ATLANTA, TO ENTER INTO AMENDMENT NUMBER 1 FOR SP/PS/APD/2601-1260100/E911, ESINET UPGRADE, WITH AT&T, FOR THE PURPOSE OF ADDING THE DEPARTMENT OF AVIATION AS AN AUTHORIZED USER AND ADDING FUNDS IN AN AMOUNT NOT TO EXCEED ONE MILLION EIGHT HUNDRED THIRTY-NINE THOUSAND THREE HUNDRED EIGHT",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4533",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41756&CssClass=",
+   "title": "26-R-4533 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF NICOLE BLUH v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 25EV000649, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF THIRTY FIVE THOUSAND DOLLARS AND ZERO CENTS ($35,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4534",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41761&CssClass=",
+   "title": "26-R-4534 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF NORTAVIOUS DEAN v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 26EV000071, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF NINETY THOUSAND DOLLARS AND ZERO CENTS ($90,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOUNT ",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4535",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41762&CssClass=",
+   "title": "26-R-4535 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF KELLY JONES v. CITY OF ATLANTA, CIVIL ACTION FILE NO. 25EV000800, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF FIVE HUNDRED THOUSAND DOLLARS AND ZERO CENTS ($500,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING THE SETTLEMENT AMOU",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4536",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41754&CssClass=",
+   "title": "26-R-4536 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF STATE FARM MUTUAL AUTOMOBILE INSURANCE COMPANY A/S/O DAMION LITTLE V. CITY OF ATLANTA, CIVIL ACTION FILE NO. 26EV003445, PENDING IN THE STATE COURT OF FULTON COUNTY, IN THE AMOUNT OF FOUR THOUSAND EIGHT HUNDRED TWENTY-SEVEN DOLLARS AND SEVENTEEN",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4537",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41778&CssClass=",
+   "title": "26-R-4537 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST CITY DEFENDANTS IN THE CASE OF BRITTANY DAVIS V. CITY OF ATLANTA, ET AL., CIVIL ACTION FILE NO. 2023CV380379, PENDING IN THE SUPERIOR COURT OF FULTON COUNTY, IN THE AMOUNT OF ONE HUNDRED TWENTY-FIVE THOUSAND DOLLARS AND ZERO CENTS ($125,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUTHORIZING TH",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4538",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41830&CssClass=",
+   "title": "26-R-4538 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE SETTLEMENT OF ALL CLAIMS AGAINST DEFENDANT CITY OF ATLANTA IN THE CASE OF VALERIE L. ROUSE-BELIARD V. CITY OF ATLANTA, CIVIL ACTION FILE NO. 24A06843, PENDING IN THE STATE COURT OF DEKALB COUNTY, GEORGIA, IN THE AMOUNT OF THREE HUNDRED THIRTY THOUSAND DOLLARS AND ZERO CENTS ($330,000.00) (THE \u201cSETTLEMENT AMOUNT\u201d); AUT",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4539",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41789&CssClass=",
+   "title": "26-R-4539 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND RESOLUTION NUMBER 26-R-3130 WHICH AUTHORIZED PAYMENT IN THE AMOUNT OF ONE THOUSAND THREE HUNDRED FIFTY-ONE DOLLARS AND NINETY-FOUR CENTS ($1,351.94), IN SETTLEMENT OF THE PROPERTY DAMAGE CLAIM OF AVERY CARTER, AGAINST THE CITY OF ATLANTA, IN ORDER TO CORRECT THE ACCIDENT LOCATION; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-3852",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40876&CssClass=",
+   "title": "26-R-3852 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "****A RESOLUTION BY COUNCILMEMBERS KELSEA BOND, LILIANA BAKHTIARI, JASON DOZIER, MATT WESTMORELAND, JASON H. WINSTON AND ESH\u00c9 COLLINS DENOUNCING IMMIGRATION ENFORCEMENT ACTIONS AT HARTSFIELD-JACKSON ATLANTA INTERNATIONAL AIRPORT THAT CREATE FEAR, DISRUPT TRAVEL, AND UNDERMINE PUBLIC CONFIDENCE; REAFFIRMING THE CITY OF ATLANTA'S COMMITMENT TO WELCOMING ALL PEOPLE REGARDLESS OF IMMIGRATION STATUS; U",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1424",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40715&CssClass=",
+   "title": "26-O-1424 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY COUNCILMEMBER ANDREA L. BOONE TO AMEND CHAPTER 10, ARTICLE II, DIVISION 2, SUBDIVISION I, SECTION 10-48, ENTITLED APPLICATION, AND CHAPTER 30, ARTICLE II, SECTION 30-28, ENTITLED FEES, TO INCREASE THE INITIAL APPLICATION FEE FOR A LICENSE TO SELL ALCOHOLIC BEVERAGES PURSUANT TO A PHASED APPROACH; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1451",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=40865&CssClass=",
+   "title": "26-O-1451 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY COUNCILMEMBERS WAYNE MARTIN AND ANDREA L. BOONE AS AMENDED (2) BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND CHAPTER 78, ARTICLE III, SECTION 78-57, ENTITLED \u201cFIRE PREVENTION CODE ADOPTED, INCORPORATED BY REFERENCE; \u201cAMENDMENTS\u201d FOR THE PURPOSE OF INCREASING AND OTHERWISE ADJUSTING EXISTING FIRE INSPECTION FEES, FIRE PLAN REVIEW FEES AND FIRE PERMIT FEES, SUCH THAT T",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1547",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41263&CssClass=",
+   "title": "26-O-1547 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY COUNCILMEMBER ANDREA L. BOONE AS SUBSTITUTED BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE TO AMEND CHAPTER 162 (VEHICLES FOR HIRE), ARTICLE V (VEHICLE IMMOBILIZATION SERVICES) OF THE CITY OF ATLANTA CODE OF ORDINANCES TO AMEND ITS REGULATIONS OF VEHICLE IMMOBILIZATION SERVICES TO ENSURE COMPLIANCE WITH STATE LAW; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4126",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41256&CssClass=",
+   "title": "26-R-4126 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY COUNCILMEMBER KELSEA BOND REAFFIRMING SUPPORT FOR CLOSING AND REPURPOSING THE ATLANTA CITY DETENTION CENTER (ACDC); AFFIRMING SUPPORT FOR THE COMMUNITY OVER CAGES PATH TO 1,000 REPORT RECOMMENDATIONS; APOLOGIZING TO THE TASK FORCE TO REIMAGINE ACDC FOR FAILING TO COMMUNICATE A DEPARTURE FROM THE TASK FORCE RECOMMENDATIONS; REAFFIRMING ATLANTA CITY COUNCIL\u2019S BELIEF THAT ANY PROCEEDS",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4233",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41277&CssClass=",
+   "title": "26-R-4233 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, BRUCE FORD, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4234",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41278&CssClass=",
+   "title": "26-R-4234 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL BRADY, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4235",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41280&CssClass=",
+   "title": "26-R-4235 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, PATRICK FITE, RETIRED SENIOR POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4236",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41281&CssClass=",
+   "title": "26-R-4236 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, MICHAEL WILLIS, RETIRED POLICE OFFICER, SR., UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4237",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41282&CssClass=",
+   "title": "26-R-4237 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ANGELA MOORE, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4238",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41283&CssClass=",
+   "title": "26-R-4238 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, RICHARD BUTLER, RETIRED DATA/REPORTING ANALYST II, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4239",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41284&CssClass=",
+   "title": "26-R-4239 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, KIMBERLY BENNETT, RETIRED CUSTOMER SERVICE SUPERVISOR, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4240",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41286&CssClass=",
+   "title": "26-R-4240 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CHARLES LONG, RETIRED POLICE SERGEANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4241",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41287&CssClass=",
+   "title": "26-R-4241 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, RODERICK WILLIAMS, RETIRED SENIOR POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4242",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41288&CssClass=",
+   "title": "26-R-4242 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CHANQUEATA PITTS, RETIRED ADMINISTRATIVE ASSISTANT III, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4243",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41289&CssClass=",
+   "title": "26-R-4243 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DAVID CLEMONS, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4244",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41290&CssClass=",
+   "title": "26-R-4244 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DERRICK DAVIS, RETIRED QUALITY ASSURANCE & TRAINING MANAGER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4245",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41291&CssClass=",
+   "title": "26-R-4245 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, CLAUDE MOORE, III, RETIRED POLICE OFFICER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4246",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41292&CssClass=",
+   "title": "26-R-4246 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, TRACY GRAHAM, RETIRED COMMUNICATIONS DISPATCHER III, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4247",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41293&CssClass=",
+   "title": "26-R-4247 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, SHIRLEY LEWIS, RETIRED TELECOMMUNICATIONS MANAGER, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4248",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41294&CssClass=",
+   "title": "26-R-4248 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, JACQUELYN GAMBLE, RETIRED COMMUNICATIONS TRAINING COORDINATOR, ASSISTANT, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4249",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41295&CssClass=",
+   "title": "26-R-4249 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, GREGORY HAYNES, RETIRED IT MANAGER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-O-1607",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41472&CssClass=",
+   "title": "26-O-1607 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "AN ORDINANCE BY COUNCILMEMBERS ANDREA L. BOONE, WAYNE MARTIN, MICHAEL JULIAN BOND, AND ESH\u00c9 COLLINS TO AMEND CHAPTER 10, ARTICLE II, DIVISION 2, SUBDIVISION II, SECTION 10-92(b) OF THE CITY OF ATLANTA CODE OF ORDINANCES SO AS TO PROVIDE AN EXEMPTION FROM THE DISTANCE REQUIREMENTS LISTED IN SECTION 10-88.1 FOR ONE ESTABLISHMENT LICENSED TO SELL MALT BEVERAGES/BEER AND/OR WINE, BUT NOT DISTILLED SPI",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4320",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41412&CssClass=",
+   "title": "26-R-4320 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRATION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, DEBRA POWELL, COMMUNICATIONS DISPATCHER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4351-26-R-4321",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4351&MediaPosition=&ID=41413&CssClass=",
+   "title": "26-R-4321 \u00b7 Public Safety & Legal Administration Committee",
+   "quote": "A RESOLUTION BY PUBLIC SAFETY AND LEGAL ADMINISTRTION COMMITTEE AUTHORIZING THE RE-EMPLOYMENT OF CITY OF ATLANTA DEPARTMENT OF POLICE EMPLOYEE, ROTUNDA TYSON, COMMUNICATIONS DISPATCHER I, UNDER SECTION 3-505(A) OF THE CHARTER OF THE CITY OF ATLANTA; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:29:55+00:00",
+   "kind": "official_agenda"
+  },
+  {
    "id": "meeting-4434",
    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4434",
    "title": "2026/12/16 10:00 AM Transportation Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
@@ -3372,7 +6073,5 @@
    "kind": "official_agenda"
   }
  ],
- "failed_urls": [
-  "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4351"
- ]
+ "failed_urls": []
 }

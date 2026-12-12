@@ -10,6 +10,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 from . import tavily_client
@@ -24,7 +25,7 @@ ET = ZoneInfo("America/New_York")
 SEED_MEETING_IDS = ["4280", "4351", "4341", "4434", "4302"]
 
 ITEM_RE = re.compile(
-    r"\[(?P<leg>\d{2}-[ORC]-\d{4})\s*:\s*(?P<body>[^\]]+?)\]\((?P<href>Detail_LegiFile\.aspx\?[^)\s]*)\)"
+    r"\[(?P<leg>\d{2}-[ORC]-\d{4})\s*:\s*(?P<body>[^\]]+?)\]\((?P<href>(?:https://atlantacityga\.iqm2\.com/Citizens/)?Detail_LegiFile\.aspx\?[^)\s]*)\)"
 )
 ZCASE_RE = re.compile(r"^(?P<z>[ZUV]-\d{2}-\d{1,3})\b[\s:-]*")
 TITLE_RE = re.compile(
@@ -43,14 +44,23 @@ def meeting_url(meeting_id: str) -> str:
 
 
 def discover() -> list[str]:
-    """Tavily Map over the council calendar. Returns meeting IDs found (may be empty; then use seeds)."""
+    """Tavily Map over the council calendar -> the call's record {url, urls_found, ids, retrieved_at, cached, error}.
+
+    Today Map returns 0 URLs for this calendar, so ingest uses SEED_MEETING_IDS and says so. A replay-mode cache miss
+    raises; it is never read as "0 found". Other errors are recorded in `error`, not hidden.
+    """
     try:
         r = tavily_client.call("map", url=CALENDAR_URL, max_depth=1, limit=60,
                                select_paths=[r"/Citizens/Detail_Meeting\.aspx.*"], allow_external=False)
-    except Exception:
-        return []
-    ids = re.findall(r"Detail_Meeting\.aspx\?ID=(\d+)", " ".join(r["result"].get("results", [])))
-    return sorted(set(ids))
+    except tavily_client.CacheMiss:
+        raise
+    except Exception as exc:
+        return {"url": CALENDAR_URL, "urls_found": None, "ids": [], "retrieved_at": None, "cached": False,
+                "error": f"{type(exc).__name__}: {exc}"}
+    urls = r["result"].get("results", [])
+    ids = sorted(set(re.findall(r"Detail_Meeting\.aspx\?ID=(\d+)", " ".join(urls))))
+    return {"url": CALENDAR_URL, "urls_found": len(urls), "ids": ids, "retrieved_at": r["retrieved_at"],
+            "cached": r["cached"], "error": None}
 
 
 def _clean(text: str) -> str:
@@ -98,7 +108,7 @@ def parse_meeting(meeting_id: str, url: str, title: str, raw: str, retrieved_at:
         seen.add(leg)
         body = _clean(im["body"])
         z = ZCASE_RE.match(body)
-        ev = Evidence(id=f"item-{meeting_id}-{leg}", url=BASE + html.unescape(im["href"]),
+        ev = Evidence(id=f"item-{meeting_id}-{leg}", url=urljoin(BASE, html.unescape(im["href"])),  # advanced Extract gives absolute links, basic relative
                       title=f"{leg} · {committee}", quote=body[:400], retrieved_at=retrieved_at, kind="official_agenda")
         evidence.append(ev)
         npu, dist = NPU_RE.search(body), DIST_RE.search(body)
@@ -112,14 +122,20 @@ def parse_meeting(meeting_id: str, url: str, title: str, raw: str, retrieved_at:
 
 def ingest(meeting_ids: list[str] | None = None) -> dict:
     """Map (discover) + one batched Extract of the meeting pages -> snapshot dict, saved to data/."""
-    found = discover()
+    map_call = discover()
+    found = map_call["ids"]
     ids = meeting_ids or sorted(set(SEED_MEETING_IDS) | (set(found) & set(SEED_MEETING_IDS)))
     # One Extract per page: a batched call returned truncated item text (lost NPU/district on 26-O-1702).
     from concurrent.futures import ThreadPoolExecutor
 
     def one(mid):
         try:
-            return mid, tavily_client.call("extract", urls=[meeting_url(mid)], extract_depth="basic", format="markdown")
+            r = tavily_client.call("extract", urls=[meeting_url(mid)], extract_depth="basic", format="markdown")
+            if not r["result"].get("results"):  # retry a failed page once, on its own, with advanced extraction
+                r = tavily_client.call("extract", urls=[meeting_url(mid)], extract_depth="advanced", format="markdown")
+            return mid, r
+        except tavily_client.CacheMiss:  # replay miss: raise, never fall back to anything
+            raise
         except Exception as exc:  # a failed page is reported, never fabricated
             return mid, exc
     meetings, items, evidence, failed, times, cached = [], [], [], [], [], []
@@ -133,7 +149,10 @@ def ingest(meeting_ids: list[str] | None = None) -> dict:
             meetings.append(mt.model_dump()); items += [i.model_dump() for i in its]; evidence += [e.model_dump() for e in evs]
             times.append(r["retrieved_at"]); cached.append(r["cached"])
     r = {"retrieved_at": min(times) if times else None, "cached": all(cached) if cached else False}
-    snap = {"retrieved_at": r["retrieved_at"], "from_cache": r["cached"], "map_found": found,
+    snap = {"retrieved_at": r["retrieved_at"], "from_cache": r["cached"], "map_found": found, "map_call": map_call,
+            "discovery": "mapped" if set(found) & set(ids) else "seeded",
+            "coverage": {"loaded": len(meetings), "expected": len(ids),
+                         "label": f"{len(meetings)} of {len(ids)} committees", "missing_urls": failed},
             "meetings": meetings, "items": items, "evidence": evidence, "failed_urls": failed}
     SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
     SNAPSHOT.write_text(json.dumps(snap, indent=1))
