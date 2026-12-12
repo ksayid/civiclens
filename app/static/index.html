@@ -58,7 +58,7 @@ textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--li
       <input id="q" type="text" placeholder="…or enter an Atlanta address or case number (e.g. U-26-19)">
       <button class="primary" id="go">Find the decision</button>
     </div>
-    <div class="samples">Try: <button data-q="U-26-19">U-26-19</button> <button data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button> <button data-q="26-O-1700">26-O-1700</button></div>
+    <div class="samples">Try: <button id="sampleNotice" type="button">Sample notice (recreated)</button> <button data-q="U-26-19">U-26-19</button> <button data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button> <button data-q="26-O-1700">26-O-1700</button></div>
   </section>
   <section class="panel" id="progress" hidden><ul id="steps"></ul></section>
   <section class="panel card" id="result" hidden></section>
@@ -86,6 +86,7 @@ $("file").onchange = e => setFile(e.target.files[0]);
 function setFile(f) { if (!f) return; file = f; $("preview").replaceChildren(el("img", { src: URL.createObjectURL(f), alt: "Uploaded notice" })); }
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { file = null; $("preview").replaceChildren(); $("q").value = b.dataset.q; go(); });
+$("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-19.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-19.png", { type: "image/png" })); go(); };
 $("go").onclick = go;
 $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 
