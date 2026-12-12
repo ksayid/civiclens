@@ -259,3 +259,73 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
 ```
 
 Other fixtures: `fixtures/ambiguous.json` (`432 Inman St SW` → 26-O-1513 / 26-O-1664), `fixtures/not_found.json` (`Z-99-999`).
+
+---
+
+# Around this address: `POST /api/area` (added Dec 12 ~14:45, branch `area-search`)
+
+Type an address instead of uploading a sign → every zoning case the City has mapped near it, the upcoming hearings
+nearby, and a short cited Claude digest. Implemented in `app/area.py`; mounted in `app/server.py`. `/api/card` is unchanged.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `text` | string | yes | Street address (`222 Kirkwood Rd NE`). ", Atlanta, GA" is appended when no city is given |
+| `radius_mi` | number | no | default `0.5`, clamped to 0.1–1.0 |
+| `years` | int | no | default `10` (cases whose docket year is in the last 10 years); `0` = all years. Older ones are counted in `older_count` |
+
+Errors: `400` empty text · `503` replay mode with nothing saved (same rules as `/api/card`).
+
+```bash
+curl -s -F "text=432 Inman St SW" http://localhost:8000/api/area
+```
+
+Sources, all official: the City of Atlanta address locator (`GIS_CompositeLocator_2024`), the City GIS layers
+Rezoning Cases / Special Use Permits / Land Use Amendments (spatial query within the radius), NPU and Council District
+polygons, and the loaded IQM2 committee agendas (upcoming hearings, placed with the same locator).
+
+```ts
+{
+  stages: { label, ok, detail, ms }[];   // Address placed → City zoning records searched → Upcoming hearings checked → Neighbourhood digest ready
+  area: {
+    match_status: "ok" | "needs_input";  // needs_input: the locator score was < 90. Show input_request + candidates (may be empty)
+    query: string; matched_address: string | null; geocode_score: number | null;
+    location: { lon: number; lat: number } | null;
+    npu: string | null; council_district: string | null;
+    radius_mi: number; since_year: number | null;
+    upcoming: AreaCase[];   // on a loaded committee agenda near the address, nearest first. These carry upcoming_hearing
+    cases: AreaCase[];      // City GIS history, newest docket year first, then nearest. A case already in `upcoming` is not repeated
+    older_count: number;    // cases before since_year (not listed)
+    counts: { rezoning, special_use_permit, land_use_amendment, upcoming: number };
+    digest: { headline: string | null; points: { text: string; case_ids: string[] }[]; questions_to_ask: string[] } | null;
+    sources: { label, url, retrieved_at }[];
+    input_request: string | null; candidates: string[];
+    result_cached: boolean; result_generated_at: string | null; source_mode: "live" | "cache";
+  }
+}
+
+type AreaCase = {
+  id: string;             // docket as the City records it: Z-25-067, U-22-025, CDP-25-026 (agenda items: Z-26-51 or 26-O-1664)
+  kind: "rezoning" | "special_use_permit" | "land_use_amendment" | "council_legislation";
+  kind_label: string;     // "Rezoning", "Special use permit", ...
+  year: number | null;    // from the docket number
+  summary: string;        // deterministic from the record: "Rezoning R-4 → NC-15 (0.21 acres)", "Special use permit: Personal Care Home"
+  address: string | null; // SUP and agenda items only (rezoning polygons have no address field)
+  city_status: string | null;  // the City's own label, shown verbatim: GIS "Complete" / "Pending" / "Filed" / "Denied" / "Approved",
+                               // or "Listed on upcoming committee agenda". Never say "approved" for "Complete".
+  ordinance_id: string | null; ordinance_url: string | null;  // ordinance_url = City final-action PDF when linked
+  distance_mi: number; on_property: boolean;                  // on_property: the address falls inside this case's parcel
+  upcoming_hearing: Meeting | null;   // parsed agenda fields only (same rule as the action card); use it for date/time/place
+  legislation_id: string | null;      // when on a loaded agenda → open the action card with POST /api/card text=<id>
+  source: { label: string; url: string; retrieved_at: string };  // url = the City GIS record (HTML) or the agenda item
+};
+```
+
+Rendering rules:
+- Hearing date/time/room only from `upcoming_hearing`. The digest is told not to state them, and server-side checks drop any point that names a date or time that isn't a listed hearing day.
+- Digest `case_ids` always exist in `upcoming`/`cases`. Render them as chips that scroll to the case row. Points citing unknown ids are dropped server-side.
+- Show `city_status` verbatim with the label "City record". Link `ordinance_url` as "Final action (PDF)" and `source.url` as "City record".
+- For an `upcoming` item, offer "Open action card" → `POST /api/card` with `text=<legislation_id>`. It already has a saved result for every agenda U/Z case.
+- No people's names are ever returned (grantee/approver fields are never requested from the GIS).
+
+Fixtures (real output, generated live): `fixtures/area_hero.json` (222 Kirkwood Rd NE: U-26-19 on the property + 8 cases),
+`fixtures/area_432_inman.json` (2 upcoming on the property + 16 cases), `fixtures/area_needs_input.json`.

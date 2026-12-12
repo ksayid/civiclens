@@ -15,6 +15,8 @@ from .resolve import resolve
 app = FastAPI(title="CivicLens")
 from .entry import router as entry_router  # noqa: E402  POST /api/card, the UI contract (CONTRACT.md)
 app.include_router(entry_router)
+from .area import router as area_router  # noqa: E402  POST /api/area, address -> nearby zoning activity
+app.include_router(area_router)
 STATIC = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 SAMPLES = Path(__file__).resolve().parent.parent / "demo" / "samples"  # local test images, not committed
