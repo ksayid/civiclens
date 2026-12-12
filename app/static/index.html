@@ -624,7 +624,7 @@ function renderArea(a) {
 
   // head: where, and how much has happened here (counts as data)
   const yrs = a.since_year ? ` · since ${a.since_year}` : "";
-  const head = el("div", {}, el("p", { class: "eyebrow", text: `Around this address · within ${a.radius_mi} mi${yrs}` }), el("h2", { class: "areah2", text: a.matched_address || a.query }));
+  const head = el("div", {}, el("p", { class: "eyebrow", text: `Around this address · within ${a.radius_mi} mi` }), el("h2", { class: "areah2", text: a.matched_address || a.query }));
   const pills = el("div", { class: "pills" });
   if (a.npu) pills.append(el("span", { class: "tag", text: `NPU ${a.npu}` }));
   if (a.council_district) pills.append(el("span", { class: "tag", text: `Council District ${a.council_district}` }));
@@ -635,6 +635,8 @@ function renderArea(a) {
     el("div", {}, el("b", { text: String(n.rezoning || 0) }), el("span", { text: "Rezonings" })),
     el("div", {}, el("b", { text: String(n.special_use_permit || 0) }), el("span", { text: "Special use permits" })),
     el("div", {}, el("b", { text: String(n.land_use_amendment || 0) }), el("span", { text: "Land use amendments" }))));
+  { const listed = (a.cases || []).length, older = a.older_count || 0;  // counts are all years; the table lists since_year onward
+    head.append(el("p", { class: "cmp-note", text: `Counts cover all years within ${a.radius_mi} mi.` + (a.since_year ? ` ${listed} case${listed === 1 ? "" : "s"} since ${a.since_year} ${listed === 1 ? "is" : "are"} listed below` + (older ? `; ${older} older ${older === 1 ? "is" : "are"} counted but not listed.` : ".") : "") })); }
   kids.push(el("div", { class: "r-head" }, head));
 
   // digest with case chips that jump to the case
