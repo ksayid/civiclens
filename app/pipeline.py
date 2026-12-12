@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 from datetime import datetime, timezone
 
-from . import agendas, card as cardcheck, claude, history, tavily_client
+from . import agendas, card as cardcheck, claude, discovery, history, tavily_client
 from .models import ActionCard, AgendaItem, Evidence, NoticeFields, RecordAction
 from .resolve import resolve
 
@@ -21,8 +21,15 @@ def _step(steps: list, label: str, ok: bool = True, detail: str = "", t0: float 
 
 
 def load_items() -> tuple[list[AgendaItem], list[Evidence], dict]:
+    """Loaded snapshot + agendas found earlier by Tavily discovery (data/discovered_agendas.json)."""
     snap = agendas.load_snapshot() or agendas.ingest()
-    return ([AgendaItem(**i) for i in snap["items"]], [Evidence(**e) for e in snap["evidence"]], snap)
+    items, evidence = [AgendaItem(**i) for i in snap["items"]], [Evidence(**e) for e in snap["evidence"]]
+    found_items, found_ev = discovery.load()
+    have = {(i.meeting.id, i.legislation_id) for i in items}
+    items += [i for i in found_items if (i.meeting.id, i.legislation_id) not in have]
+    ev_ids = {e.id for e in evidence}
+    evidence += [e for e in found_ev if e.id not in ev_ids]
+    return items, evidence, snap
 
 
 # ---- Context search (PLAN §6D): optional, never blocks the card --------------------------------------------------
@@ -166,19 +173,37 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     items, all_ev, snap = load_items()
     cov, mc = snap.get("coverage") or {}, snap.get("map_call") or {}
     seeded = snap.get("discovery", "seeded") == "seeded"
+    found_earlier = len({i.meeting.id for i in items} - {m["id"] for m in snap["meetings"]})
     _step(steps, "Official agendas loaded from seeded meeting pages" if seeded else "Official agendas loaded from mapped calendar",
           True, f"{cov.get('label') or str(len(snap['meetings'])) + ' meetings'}"
           + (f" · Tavily Map found {mc['urls_found']} calendar URLs" if mc.get("urls_found") is not None else "")
-          + f" · retrieved {snap['retrieved_at']}" + (" · cached" if snap.get("from_cache") else ""), t0)
+          + f" · retrieved {snap['retrieved_at']}" + (" · cached" if snap.get("from_cache") else "")
+          + (f" · +{found_earlier} meeting(s) found earlier by Tavily search" if found_earlier else ""), t0)
     card = ActionCard(match_status="unavailable", snapshot_as_of=snap["retrieved_at"])
     if not query:
         card.uncertainties = ["No case number, legislation number or address could be read from the input."]
         return {"steps": steps, "fields": fields and fields.model_dump(), "card": card.model_dump(), "cache_mode": tavily_client.cache_mode()}
 
     res = resolve(query, items)
+    searched = False
+    if res["status"] == "not_found":  # not in the loaded agendas: find the official agenda with Tavily, cache it
+        t0 = time.time()
+        try:
+            found = discovery.find(query)
+            searched = found["searched"]
+            if searched:
+                _step(steps, "Searched the City's agenda site (Tavily)", bool(found["found"]), discovery.describe(found), t0)
+            if found["found"]:
+                items, all_ev, snap = load_items()
+                res = resolve(query, items)
+        except tavily_client.CacheMiss:
+            raise  # replay mode: a lookup that was never run live is an error (503), never a quiet "not found"
+        except Exception as exc:  # search failure is reported, never turned into a guess
+            _step(steps, "Agenda search unavailable", False, type(exc).__name__, t0)
     _step(steps, {"matched": "Matching legislation found", "ambiguous": "Possible matches found",
-                  "not_found": "No matching case in the loaded agendas"}[res["status"]], res["status"] == "matched",
-          ", ".join(f"{m.zoning_case_id or ''} → {m.legislation_id}" for m in res["matches"][:3]))
+                  "not_found": "No official agenda found" if searched else "No matching case in the loaded agendas"}[res["status"]],
+          res["status"] == "matched",
+          ", ".join(list(dict.fromkeys(f"{m.zoning_case_id or ''} → {m.legislation_id}" for m in res["matches"]))[:3]))
     card.match_status = res["status"]
     if res["status"] != "matched":
         card.possible_matches = res["matches"][:5]
@@ -273,8 +298,10 @@ def run(*, text: str | None = None, image: bytes | None = None, media_type: str 
         stance: str = "questions", use_claude: bool = True, fresh: bool = False) -> dict:
     mode = "off" if fresh else os.getenv("RESULT_CACHE", "on").lower()
     path = RESULT_DIR / f"{_result_key(text, image, stance, use_claude)}.json"
-    if mode != "off" and path.exists():
-        saved = json.loads(path.read_text())
+    saved = json.loads(path.read_text()) if mode != "off" and path.exists() else None
+    if saved and saved["output"]["card"]["match_status"] == "not_found" and mode != "only":
+        saved = None  # a "not found" may since have been found by Tavily discovery: look again
+    if saved:
         out = saved["output"]
         out["card"]["result_cached"], out["card"]["result_generated_at"] = True, saved["generated_at"]
         out["steps"] = [{"label": "Replayed saved result", "ok": True, "detail": f"generated {saved['generated_at']}", "ms": None}] + out["steps"]
@@ -284,7 +311,7 @@ def run(*, text: str | None = None, image: bytes | None = None, media_type: str 
         raise ResultCacheMiss("RESULT_CACHE=only and this input has no saved result")
     out = _run(text=text, image=image, media_type=media_type, stance=stance, use_claude=use_claude)
     card = out["card"]
-    complete = card["match_status"] != "unavailable" and not any("unavailable" in s["label"] for s in out["steps"])
+    complete = card["match_status"] not in ("unavailable", "not_found") and not any("unavailable" in s["label"] for s in out["steps"])
     if use_claude and complete:  # only save complete results, never a degraded card
         RESULT_DIR.mkdir(parents=True, exist_ok=True)
         generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
