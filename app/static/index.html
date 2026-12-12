@@ -56,6 +56,19 @@ button { font:inherit; color:inherit; cursor:pointer; }
 #preview { display:flex; gap:12px; align-items:center; margin-top:12px; }
 #preview img { height:64px; border:1.5px solid var(--ink); border-radius:3px; }
 #preview .name { font:13px var(--mono); color:var(--muted); word-break:break-all; }
+#preview .acts { display:flex; gap:14px; margin-top:4px; }
+img.zoomable { cursor:zoom-in; }
+img.zoomable:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+/* Sign viewer: the uploaded sign, enlarged. Click the image to switch between fit-to-screen and actual size. */
+#zoom { padding:0; border:2px solid var(--ink); border-radius:4px; background:var(--card); color:var(--ink); max-width:min(96vw, 1400px); max-height:94vh; box-shadow:var(--sh); overflow:hidden; }
+#zoom::backdrop { background:rgba(14,14,20,.8); }
+#zoom .zbar { display:flex; gap:16px; align-items:center; padding:10px 14px; border-bottom:2px solid var(--ink); }
+#zoom .zbar .k { flex:1; }
+#zoom .zwrap { overflow:auto; max-height:calc(94vh - 50px); background:var(--paper); }
+#zoom .zwrap img { display:block; margin:auto; max-width:min(calc(96vw - 4px), 1396px); max-height:calc(94vh - 54px); cursor:zoom-in; }
+#zoom.full .zwrap img { max-width:none; max-height:none; cursor:zoom-out; }
+#zoom .zhint { font:13px var(--narrow); color:var(--muted); }
+@media (max-width:600px) { #zoom .zhint { display:none; } }
 .linkbtn { background:none; border:0; padding:0; color:var(--blue); font:600 14px var(--narrow); text-decoration:underline; text-underline-offset:3px; }
 .or { margin:18px 0 8px; }
 .qrow { display:flex; gap:10px; flex-wrap:wrap; }
@@ -334,6 +347,10 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
         <input id="file" type="file" accept="image/jpeg,image/png" hidden>
       </div>
       <div id="preview" hidden></div>
+      <dialog id="zoom" aria-labelledby="zoomTitle">
+        <div class="zbar"><span class="k" id="zoomTitle">The sign you submitted</span><span class="zhint" id="zoomHint">Click the sign for actual size</span><button type="button" class="linkbtn" id="zoomClose">Close ✕</button></div>
+        <div class="zwrap"><img id="zoomImg" alt=""></div>
+      </dialog>
       <div class="k or">Or type a case number or address</div>
       <div class="qrow">
         <input id="q" type="text" placeholder="U-26-19 or 222 Kirkwood Rd NE" autocomplete="off" spellcheck="false" aria-label="Case number or Atlanta address">
@@ -431,10 +448,36 @@ window.addEventListener("paste", e => {
   const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/"));
   if (f) { setFile(f); go(); }
 });
+/* ---------- sign viewer ---------- */
+let zoomReturn = null;  // element to refocus when the viewer closes
+function zoomable(img) {  // only the user's submitted sign (never the sample's "Try this sign" button)
+  img.classList.add("zoomable"); img.tabIndex = 0; img.setAttribute("role", "button");
+  img.setAttribute("aria-label", "Enlarge the sign"); img.title = "Enlarge";
+  img.onclick = () => openZoom(img);
+  img.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(img); } };
+  return img;
+}
+function openZoom(img) {
+  const d = $("zoom"), z = $("zoomImg");
+  zoomReturn = document.activeElement;
+  z.src = img.currentSrc || img.src; z.alt = img.alt || "The sign you submitted";
+  d.classList.remove("full"); $("zoomHint").textContent = "Click the sign for actual size";
+  d.showModal(); $("zoomClose").focus();
+}
+$("zoomClose").onclick = () => $("zoom").close();
+$("zoom").addEventListener("click", e => { if (e.target === $("zoom")) $("zoom").close(); });  // backdrop
+$("zoom").addEventListener("close", () => { if (zoomReturn && document.contains(zoomReturn)) zoomReturn.focus(); zoomReturn = null; });
+$("zoomImg").onclick = () => {
+  const full = $("zoom").classList.toggle("full");
+  $("zoomHint").textContent = full ? "Click the sign to fit the screen" : "Click the sign for actual size";
+};
+
 function setFile(f, meta = null) {
   if (!f) return; file = f; fileURL = URL.createObjectURL(f); fileMeta = meta;
   const rm = el("button", { type: "button", class: "linkbtn", text: "Remove" }); rm.onclick = clearFile;
-  $("preview").replaceChildren(el("img", { src: fileURL, alt: "Selected notice" }), el("div", {}, el("div", { class: "name", text: f.name }), rm));
+  const thumb = zoomable(el("img", { src: fileURL, alt: "Selected notice" }));
+  const big = el("button", { type: "button", class: "linkbtn", text: "Enlarge" }); big.onclick = () => openZoom(thumb);
+  $("preview").replaceChildren(thumb, el("div", {}, el("div", { class: "name", text: f.name }), el("div", { class: "acts" }, big, rm)));
   $("preview").hidden = false;
 }
 function clearFile() { file = null; fileMeta = null; $("preview").replaceChildren(); $("preview").hidden = true; $("file").value = ""; }
@@ -773,7 +816,7 @@ function needsInput(c, f, box) {
   }
   right.append(el("p", { class: "cmp-note", text: "CivicLens won't guess a case number. Nothing was looked up yet." }));
   if (f && f.visible_text) right.append(el("details", {}, el("summary", { text: "What Claude could read" }), el("p", { text: f.visible_text })));
-  const fig = submittedURL ? el("figure", { style: "margin:0" }, el("img", { src: submittedURL, alt: "The notice you submitted" }), credit()) : el("div");
+  const fig = submittedURL ? el("figure", { style: "margin:0" }, zoomable(el("img", { src: submittedURL, alt: "The notice you submitted" })), credit()) : el("div");
   const kids = [provenance(c), el("div", { class: "ask" }, fig, right)];
   kids.forEach((k, i) => k.style.setProperty("--i", i));
   box.className = "rise"; box.append(...kids);
@@ -904,7 +947,7 @@ function signPanel(f, c, matched) {
   if (matched) notes.push("The right column comes only from the official agenda record, never from the model.");
   const signId = (f.zoning_case_id || "").replace(/ \(you confirmed\)$/, "");
   if (matched && signId && c.zoning_case_id && signId !== c.zoning_case_id) notes.push(`${signId} and ${c.zoning_case_id} are the same number written two ways.`);
-  const fig = submittedURL ? el("figure", {}, el("img", { src: submittedURL, alt: "The notice you submitted" }), c.is_labelled_recreation ? el("figcaption", {}, el("span", { class: "rec", text: "Labelled recreation" })) : null, credit()) : el("div");
+  const fig = submittedURL ? el("figure", {}, zoomable(el("img", { src: submittedURL, alt: "The notice you submitted" })), c.is_labelled_recreation ? el("figcaption", {}, el("span", { class: "rec", text: "Labelled recreation" })) : null, credit()) : el("div");
   return el("section", { class: "blk" }, el("h3", { text: matched ? "The sign, checked against the record" : "What Claude read on the sign" }),
     el("div", { class: "cmp-wrap" }, fig, el("div", {}, t, el("p", { class: "cmp-note", text: notes.join(" ") }))));
 }
