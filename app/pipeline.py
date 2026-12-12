@@ -9,8 +9,8 @@ import time
 from pathlib import Path
 from datetime import datetime, timezone
 
-from . import agendas, card as cardcheck, claude, tavily_client
-from .models import ActionCard, AgendaItem, Evidence, NoticeFields
+from . import agendas, card as cardcheck, claude, history, tavily_client
+from .models import ActionCard, AgendaItem, Evidence, NoticeFields, RecordAction
 from .resolve import resolve
 
 
@@ -108,7 +108,22 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     if fields:
         card.sign_type, card.printed_hearing_date = fields.sign_type, fields.printed_hearing_date
     card.next_listed_hearing = item.meeting if future else None
-    _step(steps, "Hearing details checked", bool(future), f"{item.meeting.committee} · {item.meeting.starts_at}")
+    _step(steps, "Hearing details checked" if future else "Listed meeting has passed", bool(future),
+          f"{item.meeting.committee} · {item.meeting.starts_at}")
+    record_actions, draft_minutes = [], False
+    if not future:  # decided or past case: what the official record says happened
+        try:
+            t0 = time.time()
+            record_actions, hist_ev, draft_minutes = history.fetch_history(item.detail_url, item.legislation_id)
+            evidence += hist_ev
+            _step(steps, "Legislative history checked", bool(record_actions), f"{len(record_actions)} recorded action(s)", t0)
+        except Exception as exc:
+            _step(steps, "Legislative history unavailable", False, type(exc).__name__)
+        if not record_actions:  # fall back to results printed on the past meeting page(s)
+            record_actions = [RecordAction(date=m.meeting.starts_at, body=m.meeting.committee, action=m.recorded_action,
+                                           meeting_id=m.meeting.id, evidence_id=m.meeting.source_id)
+                              for m in res["matches"] if m.recorded_action and m.meeting.starts_at]
+    card.record_actions = record_actions
 
     try:
         t0 = time.time()
@@ -120,14 +135,19 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 
     card.evidence = list({e.id: e for e in evidence}.values())
     gaps = cardcheck.known_gaps(item)
-    card.documented_status = cardcheck.STATUS_LISTED if future else cardcheck.STATUS_PAST
+    status = cardcheck.status_for(bool(future), record_actions)
+    card.documented_status = status
+    if draft_minutes:
+        gaps.append("The official legislative history marks these meeting minutes as draft.")
     card.uncertainties = list(gaps)
     if use_claude:
         try:
             t0 = time.time()
             draft = claude.draft_card(user_input={"text": text, "notice": fields and fields.model_dump()},
-                                      matches=res["matches"], evidence=card.evidence, known_gaps=gaps, stance=stance)
-            checked, fixes = cardcheck.finalize(draft, item=item, matches=res["matches"], evidence=card.evidence, future=bool(future))
+                                      matches=res["matches"], evidence=card.evidence, known_gaps=gaps, stance=stance,
+                                      documented_status=status, record_actions=record_actions, decided=not future)
+            checked, fixes = cardcheck.finalize(draft, item=item, matches=res["matches"], evidence=card.evidence,
+                                                future=bool(future), status=status)
             for k, v in checked.items():
                 setattr(card, k, v)
             _step(steps, "Action card ready", True, f"{len(card.claims)} cited claims"
@@ -142,7 +162,7 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 # RESULT_CACHE=on (default) replay a saved card for identical input, else compute and save · off always recompute ·
 # only replay or fail. Replayed cards are labelled (card.result_cached + result_generated_at); never silent.
 RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
-RESULT_VERSION = "3"  # bump when card semantics change; old results are never replayed
+RESULT_VERSION = "5"  # bump when card semantics change; old results are never replayed
 
 
 class ResultCacheMiss(RuntimeError):

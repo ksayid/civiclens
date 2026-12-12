@@ -69,6 +69,9 @@ def _address(body: str) -> str | None:
         if re.fullmatch(r"(NE|NW|SE|SW|NORTHEAST|NORTHWEST|SOUTHEAST|SOUTHWEST)", p, re.I) or re.match(r"(AND|&)?\s*\d+\s", p, re.I):
             kept.append(p)
         else:
+            d = re.match(r"(NE|NW|SE|SW)\b", p, re.I)  # "NW (AKA AS 3030 ...": keep the direction, drop the aside
+            if d:
+                kept.append(d.group(1))
             break
     a = re.sub(r"\s+", " ", " ".join(kept)).title()
     return re.sub(r"\b(Ne|Nw|Se|Sw)\b", lambda d: d.group(1).upper(), a)
@@ -99,10 +102,11 @@ def parse_meeting(meeting_id: str, url: str, title: str, raw: str, retrieved_at:
                       title=f"{leg} · {committee}", quote=body[:400], retrieved_at=retrieved_at, kind="official_agenda")
         evidence.append(ev)
         npu, dist = NPU_RE.search(body), DIST_RE.search(body)
+        after = re.match(r"\s*([A-Z][A-Za-z]+(?: [A-Za-z]+){0,4}(?: \[[^\]|]+\])?)\s*\|", raw[im.end():im.end() + 120])
         items.append(AgendaItem(
             zoning_case_id=z["z"] if z else None, legislation_id=leg, property_address=_address(body),
             raw_item_text=body, meeting=meeting, npu=npu["n"] if npu else None, district=dist["d"] if dist else None,
-            evidence_ids=[ev.id, page_ev.id], detail_url=ev.url))
+            evidence_ids=[ev.id, page_ev.id], detail_url=ev.url, recorded_action=after.group(1) if after else None))
     return meeting, items, evidence
 
 
