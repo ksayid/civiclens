@@ -415,6 +415,7 @@ def _keys_for(case_id: str, ids: list[str | None], addresses: list[str | None]) 
 
 LISTING_RE = re.compile(r"zillow|redfin|realtor\.com|homes\.com|xome|trulia|apartments\.com|loopnet|propertyshark|movoto|"
                         r"compass\.com|estately|rent\.com|maps\.google|google\.com/maps|/homedetails/|/properties/|/property/|/listing")
+PLANNING_RE = re.compile(r"REZON|ZONING|SPECIAL USE|PERMIT|NPU|PROPOSAL|PLANNED|DEVELOPMENT|CONSTRUCTION")
 SUFFIX_WORDS = {"STREET": "ST", "ROAD": "RD", "AVENUE": "AVE", "DRIVE": "DR", "LANE": "LN", "BOULEVARD": "BLVD",
                 "PLACE": "PL", "COURT": "CT", "CIRCLE": "CIR", "PARKWAY": "PKWY", "WAY": "WAY", "TERRACE": "TER"}
 
@@ -459,10 +460,15 @@ def local_coverage(area: dict, actions: list[FinalAction]) -> tuple[list[NewsIte
     plans = [(u["id"], u.get("address")) for u in area["upcoming"] if u.get("address")][:2]
     decided = sorted([a for a in actions if a.property_address], key=lambda a: (not contested(a), -(a.council_result_date or "0")[:4].isdigit()))
     plans += [(a.case_id, a.property_address) for a in decided][: 4 - len(plans)]
+    # Then the newest cases that carry their own address (special use permits), e.g. downtown where rezonings are rare.
+    plans += [(c["id"], c["address"]) for c in area["cases"] if c.get("address") and c["id"] not in dict(plans)][: max(0, 4 - len(plans))]
+    what = {c["id"]: (c["summary"].split(": ", 1)[1] if ": " in c["summary"] else c["kind_label"]).lower()
+            for c in area["upcoming"] + area["cases"]}
     queries = []
     for cid, addr in plans:
         z = norm_zoning(cid) or cid
-        queries.append((cid, f"{z} {_street(addr) or addr} Atlanta rezoning"))
+        topic = "rezoning" if what.get(cid, "").startswith("rezoning") or cid.startswith("Z") else what.get(cid, "zoning")
+        queries.append((cid, f"{z} {_street(addr) or addr} Atlanta {topic}"))
 
     def one(job):
         cid, q = job
@@ -475,17 +481,23 @@ def local_coverage(area: dict, actions: list[FinalAction]) -> tuple[list[NewsIte
     for cid, q, r in answers:
         for x in r["result"].get("results", []):
             url = x.get("url") or ""
-            if url in seen or any(d in url for d in SKIP_NEWS) or LISTING_RE.search(url):
+            host = urllib.parse.urlparse(url).netloc.lower()
+            title_key = " ".join((x.get("title") or "").lower().split())
+            if url in seen or title_key in seen or any(d in url for d in SKIP_NEWS) or LISTING_RE.search(url) \
+                    or host.startswith(("stage.", "staging.")) or ".stage." in host:
                 continue
+            webpage = not url.lower().split("?")[0].endswith(".pdf") and not re.search(r"\.(gov|mil)(/|$)", host + "/")
             text = " ".join(f"{x.get('title', '')} {x.get('content', '')} {x.get('raw_content') or ''}".upper().split())
             if "ATLANTA" not in text:
                 continue
             hits = [(c, k) for c, k in strong if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", text)]
-            if not hits and not url.lower().endswith(".pdf") and ".gov" not in url and re.search(r"REZON|ZONING", text):
+            if hits and not any("-" in k for _, k in hits) and not (webpage and PLANNING_RE.search(text)):
+                hits = []  # an address alone (e.g. "201 WASHINGTON" in a contractor list) is not enough
+            if not hits and webpage and re.search(r"REZON|ZONING", text):
                 hits = [(cid, k) for k in _street_keys(addr_of.get(cid)) if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", text)][:1]
             if not hits:
                 continue
-            seen.add(url)
+            seen.update({url, title_key})
             news.append(NewsItem(id=f"N{len(news) + 1}", title=(x.get("title") or url)[:200], url=url,
                                  site=urllib.parse.urlparse(url).netloc.removeprefix("www."),
                                  snippet=" ".join((x.get("content") or "").split())[:300] or None,

@@ -45,7 +45,8 @@ def go(job):
 
 
 AREA = ["222 Kirkwood Rd NE", "432 Inman St SW", "2400 Leila Ln SE",  # POST /api/area demo addresses (default radius/years)
-        "222 Kirkwood Road NE", "3012 Arden Road NW", "2400 and 2413 Leila Lane SE"]  # as the card link sends them
+        "222 Kirkwood Road NE", "3012 Arden Road NW", "2400 and 2413 Leila Lane SE",  # as the card link sends them
+        "90 Broad St SW"]  # the Build Day venue (Silicon South Group HQ, formerly RenderATL HQ)
 jobs += [("area", a) for a in AREA]
 print(f"{len(jobs)} inputs")
 with ThreadPoolExecutor(4) as pool:

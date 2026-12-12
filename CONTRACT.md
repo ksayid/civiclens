@@ -395,7 +395,8 @@ type NewsItem = {
 };
 ```
 
-Kept only if the page says Atlanta and names a nearby case number / ordinance / house-number address. A street-name-only
+Kept only if the page says Atlanta and names a nearby case number / ordinance (anywhere), or a house-number address on a
+non-PDF, non-.gov/.mil page that uses planning words (zoning, permit, development…). A street-name-only
 match counts just for the case its own search was about, on a non-.gov, non-PDF page that also mentions zoning. Listing sites,
 social media, IQM2/atlantaga.gov/the PDFs themselves are excluded. Label news as "Local coverage (not official)".
 
@@ -407,7 +408,8 @@ Real example in `fixtures/area_hero.json`: Z-25-067 (78/88 Howard St NE) Staff "
 "Approval conditional" · "ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]" 2026-05-18, plus Urbanize / Busybody / Rough Draft coverage (N1–N4).
 
 Prewarmed (`RESULT_CACHE=only` replays): 222 Kirkwood Rd NE, 222 Kirkwood Road NE, 432 Inman St SW, 2400 Leila Ln SE,
-2400 and 2413 Leila Lane SE, 3012 Arden Road NW. Multi-parcel inputs ("2400 and 2413 Leila Lane SE") are placed at the first parcel.
+2400 and 2413 Leila Lane SE, 3012 Arden Road NW, 90 Broad St SW (the venue: U-24-042 hotel permit at 88 Elliott St SW ↔
+Urbanize's Centennial Yards hotel coverage). Multi-parcel inputs ("2400 and 2413 Leila Lane SE") are placed at the first parcel.
 
 Rendering rules:
 - Hearing date/time/room only from `upcoming_hearing`. The digest is told not to state them, and server-side checks drop any point that names a date or time that isn't a listed hearing day.
