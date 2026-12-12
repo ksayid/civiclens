@@ -49,6 +49,5 @@ Matches the app at main fbade8b (Dec 12 2026, ~3:15 PM ET). 311 words without th
 2. **Slide 3:** Record with RESULT_CACHE=only TAVILY_CACHE=only so nothing waits on a live call. This slide is the fallback if the demo stalls.
 3. **Slide 5:** Prewarm before recording (uv run python -m scripts.prewarm). In my run on port 8000 the U-26-19 card was generated live and took 28 seconds; the WABE and address results replayed instantly.
 4. **Slide 9:** All three are true in the repo history (Map 0 URLs in the app's own trace; recreations taken off the page; commit 4ec5a7a fixed the redaction that hid NPU/district). Keep the two you want to say; the third card is optional.
-5. **Slide 10:** The QR points at this deck. Share it publicly on claude.ai or scanners hit a sign-in page. To retarget it, change QR_URL near the bottom of the file.
 
 Fact sources: `civiclens/SAMPLE_SOURCES.md` (WABE photo, published Sep 17 2026), `civiclens/fixtures/z26_21_card.json` (26-O-1218: favorable 5–0 May 27, adopted 13–0 Jun 1), `civiclens/fixtures/hero_card.json` (U-26-19), the app trace ("Tavily Map found 0 calendar URLs"), and the venue address search (90 Broad St SW, 27 cases within ½ mile).
