@@ -60,7 +60,7 @@ type NoticeFields = {               // only what the image visibly shows (app/mo
 
 `ActionCard` is PLAN.md §7 (`app/models.py`):
 - **`match_status`:** `matched | ambiguous | not_found | unavailable | needs_input`.
-- **Core fields:** `zoning_case_id`, `legislation_id`, `property_address`, `proposal_summary`, `documented_status`, `next_listed_hearing` (`Meeting`: `id, committee, starts_at, location, source_id, url`), `claims[{text, evidence_ids}]`, `questions_to_ask[]`, `public_comment`, `uncertainties[]`, `evidence[{id, url, title, quote, retrieved_at, kind}]`, `snapshot_as_of`.
+- **Core fields:** `zoning_case_id`, `legislation_id`, `property_address`, `proposal_summary`, `documented_status`, `next_listed_hearing` (`Meeting`: `id, committee, starts_at, location, source_id, url`), `claims[{text, evidence_ids, quote}]`, `questions_to_ask[]`, `public_comment`, `uncertainties[]`, `evidence[{id, url, title, quote, retrieved_at, kind}]`, `snapshot_as_of`.
 - **Extras:**
   - `possible_matches[]` (`AgendaItem`, when ambiguous)
   - `sign_type` (Z/U/V/T, from the image)
@@ -68,6 +68,18 @@ type NoticeFields = {               // only what the image visibly shows (app/mo
   - `candidates[]` (needs_input: possible readings, possibly empty)
   - `printed_hearing_date`
   - `notice_type` and `printed_contact`, always null and kept only for compatibility.
+
+### Server-side guarantees (`app/card.finalize`, after Claude drafts an ActionCard-shaped `ClaudeCard`)
+
+- **Ids, address and hearing are overwritten from our records.** `zoning_case_id`, `legislation_id`, `property_address` and `next_listed_hearing` come from the parsed agenda, never from Claude.
+- **`documented_status` is fixed text,** exactly one of `"Listed on upcoming committee agenda"` or `"Listed on a committee agenda whose meeting date has passed"`, and null when not matched.
+- **Claims citing unknown evidence ids are dropped.**
+- **`Claim.quote` is a verbatim substring** of the cited stored excerpt; a non-verbatim quote is nulled, not shown.
+- **URLs in prose are checked.** Any URL that isn't one of our evidence URLs becomes `[link removed]`.
+- **`questions_to_ask` has 3–5 items.**
+- **`public_comment` is checked against the rules:** 80–120 words, contains `[name]`, contains both ids, no claimed residence or stance unless the user chose a stance. If it fails, a neutral template replaces it.
+- **`uncertainties` start with the known gaps** from the record: no ZRB/NPU recommendation, missing NPU or district. Claude's own caveats follow.
+- **The "Action card ready" stage `detail`** lists every correction made (e.g. "comment replaced by template"), or "all checks passed".
 
 ### `needs_input`
 
@@ -78,6 +90,7 @@ Returned when an image has no readable case number, or an unclear one. The pipel
 
 Rendering rules:
 - Every claim's `evidence_ids` exist in `evidence`; claims without them are dropped server-side.
+- When `quote` is set, show it as the claim's supporting excerpt, linked to the cited evidence. When null, show the claim with its source link only.
 - The hearing, `.ics` and calendar button use only `next_listed_hearing` (parsed agenda fields), never prose. It is null if the meeting is past or unknown.
 - **When `source_mode` is `"cache"`,** show "Cached source replay · retrieved {snapshot_as_of}".
 - **When `result_cached` is true,** also show "Replayed saved result · generated {result_generated_at}".
@@ -97,8 +110,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   {
    "label": "Official agendas loaded",
    "ok": true,
-   "detail": "4 meetings · retrieved 2026-12-12T18:41:25+00:00 · cached",
-   "ms": 1
+   "detail": "4 meetings · retrieved 2026-12-12T19:18:24+00:00 · cached",
+   "ms": 0
   },
   {
    "label": "Matching legislation found",
@@ -121,8 +134,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   {
    "label": "Action card ready",
    "ok": true,
-   "detail": "6 cited claims",
-   "ms": 24748
+   "detail": "7 cited claims · all checks passed",
+   "ms": 32231
   }
  ],
  "extracted": null,
@@ -131,8 +144,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   "zoning_case_id": "U-26-19",
   "legislation_id": "26-O-1700",
   "property_address": "222 Kirkwood Road NE",
-  "proposal_summary": "Case U-26-19 is a request for a special use permit to operate a personal care home at 222 Kirkwood Road NE. It is filed as City of Atlanta l…",
-  "documented_status": "Ordinance 26-O-1700 (zoning case U-26-19) is listed on the agenda for the Atlanta City Council Zoning Committee Regular Committee Meeting on…",
+  "proposal_summary": "This is a request for a special use permit that would allow a personal care home at 222 Kirkwood Road NE, under Section 16-06A.005(1)(G) of …",
+  "documented_status": "Listed on upcoming committee agenda",
   "next_listed_hearing": {
    "id": "4280",
    "committee": "Zoning Committee",
@@ -143,27 +156,30 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   },
   "claims": [
    {
-    "text": "Zoning case U-26-19 corresponds to council legislation 26-O-1700. The official agenda item for 26-O-1700 begins with 'U-26-19'.",
+    "text": "Zoning case U-26-19 appears on the Zoning Committee agenda as ordinance (legislation) 26-O-1700.",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "U-26-19 AN ORDINANCE BY ZONING COMMITTEE"
    },
    {
-    "text": "The item is 'AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G) FOR PRO…",
+    "text": "The ordinance concerns a special use permit for a personal care home under Section 16-06A.005(1)(G).",
     "evidence_ids": [
      "item-4280-26-O-1700"
-    ]
+    ],
+    "quote": "FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G)"
    },
    "…"
   ],
   "questions_to_ask": [
-   "How many residents would the proposed personal care home serve, and what does the application say about staffing and operations?",
-   "Are any conditions proposed to be attached to the special use permit?",
+   "How many residents would the proposed personal care home serve, and what staffing or operating arrangements are described in the application…",
+   "What criteria does the City use to evaluate a special use permit under Section 16-06A.005(1)(G)?",
    "…"
   ],
-  "public_comment": "To the Atlanta City Council Zoning Committee: My name is [name], and I am [your connection to the property]. I am writing about U-26-19 (legislation 26-O-1700), a proposed special use permit for a per…",
+  "public_comment": "My name is [name]. I am writing as [your connection to the property] regarding zoning case U-26-19, legislation 26-O-1700, a proposed special use permit for a personal care home at 222 Kirkwood Road N…",
   "uncertainties": [
-   "No public notice was supplied, so this card relies only on the matched official agenda record and meeting listing.",
+   "The agenda record shows no Zoning Review Board (ZRB) or NPU recommendation for this item.",
+   "No printed public notice was supplied. Only the typed case number U-26-19 was provided, so no notice text or earlier printed hearing date co…",
    "…"
   ],
   "evidence": [
@@ -172,7 +188,7 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4280&MediaPosition=&ID=41811&CssClass=",
     "title": "26-O-1700 · Zoning Committee",
     "quote": "U-26-19 AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G) FOR PROPERTY…",
-    "retrieved_at": "2026-12-12T18:41:25+00:00",
+    "retrieved_at": "2026-12-12T19:18:26+00:00",
     "kind": "official_agenda"
    },
    {
@@ -180,12 +196,12 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4280",
     "title": "2026/12/14 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
     "quote": null,
-    "retrieved_at": "2026-12-12T18:41:25+00:00",
+    "retrieved_at": "2026-12-12T19:18:26+00:00",
     "kind": "official_agenda"
    },
    "…"
   ],
-  "snapshot_as_of": "2026-12-12T18:41:25+00:00",
+  "snapshot_as_of": "2026-12-12T19:18:24+00:00",
   "is_labelled_recreation": false,
   "source_mode": "cache",
   "result_cached": false,
