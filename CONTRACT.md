@@ -9,13 +9,13 @@ One entry point. The UI sends either text or an image and renders what comes bac
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `text` | string | one of `text`/`file` | Case number (`U-26-19`, `U-26-019`), legislation number (`26-O-1700`) or street address (`222 Kirkwood Rd NE`) |
-| `file` | image | one of `text`/`file` | JPEG, PNG, WebP or GIF, ≤ 5 MB. If both are sent, identifiers read from the image win |
+| `file` | image | one of `text`/`file` | **JPEG or PNG only**, ≤ 5 MB; the content is checked, not just the declared type. If both are sent, identifiers read from the image win |
 | `stance` | string | no | `questions` (default) · `support` · `oppose`; shapes the drafted comment only |
 
 Errors (FastAPI `{"detail": "…"}`):
 - `400`: no input.
-- `413`: image > 5 MB.
-- `415`: wrong image type.
+- `413`: declared image > 5 MB.
+- `415`: not a JPEG/PNG, by declared type or by content (e.g. a renamed file).
 - `503`: replay mode has nothing saved for this input. Either `TAVILY_CACHE=only` with a missing Tavily call, or `RESULT_CACHE=only` with no saved card. Never synthetic data.
 
 ```bash
@@ -28,29 +28,53 @@ curl -s -F file=@app/static/sample-notice-U-26-019.png http://localhost:8000/api
 | Env | Values | Effect |
 |---|---|---|
 | `TAVILY_CACHE` | `on` (default) · `off` · `only` | Reuse identical Tavily calls from `.cache/tavily/`; `only` = never call Tavily |
-| `RESULT_CACHE` | `on` (default) · `off` · `only` | Replay a saved complete card for identical input (image bytes or normalised text + stance + model) from `.cache/results/`; `only` = replay or 503. Only complete cards are saved. `uv run python -m scripts.prewarm` fills it for all demo inputs |
+| `RESULT_CACHE` | `on` (default) · `off` · `only` | Replay a saved complete card for identical input (image bytes or normalised text + stance + model + result version) from `.cache/results/`; `only` = replay or 503. Only complete cards are saved. `uv run python -m scripts.prewarm` fills it for all demo inputs |
 
 ## Response
 
 ```ts
 {
-  stages: { label: string; ok: boolean; detail: string; ms: number | null }[];  // real completed steps, in order;
-                                                                             // a replay starts with "Replayed saved result"
-  extracted: NoticeFields | null;   // Claude vision output; null for text input (see app/models.py NoticeFields)
+  stages: { label: string; ok: boolean; detail: string; ms: number | null }[];  // real completed steps, in order.
+                          // A replay starts with "Replayed saved result"; needs_input stops at "Case number not readable".
+  extracted: NoticeFields | null;   // Claude vision output; null for text input
   card: ActionCard & {
-    is_labelled_recreation: boolean; // true only if the image itself says it is a recreation (banner / vision field)
+    is_labelled_recreation: boolean; // true only if the image itself says it is a recreation (vision field)
     source_mode: "live" | "cache";   // "cache" = TAVILY_CACHE=only, or every Tavily call for this request came from
-                                     // .cache/tavily (a replayed card makes no Tavily calls, so it is "cache")
+                                     // .cache/tavily (replays and needs_input make no Tavily calls, so they are "cache")
     snapshot_as_of: string | null;   // when the official agenda snapshot was retrieved (ISO 8601 UTC)
     result_cached: boolean;          // true = this whole card was replayed from .cache/results
     result_generated_at: string | null; // when a replayed card was originally generated (ISO 8601 UTC)
   };
 }
+
+type NoticeFields = {               // only what the image visibly shows (app/models.py)
+  input_type: "notice_photo" | "agenda_screenshot" | "other_image";
+  sign_type: "Z" | "U" | "V" | "T" | null;  // the big letter on an Atlanta City Planning sign
+  zoning_case_id: string | null; legislation_id: string | null; property_address: string | null;
+  printed_hearing_date: string | null; printed_hearing_type: string | null;
+  is_labelled_recreation: boolean; visible_text: string;
+  confidence: "high" | "medium" | "low";    // of the case-number reading; low if any digit is unclear
+  candidates: string[];                     // possible readings of an unclear case number
+};
 ```
 
 `ActionCard` is PLAN.md §7 (`app/models.py`):
-- **Core fields:** `match_status` (`matched|ambiguous|not_found|unavailable`), `zoning_case_id`, `legislation_id`, `property_address`, `proposal_summary`, `documented_status`, `next_listed_hearing` (`Meeting`: `id, committee, starts_at, location, source_id, url`), `claims[{text, evidence_ids}]`, `questions_to_ask[]`, `public_comment`, `uncertainties[]`, `evidence[{id, url, title, quote, retrieved_at, kind}]`, `snapshot_as_of`.
-- **Extras:** `possible_matches[]` (`AgendaItem`, filled when ambiguous, including blank U/Z signs), `notice_type`, `printed_contact`, `printed_hearing_date`.
+- **`match_status`:** `matched | ambiguous | not_found | unavailable | needs_input`.
+- **Core fields:** `zoning_case_id`, `legislation_id`, `property_address`, `proposal_summary`, `documented_status`, `next_listed_hearing` (`Meeting`: `id, committee, starts_at, location, source_id, url`), `claims[{text, evidence_ids}]`, `questions_to_ask[]`, `public_comment`, `uncertainties[]`, `evidence[{id, url, title, quote, retrieved_at, kind}]`, `snapshot_as_of`.
+- **Extras:**
+  - `possible_matches[]` (`AgendaItem`, when ambiguous)
+  - `sign_type` (Z/U/V/T, from the image)
+  - `input_request` (needs_input: what to ask the user)
+  - `candidates[]` (needs_input: possible readings, possibly empty)
+  - `printed_hearing_date`
+  - `notice_type` and `printed_contact`, always null and kept only for compatibility.
+
+### `needs_input`
+
+Returned when an image has no readable case number, or an unclear one. The pipeline stops: there are no claims, no hearing and no evidence, and nothing is guessed.
+- Show `input_request` and a text box.
+- Offer each of `candidates[]` as one-click suggestions. They are readings to confirm, not matches.
+- Resubmit the typed value as `text`.
 
 Rendering rules:
 - Every claim's `evidence_ids` exist in `evidence`; claims without them are dropped server-side.
@@ -63,7 +87,7 @@ Rendering rules:
 
 Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 409 if the hearing is past or unknown).
 
-## Example (real output, trimmed; full file: `fixtures/hero_card.json`, generated fresh with `RESULT_CACHE=off`)
+## Example: matched (real output, trimmed; full file `fixtures/hero_card.json`, generated fresh with `RESULT_CACHE=off`)
 
 `curl -s -F text=U-26-19 http://localhost:8000/api/card`
 
@@ -98,7 +122,7 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
    "label": "Action card ready",
    "ok": true,
    "detail": "6 cited claims",
-   "ms": 22794
+   "ms": 24748
   }
  ],
  "extracted": null,
@@ -107,8 +131,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   "zoning_case_id": "U-26-19",
   "legislation_id": "26-O-1700",
   "property_address": "222 Kirkwood Road NE",
-  "proposal_summary": "Zoning case U-26-19 is a proposed special use permit that would allow a personal care home at 222 Kirkwood Road NE. It is filed as council l…",
-  "documented_status": "Ordinance 26-O-1700 (U-26-19) is listed on the agenda for the City of Atlanta Zoning Committee Regular Committee Meeting. That meeting is sc…",
+  "proposal_summary": "Case U-26-19 is a request for a special use permit to operate a personal care home at 222 Kirkwood Road NE. It is filed as City of Atlanta l…",
+  "documented_status": "Ordinance 26-O-1700 (zoning case U-26-19) is listed on the agenda for the Atlanta City Council Zoning Committee Regular Committee Meeting on…",
   "next_listed_hearing": {
    "id": "4280",
    "committee": "Zoning Committee",
@@ -119,13 +143,13 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   },
   "claims": [
    {
-    "text": "Zoning case U-26-19 corresponds to council legislation 26-O-1700, according to the official agenda item.",
+    "text": "Zoning case U-26-19 corresponds to council legislation 26-O-1700. The official agenda item for 26-O-1700 begins with 'U-26-19'.",
     "evidence_ids": [
      "item-4280-26-O-1700"
     ]
    },
    {
-    "text": "The item is an ordinance by the Zoning Committee for a special use permit for a personal care home pursuant to Section 16-06A.005(1)(G) at 2…",
+    "text": "The item is 'AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(1)(G) FOR PRO…",
     "evidence_ids": [
      "item-4280-26-O-1700"
     ]
@@ -133,13 +157,13 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
    "…"
   ],
   "questions_to_ask": [
-   "How many residents would the proposed personal care home serve, and what staffing is planned?",
-   "Has NPU-O reviewed U-26-19, and what was its recommendation?",
+   "How many residents would the proposed personal care home serve, and what does the application say about staffing and operations?",
+   "Are any conditions proposed to be attached to the special use permit?",
    "…"
   ],
-  "public_comment": "My name is [name], and I am [your connection to the property]. I am writing regarding U-26-19 (26-O-1700), a proposed special use permit for a personal care home at 222 Kirkwood Road NE. Before the Zo…",
+  "public_comment": "To the Atlanta City Council Zoning Committee: My name is [name], and I am [your connection to the property]. I am writing about U-26-19 (legislation 26-O-1700), a proposed special use permit for a per…",
   "uncertainties": [
-   "No printed public notice was supplied, so any earlier notice dates or applicant details cannot be confirmed or compared with the agenda.",
+   "No public notice was supplied, so this card relies only on the matched official agenda record and meeting listing.",
    "…"
   ],
   "evidence": [
@@ -166,10 +190,54 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   "source_mode": "cache",
   "result_cached": false,
   "result_generated_at": null,
+  "sign_type": null,
+  "input_request": null,
+  "candidates": [],
   "possible_matches": [],
-  "notice_type": null,
-  "printed_contact": null,
   "printed_hearing_date": null
+ }
+}
+```
+
+## Example: needs_input (real output; `fixtures/needs_input.json`, the 2018 Carey Park "Z" sign photo, fine print unreadable)
+
+`curl -s -F file=@demo/samples/carey-park-Z-sign-2018-saportareport.jpg http://localhost:8000/api/card`
+
+```json
+{
+ "stages": [
+  {
+   "label": "Case number not readable",
+   "ok": false,
+   "detail": "sign type Z · please type the case number",
+   "ms": 2600
+  }
+ ],
+ "extracted": {
+  "input_type": "notice_photo",
+  "sign_type": "Z",
+  "zoning_case_id": null,
+  "legislation_id": null,
+  "property_address": null,
+  "printed_hearing_date": null,
+  "printed_hearing_type": null,
+  "is_labelled_recreation": false,
+  "visible_text": "Z Zoning Application 404-330-6145 (small text unreadable). Nearby sign: NETWORK CAPITAL BUYS HOUSES Any Condition • Any …",
+  "confidence": "low",
+  "candidates": []
+ },
+ "card": {
+  "match_status": "needs_input",
+  "sign_type": "Z",
+  "input_request": "The case number on this rezoning notice isn't readable. Type the application number printed on the sign (for example U-26-19) or the property address.",
+  "candidates": [],
+  "claims": [],
+  "next_listed_hearing": null,
+  "evidence": [],
+  "snapshot_as_of": "2026-12-12T18:41:25+00:00",
+  "is_labelled_recreation": false,
+  "source_mode": "cache",
+  "result_cached": false
  }
 }
 ```

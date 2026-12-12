@@ -10,11 +10,11 @@ import re
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-from . import pipeline, tavily_client
+from . import claude, pipeline, tavily_client
 
 router = APIRouter()
 MAX_IMAGE = 5 * 1024 * 1024
-IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
+IMAGE_TYPES = {"image/jpeg", "image/png"}  # content is re-checked by claude.check_image
 RECREATION_RE = re.compile(r"recreat|not an official notice", re.I)
 
 
@@ -49,7 +49,7 @@ async def card_endpoint(text: str = Form(""), stance: str = Form("questions"), f
     image = media_type = None
     if file and file.filename:
         if file.content_type not in IMAGE_TYPES:
-            raise HTTPException(415, "Upload a JPEG, PNG, WebP or GIF image")
+            raise HTTPException(415, "Upload a JPEG or PNG image")
         image = await file.read()
         if len(image) > MAX_IMAGE:
             raise HTTPException(413, "Image is larger than 5 MB")
@@ -58,5 +58,7 @@ async def card_endpoint(text: str = Form(""), stance: str = Form("questions"), f
         raise HTTPException(400, "Upload a notice or enter a case number or address")
     try:
         return build(text=text, image=image, media_type=media_type, stance=stance)
+    except claude.UnsupportedImage as exc:  # not really a JPEG/PNG by content, or over 5 MB
+        raise HTTPException(415, str(exc))
     except (tavily_client.CacheMiss, pipeline.ResultCacheMiss) as exc:
         raise HTTPException(503, f"Offline replay has no saved result for this input: {exc}")

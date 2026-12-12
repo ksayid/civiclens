@@ -4,7 +4,7 @@
    "label": "Official agendas loaded",
    "ok": true,
    "detail": "4 meetings · retrieved 2026-12-12T18:41:25+00:00 · cached",
-   "ms": 1
+   "ms": 0
   },
   {
    "label": "Possible matches found",
@@ -75,6 +75,9 @@
   "notice_type": null,
   "printed_contact": null,
   "printed_hearing_date": null,
+  "sign_type": null,
+  "input_request": null,
+  "candidates": [],
   "result_cached": false,
   "result_generated_at": null,
   "is_labelled_recreation": false,

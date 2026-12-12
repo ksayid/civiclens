@@ -1,0 +1,49 @@
+{
+ "stages": [
+  {
+   "label": "Case number not readable",
+   "ok": false,
+   "detail": "sign type Z · please type the case number",
+   "ms": 2600
+  }
+ ],
+ "extracted": {
+  "input_type": "notice_photo",
+  "sign_type": "Z",
+  "zoning_case_id": null,
+  "legislation_id": null,
+  "property_address": null,
+  "printed_hearing_date": null,
+  "printed_hearing_type": null,
+  "is_labelled_recreation": false,
+  "visible_text": "Z Zoning Application 404-330-6145 (small text unreadable). Nearby sign: NETWORK CAPITAL BUYS HOUSES Any Condition • Any Area 770-609-5557",
+  "confidence": "low",
+  "candidates": []
+ },
+ "card": {
+  "match_status": "needs_input",
+  "zoning_case_id": null,
+  "legislation_id": null,
+  "property_address": null,
+  "proposal_summary": null,
+  "documented_status": null,
+  "next_listed_hearing": null,
+  "claims": [],
+  "questions_to_ask": [],
+  "public_comment": null,
+  "uncertainties": [],
+  "evidence": [],
+  "snapshot_as_of": "2026-12-12T18:41:25+00:00",
+  "possible_matches": [],
+  "notice_type": null,
+  "printed_contact": null,
+  "printed_hearing_date": null,
+  "sign_type": "Z",
+  "input_request": "The case number on this rezoning notice isn't readable. Type the application number printed on the sign (for example U-26-19) or the property address.",
+  "candidates": [],
+  "result_cached": false,
+  "result_generated_at": null,
+  "is_labelled_recreation": false,
+  "source_mode": "cache"
+ }
+}
