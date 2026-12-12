@@ -68,12 +68,20 @@ type NoticeFields = {               // only what the image visibly shows (app/mo
   - `input_request` (needs_input: what to ask the user)
   - `candidates[]` (needs_input: possible readings, possibly empty)
   - `printed_hearing_date`
+  - `record_actions[]`: `{date, body, action, meeting_id, evidence_id}`, chronological. `action` is the verbatim result text from the official legislative history (e.g. `"ADOPTED [13 TO 0]"`). `[]` when none.
+  - `AgendaItem.recorded_action` (optional): a result printed on a past meeting page.
   - `notice_type` and `printed_contact`, always null and kept only for compatibility.
 
 ### Server-side guarantees (`app/card.finalize`, after Claude drafts an ActionCard-shaped `ClaudeCard`)
 
 - **Ids, address and hearing are overwritten from our records.** `zoning_case_id`, `legislation_id`, `property_address` and `next_listed_hearing` come from the parsed agenda, never from Claude.
-- **`documented_status` is fixed text,** exactly one of `"Listed on upcoming committee agenda"` or `"Listed on a committee agenda whose meeting date has passed"`, and null when not matched.
+- **`documented_status` is fixed text,** exactly one of:
+  - `"Listed on upcoming committee agenda"`
+  - `"Listed on a committee agenda whose meeting date has passed"`
+  - `"Adopted by City Council"`, only when a City Council row in the official legislative history says ADOPT.
+  It is null when not matched.
+- **Decided or past cases** (adopted, or the listed meeting has passed): `next_listed_hearing`, `public_comment` and `ics_url` are null, `/api/ics` refuses the case, and the card shows `record_actions` instead of a hearing.
+- **`record_actions` come only from the official record**, quoted verbatim with the meeting and an evidence id. Never written by Claude.
 - **Claims citing unknown evidence ids are dropped.**
 - **`Claim.quote` is a verbatim substring** of the cited stored excerpt; a non-verbatim quote is nulled, not shown.
 - **URLs in prose are checked.** Any URL that isn't one of our evidence URLs becomes `[link removed]`.
@@ -127,7 +135,7 @@ Generated deterministically from the parsed `Meeting` and `AgendaItem` (`app/ics
 
 No file is returned, with a reason in `{"detail": "…"}`:
 - **`404`:** not a single verified case (`not in the loaded official agendas`, or `matches N agenda items`).
-- **`409`:** the hearing has already taken place, or the agenda lists no start time.
+- **`409`:** the hearing has already taken place, the case is decided (e.g. adopted by City Council), or the agenda lists no start time.
 
 ```bash
 curl -OJ "http://localhost:8000/api/ics?case=U-26-19"   # -> civiclens-U-26-19.ics (fixtures/civiclens-U-26-19.ics)
@@ -291,7 +299,9 @@ curl -OJ "http://localhost:8000/api/ics?case=U-26-19"   # -> civiclens-U-26-19.i
 }
 ```
 
-Other fixtures: `fixtures/ambiguous.json` (`432 Inman St SW` → 26-O-1513 / 26-O-1664), `fixtures/not_found.json` (`Z-99-999`), `fixtures/context_unavailable.json` (`U-26-19` with Tavily forced to fail: still a full matched card), `fixtures/civiclens-U-26-19.ics`.
+Other fixtures: `fixtures/ambiguous.json` (`432 Inman St SW` → 26-O-1513 / 26-O-1664), `fixtures/not_found.json` (`Z-99-999`), `fixtures/context_unavailable.json` (`U-26-19` with Tavily forced to fail: still a full matched card), `fixtures/civiclens-U-26-19.ics`, and `fixtures/z26_21_card.json`.
+
+**`z26_21_card.json` is a decided case:** the real WABE sign photo's Z-26-21 → 26-O-1218, status `"Adopted by City Council"`, five verbatim `record_actions` from Mar 9 to the Jun 1, 2026 adoption [13 to 0], and no hearing or comment. It was generated while meeting 4267 was still a seed. That seed has since been dropped for Tavily discovery, so a rerun on current main may list fewer history rows until discovery lands.
 
 ---
 
