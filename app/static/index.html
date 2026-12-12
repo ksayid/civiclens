@@ -207,6 +207,16 @@ mark { background:var(--amber-soft); color:var(--ink); padding:0 2px; border-rad
 @keyframes flash { 0%, 40% { box-shadow:0 0 0 3px var(--amber); background:var(--amber-soft); } 100% { box-shadow:none; } }
 .tablewrap { overflow-x:auto; }
 .nearlink { margin-top:12px; }
+.idchip.news { border-style:dashed; border-color:var(--amber); background:var(--amber-soft); color:var(--amber-ink); }
+.trail { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; padding:8px 10px; background:var(--card); border:1px solid var(--line); border-radius:3px; }
+.trail div { font:500 13px/1.3 var(--mono); }
+.trail small { display:block; font:600 11px var(--narrow); letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+.trail .council { flex-basis:100%; border-top:1px solid var(--line); padding-top:6px; }
+.news { list-style:none; margin:0; padding:0; max-width:76ch; }
+.news li { padding:10px 0 10px 14px; border-left:3px dashed var(--amber); margin-bottom:8px; scroll-margin-top:16px; }
+.news .meta { font:12px var(--mono); color:var(--faint); }
+.news a { font-weight:600; }
+.news p { margin:4px 0 0; font-size:14px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
 .ticket .card { background:var(--card); border:2px solid var(--ink); box-shadow:var(--sh); border-radius:4px; padding:20px 20px 18px; }
 .when { display:flex; align-items:flex-end; gap:14px; margin:10px 0 4px; }
@@ -367,7 +377,7 @@ const shortCommittee = c => (c || "").replace(/ Committee$/, "").replace("Commun
 const SIGN_TYPES = { Z: "Rezoning", U: "Special Use Permit", V: "Variance", T: "Tree Appeal" };
 const typeOf = c => SIGN_TYPES[c.sign_type] || (/^[UZ]-\d/i.test(c.zoning_case_id || "") ? SIGN_TYPES[c.zoning_case_id[0].toUpperCase()] : null);
 
-let file = null, fileURL = null, fileMeta = null, submittedURL = null, submittedMeta = null, submittedText = "", status = null, timer = null;
+let lastStages = [], file = null, fileURL = null, fileMeta = null, submittedURL = null, submittedMeta = null, submittedText = "", status = null, timer = null;
 
 /* ---------- header: what is loaded ---------- */
 fetch("/api/status").then(r => r.json()).then(s => {
@@ -470,6 +480,7 @@ async function go(carry = null) {  // carry: photo + vision fields kept for disp
     let data; try { data = await r.json(); } catch { data = { detail: r.statusText }; }
     if (!r.ok) throw new Error(data.detail || r.statusText);
     clearInterval(timer);
+    lastStages = data.stages || [];
     renderTrace(data.stages || [], data.card, (performance.now() - t0) / 1000);
     render(data.card, data.extracted || (carry && carry.f) || null);
   } catch (e) {
@@ -506,6 +517,13 @@ async function goArea(text) {
     clearInterval(timer);
     $("trace").replaceChildren(el("div", { class: "err" }, el("b", { text: "Couldn't search this address. " }), e.message));
   } finally { $("goArea").disabled = false; }
+}
+
+function trail(dd) {  // recommendations and council result as printed in the City's final-action PDF (parsed by regex, not Claude)
+  const t = el("div", { class: "trail" });
+  [["Staff", dd.staff_recommendation], ["NPU", dd.npu_recommendation], ["ZRB", dd.zrb_recommendation]].forEach(([k, v]) => v && t.append(el("div", {}, el("small", { text: k }), v)));
+  if (dd.council_result) t.append(el("div", { class: "council" }, el("small", { text: "City Council" + (dd.council_result_date ? " · " + fmt(dd.council_result_date + (dd.council_result_date.length === 10 ? "T12:00:00-05:00" : ""), { month: "short", day: "numeric", year: "numeric" }) : "") }), dd.council_result));
+  return t.children.length ? t : null;
 }
 
 function renderArea(a) {
@@ -548,7 +566,8 @@ function renderArea(a) {
 
   // digest with case chips that jump to the case
   const all = [...(a.upcoming || []), ...(a.cases || [])];
-  const known = new Set(all.map(x => x.id));
+  const known = new Set([...all.map(x => x.id), ...(a.news || []).map(n => n.id)]);
+  const isNews = id => (a.news || []).some(n => n.id === id);
   const jump = id => { const t = document.getElementById("case-" + id); if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); } };
   const d = a.digest;
   if (d && (d.headline || (d.points || []).length)) {
@@ -556,10 +575,24 @@ function renderArea(a) {
     if (d.headline) s.append(el("p", { class: "lead", text: d.headline }));
     const ul = el("ul", { class: "digest" });
     (d.points || []).forEach(pt => { const li = el("li", {}, el("span", { text: pt.text }));
-      (pt.case_ids || []).filter(id => known.has(id)).forEach(id => { const b = el("button", { type: "button", class: "idchip", text: id }); b.onclick = () => jump(id); li.append(b); });
+      (pt.case_ids || []).filter(id => known.has(id)).forEach(id => { const b = el("button", { type: "button", class: "idchip" + (isNews(id) ? " news" : ""), text: id }); b.onclick = () => jump(id); li.append(b); });
       ul.append(li); });
     if (ul.children.length) s.append(ul);
     kids.push(s);
+  }
+  if ((a.news || []).length) {
+    const ol = el("ol", { class: "news" });
+    a.news.forEach(nw => {
+      const u = safeUrl(nw.url);
+      const li = el("li", { id: "case-" + nw.id },
+        el("div", { class: "meta", text: [nw.id, nw.site, nw.published_date ? fmt(nw.published_date, { month: "short", day: "numeric", year: "numeric" }) : null].filter(Boolean).join(" · ") }),
+        u ? el("a", { href: u, target: "_blank", rel: "noopener", text: nw.title }) : el("b", { text: nw.title }),
+        nw.snippet ? el("p", { text: nw.snippet.replace(/^#+\s*/, "") }) : null);
+      const ids = (nw.case_ids || []).filter(id => all.some(x => x.id === id));
+      if (ids.length) { const cs = el("div", {}); ids.forEach(id => { const b = el("button", { type: "button", class: "idchip", text: id }); b.onclick = () => jump(id); cs.append(b); }); li.append(cs); }
+      ol.append(li);
+    });
+    kids.push(el("section", { class: "blk" }, el("h3", { text: "Local coverage (not official) · found with Tavily Search" }), ol));
   }
 
   // upcoming: hearing only from upcoming_hearing
@@ -588,12 +621,14 @@ function renderArea(a) {
     const tb = el("tbody");
     a.cases.forEach(x => {
       const links = el("td", { class: "links" });
-      if (safeUrl(x.ordinance_url)) links.append(el("a", { href: x.ordinance_url, target: "_blank", rel: "noopener", text: "Final action (PDF) ↗" }));
+      const dec = (a.decisions || []).find(dd => dd.case_id === x.id);
+      const pdf = (dec && safeUrl(dec.url)) || safeUrl(x.ordinance_url);
+      if (pdf) links.append(el("a", { href: pdf, target: "_blank", rel: "noopener", text: dec ? "Final action (PDF, read with Tavily) ↗" : "Final action (PDF) ↗" }));
       if (x.source && safeUrl(x.source.url)) links.append(el("a", { href: x.source.url, target: "_blank", rel: "noopener", text: "City record ↗" }));
       tb.append(el("tr", { id: "case-" + x.id, class: x.on_property ? "prop" : null },
         el("td", { class: "id", text: x.id }),
         el("td", { text: x.year ? String(x.year) : "—" }),
-        el("td", {}, x.summary, x.address ? el("div", { class: "cmp-note", text: x.address }) : null, x.on_property ? el("span", { class: "onprop", text: "On this property" }) : null),
+        el("td", {}, x.summary, x.address ? el("div", { class: "cmp-note", text: x.address }) : null, x.on_property ? el("span", { class: "onprop", text: "On this property" }) : null, dec ? trail(dec) : null),
         el("td", { class: "dist" }, el("span", { class: "dbar", style: `width:${Math.max(2, Math.round(Math.min(1, x.distance_mi / r) * 48))}px` }), `${x.distance_mi.toFixed(2)} mi`),
         el("td", { class: "st", text: x.city_status || "—" }),
         links));
@@ -665,7 +700,8 @@ function render(c, f) {
     grid.append(ticket(c, ev));
   } else {
     const amb = c.match_status === "ambiguous", na = c.match_status === "unavailable";
-    head.append(el("p", { class: "eyebrow", text: amb ? "More than one case" : na ? "Agendas unavailable" : "Not on the loaded agendas" }));
+    const searched = lastStages.some(st => /agenda site/i.test(st.label));  // Tavily discovery ran (agenda-discovery backend)
+    head.append(el("p", { class: "eyebrow", text: amb ? "More than one case" : na ? "Agendas unavailable" : searched ? "No agenda found" : "Not on the loaded agendas" }));
     head.append(el("h2", { text: amb ? "Pick the case you mean" : na ? "Couldn't check the agendas" : "No matching case found" }));
   }
 
@@ -680,8 +716,9 @@ function render(c, f) {
   if (matched && (c.record_actions || []).length) body.append(timeline(c, f, ev));
   if (f) body.append(signPanel(f, c, matched));
   if (c.match_status === "ambiguous" && (c.possible_matches || []).length) body.append(possible(c));
-  if (c.match_status === "not_found" && submittedText) body.append(el("p", { class: "lead", text: `“${submittedText}” isn't on the official agendas loaded here. Check the number printed on the sign, or try the property address.` }));
-  if (c.match_status === "not_found") body.append(el("p", { class: "notice", text: "This doesn't mean the case was cancelled, approved or doesn't exist. It isn't on the agendas loaded here." }));
+  const searchedSite = lastStages.some(st => /agenda site/i.test(st.label));
+  if (c.match_status === "not_found" && submittedText) body.append(el("p", { class: "lead", text: searchedSite ? `We searched the City's agenda site for “${submittedText}” and found no agenda that lists it. Check the number printed on the sign, or try the property address.` : `“${submittedText}” isn't on the official agendas loaded here. Check the number printed on the sign, or try the property address.` }));
+  if (c.match_status === "not_found") body.append(el("p", { class: "notice", text: searchedSite ? "This doesn't mean the case was cancelled, approved or doesn't exist." : "This doesn't mean the case was cancelled, approved or doesn't exist. It isn't on the agendas loaded here." }));
   if ((c.claims || []).length) body.append(claims(c.claims, ev, matched ? "What the records say" : "What the sources say"));
   grid.append(head, body);
 
@@ -732,7 +769,7 @@ function outcomeTicket(c, ev) {  // past case: the latest action printed in the 
     el("div", { class: "verdict-full", text: a.action || "" }),
     el("div", { class: "vdate", text: a.date ? fmtDay(a.date) : "Date not listed" }));
   const src = ev[a.evidence_id];
-  const where = el("div", { class: "where" }, el("b", { text: a.body || "" }), el("span", { text: "No future hearing listed in the loaded agendas" }));
+  const where = el("div", { class: "where" }, el("b", { text: a.body || "" }), el("span", { text: "No future hearing listed" }));
   if (src) where.append(el("div", { style: "margin-top:6px" }, chipFor(src, where)));
   card.append(where);
   const btns = el("div", { class: "acts" });
@@ -777,7 +814,7 @@ function ticket(c, ev) {
   } else if ((c.record_actions || []).length) {
     return outcomeTicket(c, ev);
   } else {
-    card.append(el("p", { class: "nohear", text: "No future hearing listed in the loaded agendas" }));
+    card.append(el("p", { class: "nohear", text: "No future hearing listed" }));
   }
   if (c.printed_hearing_date) card.append(el("p", { class: "printed", text: `Printed on the notice: ${c.printed_hearing_date}. The date above comes from the official agenda.` }));
   return el("aside", { class: "ticket" }, card);
