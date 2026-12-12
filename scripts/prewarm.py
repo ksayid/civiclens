@@ -26,6 +26,11 @@ def go(job):
     kind, x = job
     t0 = time.time()
     try:
+        if kind == "area":
+            from app import area
+            out = area.run(x, fresh=fresh)
+            a = out["area"]
+            return f"{'replay' if a.get('result_cached') else 'saved '} {time.time() - t0:5.0f}s  area {a['match_status']:<4} {x}"
         if kind == "image":
             out = pipeline.run(image=x.read_bytes(), media_type=mimetypes.guess_type(x.name)[0], fresh=fresh)
             label = x.name
@@ -38,6 +43,8 @@ def go(job):
         return f"ERROR  {label if 'label' in dir() else x}: {type(exc).__name__}: {exc}"[:200]
 
 
+AREA = ["222 Kirkwood Rd NE", "432 Inman St SW", "2400 Leila Ln SE"]  # POST /api/area demo addresses (default radius/years)
+jobs += [("area", a) for a in AREA]
 print(f"{len(jobs)} inputs")
 with ThreadPoolExecutor(4) as pool:
     for line in pool.map(go, jobs):
