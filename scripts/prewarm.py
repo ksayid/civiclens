@@ -16,7 +16,8 @@ fresh = "--fresh" in sys.argv
 root = Path(__file__).resolve().parent.parent
 jobs = [("image", f) for f in sorted((root / "demo" / "samples").glob("*")) if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
 jobs += [("image", root / "app" / "static" / n) for n in ["sample-notice-U-26-019.png"] if (root / "app" / "static" / n).exists()]
-texts = ["U-26-19", "222 Kirkwood Rd NE", "26-O-1700", "2400 Leila Ln SE", "Z-26-70", "432 Inman St SW", "26-R-4475", "Kirkwood Rd"]
+texts = ["U-26-19", "222 Kirkwood Rd NE", "26-O-1700", "2400 Leila Ln SE", "Z-26-70", "432 Inman St SW", "26-R-4475", "Kirkwood Rd",
+         "Z-26-21"]  # Z-26-21: the real WABE sign photo's confirm step (decided case, found via Tavily discovery)
 snap = agendas.load_snapshot()
 texts += sorted({i["legislation_id"] for i in snap["items"] if (i["zoning_case_id"] or "")[:2] in ("U-", "Z-")})
 jobs += [("text", t) for t in dict.fromkeys(texts)]
