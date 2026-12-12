@@ -75,6 +75,8 @@
   "notice_type": null,
   "printed_contact": null,
   "printed_hearing_date": null,
+  "result_cached": false,
+  "result_generated_at": null,
   "is_labelled_recreation": false,
   "source_mode": "cache"
  }

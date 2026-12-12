@@ -58,5 +58,5 @@ async def card_endpoint(text: str = Form(""), stance: str = Form("questions"), f
         raise HTTPException(400, "Upload a notice or enter a case number or address")
     try:
         return build(text=text, image=image, media_type=media_type, stance=stance)
-    except tavily_client.CacheMiss as exc:
+    except (tavily_client.CacheMiss, pipeline.ResultCacheMiss) as exc:
         raise HTTPException(503, f"Offline replay has no saved result for this input: {exc}")

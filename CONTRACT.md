@@ -12,42 +12,58 @@ One entry point. The UI sends either text or an image and renders what comes bac
 | `file` | image | one of `text`/`file` | JPEG, PNG, WebP or GIF, ≤ 5 MB. If both are sent, identifiers read from the image win |
 | `stance` | string | no | `questions` (default) · `support` · `oppose`; shapes the drafted comment only |
 
-Errors (FastAPI `{"detail": "…"}`): `400` no input · `413` image > 5 MB · `415` wrong image type · `503` `TAVILY_CACHE=only` and this input was never cached (never synthetic data).
+Errors (FastAPI `{"detail": "…"}`):
+- `400`: no input.
+- `413`: image > 5 MB.
+- `415`: wrong image type.
+- `503`: replay mode has nothing saved for this input. Either `TAVILY_CACHE=only` with a missing Tavily call, or `RESULT_CACHE=only` with no saved card. Never synthetic data.
 
 ```bash
 curl -s -F text=U-26-19 http://localhost:8000/api/card
 curl -s -F file=@app/static/sample-notice-U-26-019.png http://localhost:8000/api/card
 ```
 
+### Caching (server env, both labelled in the response)
+
+| Env | Values | Effect |
+|---|---|---|
+| `TAVILY_CACHE` | `on` (default) · `off` · `only` | Reuse identical Tavily calls from `.cache/tavily/`; `only` = never call Tavily |
+| `RESULT_CACHE` | `on` (default) · `off` · `only` | Replay a saved complete card for identical input (image bytes or normalised text + stance + model) from `.cache/results/`; `only` = replay or 503. Only complete cards are saved. `uv run python -m scripts.prewarm` fills it for all demo inputs |
+
 ## Response
 
 ```ts
 {
-  stages: { label: string; ok: boolean; detail: string; ms: number | null }[];  // real completed steps, in order
+  stages: { label: string; ok: boolean; detail: string; ms: number | null }[];  // real completed steps, in order;
+                                                                             // a replay starts with "Replayed saved result"
   extracted: NoticeFields | null;   // Claude vision output; null for text input (see app/models.py NoticeFields)
   card: ActionCard & {
     is_labelled_recreation: boolean; // true only if the image itself says it is a recreation (banner / vision field)
-    source_mode: "live" | "cache";   // "cache" = TAVILY_CACHE=only, or every Tavily call for this request came from .cache/tavily
+    source_mode: "live" | "cache";   // "cache" = TAVILY_CACHE=only, or every Tavily call for this request came from
+                                     // .cache/tavily (a replayed card makes no Tavily calls, so it is "cache")
     snapshot_as_of: string | null;   // when the official agenda snapshot was retrieved (ISO 8601 UTC)
+    result_cached: boolean;          // true = this whole card was replayed from .cache/results
+    result_generated_at: string | null; // when a replayed card was originally generated (ISO 8601 UTC)
   };
 }
 ```
 
 `ActionCard` is PLAN.md §7 (`app/models.py`):
 - **Core fields:** `match_status` (`matched|ambiguous|not_found|unavailable`), `zoning_case_id`, `legislation_id`, `property_address`, `proposal_summary`, `documented_status`, `next_listed_hearing` (`Meeting`: `id, committee, starts_at, location, source_id, url`), `claims[{text, evidence_ids}]`, `questions_to_ask[]`, `public_comment`, `uncertainties[]`, `evidence[{id, url, title, quote, retrieved_at, kind}]`, `snapshot_as_of`.
-- **Extras:** `possible_matches[]` (`AgendaItem`, filled when ambiguous), `notice_type`, `printed_contact`, `printed_hearing_date`.
+- **Extras:** `possible_matches[]` (`AgendaItem`, filled when ambiguous, including blank U/Z signs), `notice_type`, `printed_contact`, `printed_hearing_date`.
 
 Rendering rules:
 - Every claim's `evidence_ids` exist in `evidence`; claims without them are dropped server-side.
 - The hearing, `.ics` and calendar button use only `next_listed_hearing` (parsed agenda fields), never prose. It is null if the meeting is past or unknown.
 - **When `source_mode` is `"cache"`,** show "Cached source replay · retrieved {snapshot_as_of}".
+- **When `result_cached` is true,** also show "Replayed saved result · generated {result_generated_at}".
 - **When `is_labelled_recreation` is true,** show a "Labelled recreation" badge.
 - **When `match_status` is `ambiguous`,** render `possible_matches` as choices. A street-only match is never a verified match.
 - Render all source text with `textContent`.
 
 Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 409 if the hearing is past or unknown).
 
-## Example (real output, trimmed; full file: `fixtures/hero_card.json`)
+## Example (real output, trimmed; full file: `fixtures/hero_card.json`, generated fresh with `RESULT_CACHE=off`)
 
 `curl -s -F text=U-26-19 http://localhost:8000/api/card`
 
@@ -82,7 +98,7 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
    "label": "Action card ready",
    "ok": true,
    "detail": "6 cited claims",
-   "ms": 20210
+   "ms": 22794
   }
  ],
  "extracted": null,
@@ -91,8 +107,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   "zoning_case_id": "U-26-19",
   "legislation_id": "26-O-1700",
   "property_address": "222 Kirkwood Road NE",
-  "proposal_summary": "Zoning case U-26-19, filed as City Council legislation 26-O-1700, is an ordinance for a special use permit (SUP) that would allow a personal…",
-  "documented_status": "Scheduled for a hearing, with no decision shown. Legislation 26-O-1700 (U-26-19) is on the agenda of the Atlanta City Council Zoning Committ…",
+  "proposal_summary": "Zoning case U-26-19 is a proposed special use permit that would allow a personal care home at 222 Kirkwood Road NE. It is filed as council l…",
+  "documented_status": "Ordinance 26-O-1700 (U-26-19) is listed on the agenda for the City of Atlanta Zoning Committee Regular Committee Meeting. That meeting is sc…",
   "next_listed_hearing": {
    "id": "4280",
    "committee": "Zoning Committee",
@@ -103,13 +119,13 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   },
   "claims": [
    {
-    "text": "Zoning case U-26-19 corresponds to City Council legislation 26-O-1700, according to the official agenda item.",
+    "text": "Zoning case U-26-19 corresponds to council legislation 26-O-1700, according to the official agenda item.",
     "evidence_ids": [
      "item-4280-26-O-1700"
     ]
    },
    {
-    "text": "The item is described as \"AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME PURSUANT TO SECTION 16-06A.005(…",
+    "text": "The item is an ordinance by the Zoning Committee for a special use permit for a personal care home pursuant to Section 16-06A.005(1)(G) at 2…",
     "evidence_ids": [
      "item-4280-26-O-1700"
     ]
@@ -117,13 +133,13 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
    "…"
   ],
   "questions_to_ask": [
-   "How many residents would the proposed personal care home serve, and who would operate it?",
-   "Has NPU O reviewed U-26-19, and what was its recommendation?",
+   "How many residents would the proposed personal care home serve, and what staffing is planned?",
+   "Has NPU-O reviewed U-26-19, and what was its recommendation?",
    "…"
   ],
-  "public_comment": "Dear Members of the Zoning Committee,\n\nMy name is [name], and I am writing as [your connection to the property] regarding U-26-19 (26-O-1700), a special use permit request for a personal care home at …",
+  "public_comment": "My name is [name], and I am [your connection to the property]. I am writing regarding U-26-19 (26-O-1700), a proposed special use permit for a personal care home at 222 Kirkwood Road NE. Before the Zo…",
   "uncertainties": [
-   "No printed notice was supplied, only the case number, so notice details and earlier hearing dates could not be checked.",
+   "No printed public notice was supplied, so any earlier notice dates or applicant details cannot be confirmed or compared with the agenda.",
    "…"
   ],
   "evidence": [
@@ -148,6 +164,8 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
   "snapshot_as_of": "2026-12-12T18:41:25+00:00",
   "is_labelled_recreation": false,
   "source_mode": "cache",
+  "result_cached": false,
+  "result_generated_at": null,
   "possible_matches": [],
   "notice_type": null,
   "printed_contact": null,
