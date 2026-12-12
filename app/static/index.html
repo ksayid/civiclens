@@ -79,6 +79,12 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .gallery img { height:110px; display:block; }
 .gallery figcaption { font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center; min-height:18px; }
 .gallery figcaption a { color:var(--muted); }
+.feature { display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:center; background:var(--card); border:2px solid var(--ink); border-radius:4px; padding:18px 20px; max-width:820px; }
+.feature .featimg { padding:0; border:2px solid var(--ink); border-radius:3px; overflow:hidden; background:none; transition:transform .15s var(--ease), box-shadow .15s var(--ease); }
+.feature .featimg:hover { transform:translate(-2px,-2px); box-shadow:var(--sh-s); }
+.feature img { height:170px; display:block; }
+.feature .prose { margin:6px 0 12px; }
+@media (max-width: 520px) { .feature { grid-template-columns:1fr; } .feature img { height:150px; } }
 .rec { background:var(--amber-soft); color:var(--amber-ink); border:1px solid var(--amber); padding:1px 7px; border-radius:99px; font:500 11px var(--mono); }
 
 .week { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); border:1.5px solid var(--ink); border-radius:4px; overflow:hidden; background:var(--card); }
@@ -345,7 +351,7 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
   </section>
 
   <section id="samplesWrap" hidden>
-    <div class="strip-head"><span class="k">Or try a real Atlanta sign</span><small>Credited press photos, whose case numbers aren't readable, so CivicLens asks instead of guessing.</small></div>
+    <div class="strip-head"><span class="k">Or try a real Atlanta sign</span><small>Credited press photos</small></div>
     <div class="gallery" id="gallery" aria-label="Sample notices"></div>
   </section>
   <section class="landing-week" id="landingWeek" hidden></section>
@@ -394,7 +400,7 @@ fetch("/api/status").then(r => r.json()).then(s => {
     ? el("span", { class: "tag amber", text: `Cached source replay · retrieved ${fmtShort(snap.retrieved_at)}` })
     : el("span", { class: "tag", text: `Agendas retrieved ${fmtShort(snap.retrieved_at)}` }));
   const lw = $("landingWeek");
-  lw.append(el("div", { class: "strip-head" }, el("span", { class: "k", text: "Official agendas loaded" }), el("small", { text: "A case missing from these is reported as not found, never as cancelled or approved" })), week(null));
+  lw.append(el("div", { class: "strip-head" }, el("span", { class: "k", text: "Official agendas loaded" }), el("small", { text: "Cases not on these agendas are searched on the City's agenda site. Not found never means cancelled or approved." })), week(null));
   lw.hidden = false;
 }).catch(() => {});
 
@@ -442,18 +448,32 @@ $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 $("q").oninput = () => { if (file) clearFile(); };  // typing a case or address replaces a selected image (the image would otherwise win)
 
 Promise.all([
-  fetch("/api/samples").then(r => r.json()),
-  fetch("/static/sample-sources.json").then(r => r.ok ? r.json() : { samples: [] }).catch(() => ({ samples: [] })),
+  fetch("/api/samples", { cache: "no-cache" }).then(r => r.json()),
+  fetch("/static/sample-sources.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { samples: [] }).catch(() => ({ samples: [] })),
 ]).then(([list, src]) => {
   const meta = Object.fromEntries((src.samples || []).map(x => [x.file, x]));
-  const real = list.filter(n => (meta[n] || {}).kind !== "recreation" && !/recreat/i.test(n));  // recreated notices are not shown
+  // recreated notices and signs that can't produce a card ("gallery": false) are not shown
+  const real = list.filter(n => { const m = meta[n] || {}; return m.kind !== "recreation" && m.gallery !== false && !/recreat/i.test(n); });
   if (!real.length) return;
   const feat = n => (meta[n] || {}).featured ? 0 : 1;
-  real.sort((a, b) => feat(a) - feat(b)).forEach(name => {
+  real.sort((a, b) => feat(a) - feat(b));
+  const tryIt = (name, m) => async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type }), m); go(); };
+  if (real.length === 1) {  // one real sign: a featured panel instead of a one-tile strip
+    const name = real[0], m = meta[name] || {};
+    const img = el("button", { type: "button", class: "featimg", "aria-label": "Try this sign: " + (m.shows || name) }, el("img", { src: "/samples/" + encodeURIComponent(name), alt: m.shows || "A real Atlanta zoning sign" }));
+    const btn = el("button", { class: "btn primary", type: "button", text: "Try this sign →" });
+    img.onclick = btn.onclick = tryIt(name, m);
+    const credit = safeUrl(m.page) ? el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.page_title || "", text: (m.credit_line || m.publisher || "Source") + " ↗" }) : m.credit_line || null;
+    $("samplesWrap").replaceChildren(el("div", { class: "feature" }, img,
+      el("div", {}, el("span", { class: "k", text: "Try a real Atlanta sign" }), el("p", { class: "prose", text: m.shows || name }), btn, credit ? el("span", { class: "credit" }, credit) : null)));
+    $("samplesWrap").hidden = false;
+    return;
+  }
+  real.forEach(name => {
     const m = meta[name] || {};
     const b = el("button", { type: "button", title: m.shows || name, "aria-label": "Try sample: " + (m.shows || name) });
     b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: "", loading: "lazy" }));
-    b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type }), m); go(); };
+    b.onclick = tryIt(name, m);
     const cap = el("figcaption");
     if (safeUrl(m.page)) cap.append(el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.credit || m.publisher || "", text: (m.credit_line || m.publisher || "Source") + " ↗" }));
     $("gallery").append(el("figure", {}, b, cap));
