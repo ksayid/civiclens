@@ -40,71 +40,30 @@ def context_search(item: AgendaItem) -> list[Evidence]:
     return out
 
 
-NOTICE_TYPES = {
-    "Z": ("Rezoning", "Atlanta rezoning application public hearing Zoning Review Board NPU City Council"),
-    "U": ("Special Use Permit", "Atlanta special use permit public hearing process Zoning Review Board City Council"),
-    "V": ("Variance/Special Exception/Appeal", "Atlanta Board of Zoning Adjustment variance special exception appeal public hearing"),
-    "S": ("Proposed Land Subdivision", "Atlanta proposed land subdivision public hearing notice City Planning"),
-    "T": ("Tree Appeal", "Atlanta Tree Conservation Commission tree removal appeal public hearing"),
-    "B": ("Bike Share Station", "Atlanta Relay bike share station location notice Department of City Planning"),
-}
-KEYWORDS = [("rezon", "Z"), ("zoning application", "Z"), ("special use", "U"), ("variance", "V"), ("special exception", "V"),
-            ("subdivision", "S"), ("tree", "T"), ("bike", "B")]
+SIGN_LABELS = {"Z": "rezoning", "U": "special use permit", "V": "variance/special exception/appeal", "T": "tree appeal"}
 
 
-def notice_letter(fields: NoticeFields) -> str | None:
-    if fields.sign_letter and fields.sign_letter.upper() in NOTICE_TYPES:
-        return fields.sign_letter.upper()
-    nt = (fields.notice_type or "").lower()
-    return next((l for k, l in KEYWORDS if k in nt), None)
+def routed_query(fields: NoticeFields) -> str | None:
+    """The identifier from the image that goes to the resolver. Only well-formed, confidently read IDs; never a guess."""
+    from .resolve import norm_legislation, norm_zoning
+    if fields.confidence == "low":
+        return None
+    if fields.zoning_case_id and norm_zoning(fields.zoning_case_id):
+        return fields.zoning_case_id
+    if fields.legislation_id and norm_legislation(fields.legislation_id):
+        return fields.legislation_id
+    return fields.property_address or None
 
 
-def guidance_search(letter: str) -> list[Evidence]:
-    label, query = NOTICE_TYPES[letter]
-    r = tavily_client.call("search", query=query, search_depth="basic", max_results=5, include_favicon=False)
-    out = []
-    for n, x in enumerate(r["result"].get("results", [])):
-        url = x.get("url", "")
-        official = any(d in url for d in (".gov", "atlantatreecommission", "atlantaga", "iqm2.com"))
-        out.append(Evidence(id=f"guide-{n}", url=url, title=x.get("title") or url, quote=(x.get("content") or "")[:300],
-                            retrieved_at=r["retrieved_at"], kind="official_guidance" if official else "local_context"))
-    return out
-
-
-def notice_type_card(fields: NoticeFields, items: list[AgendaItem], snap: dict, steps: list, use_claude: bool) -> ActionCard:
-    """No readable case number: identify the notice type, list same-type upcoming cases as *possible* matches, explain with citations."""
-    letter = notice_letter(fields)
-    label = NOTICE_TYPES[letter][0] if letter else (fields.notice_type or "Public notice")
-    card = ActionCard(match_status="not_found", snapshot_as_of=snap["retrieved_at"], notice_type=label,
-                      printed_contact=fields.printed_contact, printed_hearing_date=fields.printed_hearing_date)
-    possible = [i for i in items if letter in ("U", "Z") and (i.zoning_case_id or "").startswith(letter + "-")]
-    if possible:
-        from .resolve import _future_first
-        card.possible_matches = _future_first(possible)[:8]
-        card.match_status = "ambiguous"
-    _step(steps, f"Upcoming {label} cases on loaded agendas", bool(possible),
-          f"{len(possible)} possible match(es)" if letter in ("U", "Z") else "this notice type is not heard by these council committees")
-    ev: list[Evidence] = []
-    if letter:
-        try:
-            t0 = time.time(); ev = guidance_search(letter)
-            _step(steps, "Guidance searched", True, f"{len(ev)} source(s)", t0)
-        except Exception as exc:
-            _step(steps, "Guidance search unavailable", False, type(exc).__name__)
-    card.evidence = ev
-    card.uncertainties = ["The case number and address are not readable on this notice, so it can't be linked to a specific case."]
-    if use_claude and ev:
-        try:
-            t0 = time.time()
-            d = claude.explain_notice(fields=fields, notice_label=label, possible=card.possible_matches, evidence=ev)
-            valid = {e.id for e in ev}
-            card.proposal_summary, card.documented_status = d.proposal_summary, d.documented_status
-            card.claims = [c for c in d.claims if c.evidence_ids and set(c.evidence_ids) <= valid]
-            card.questions_to_ask, card.uncertainties = d.questions_to_ask, d.uncertainties or card.uncertainties
-            _step(steps, "Notice explained", True, f"{len(card.claims)} cited claims", t0)
-        except Exception as exc:
-            _step(steps, "Claude explanation unavailable", False, type(exc).__name__)
-    return card
+def needs_input_card(fields: NoticeFields, snap: dict | None) -> ActionCard:
+    label = SIGN_LABELS.get(fields.sign_type or "", "public")
+    cands = list(dict.fromkeys(fields.candidates + ([fields.zoning_case_id] if fields.zoning_case_id else [])))
+    ask = (f"The case number on this {label} notice isn't readable. Type the application number printed on the sign "
+           f"(for example U-26-19) or the property address.")
+    if cands:
+        ask += " Possible readings: " + ", ".join(cands) + ". Check them against the sign; none is assumed."
+    return ActionCard(match_status="needs_input", sign_type=fields.sign_type, input_request=ask, candidates=cands,
+                      printed_hearing_date=fields.printed_hearing_date, snapshot_as_of=snap and snap["retrieved_at"])
 
 
 def _run(*, text: str | None = None, image: bytes | None = None, media_type: str | None = None,
@@ -113,19 +72,21 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     fields: NoticeFields | None = None
     if image:
         t0 = time.time()
-        fields = claude.read_notice(image, media_type or "image/png")
-        ident = fields.zoning_case_id or fields.legislation_id or fields.property_address
-        _step(steps, "Notice read", True, ident or f"{fields.notice_type or 'notice'} · case fields {'blank' if fields.fields_blank else 'not found'}", t0)
-    query = (fields and (fields.zoning_case_id or fields.legislation_id or fields.property_address)) or (text or "").strip()
+        fields = claude.read_notice(image, media_type)
+        q = routed_query(fields)
+        _step(steps, "Notice read" if q else "Case number not readable", bool(q),
+              q or f"sign type {fields.sign_type or 'unknown'} · please type the case number", t0)
+        if not q:  # never infer an ID: ask the user instead of producing a card
+            out = {"steps": steps, "fields": fields.model_dump(), "card": needs_input_card(fields, agendas.load_snapshot()).model_dump(),
+                   "cache_mode": tavily_client.cache_mode()}
+            return out
+    query = (fields and routed_query(fields)) or (text or "").strip()
 
     t0 = time.time()
     items, all_ev, snap = load_items()
     _step(steps, "Official agendas loaded", True, f"{len(snap['meetings'])} meetings · retrieved {snap['retrieved_at']}"
           + (" · cached" if snap.get("from_cache") else ""), t0)
     card = ActionCard(match_status="unavailable", snapshot_as_of=snap["retrieved_at"])
-    if not query and fields and (fields.notice_type or fields.sign_letter):
-        card = notice_type_card(fields, items, snap, steps, use_claude)
-        return {"steps": steps, "fields": fields.model_dump(), "card": card.model_dump(), "cache_mode": tavily_client.cache_mode()}
     if not query:
         card.uncertainties = ["No case number, legislation number or address could be read from the input."]
         return {"steps": steps, "fields": fields and fields.model_dump(), "card": card.model_dump(), "cache_mode": tavily_client.cache_mode()}
@@ -145,7 +106,7 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     future = item.meeting.starts_at and datetime.fromisoformat(item.meeting.starts_at) > datetime.now(timezone.utc)
     card.zoning_case_id, card.legislation_id, card.property_address = item.zoning_case_id, item.legislation_id, item.property_address
     if fields:
-        card.notice_type, card.printed_contact, card.printed_hearing_date = fields.notice_type, fields.printed_contact, fields.printed_hearing_date
+        card.sign_type, card.printed_hearing_date = fields.sign_type, fields.printed_hearing_date
     card.next_listed_hearing = item.meeting if future else None
     _step(steps, "Hearing details checked", bool(future), f"{item.meeting.committee} · {item.meeting.starts_at}")
 
@@ -178,7 +139,7 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 # RESULT_CACHE=on (default) replay a saved card for identical input, else compute and save · off always recompute ·
 # only replay or fail. Replayed cards are labelled (card.result_cached + result_generated_at); never silent.
 RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
-RESULT_VERSION = "1"
+RESULT_VERSION = "2"  # bump when card semantics change; old results are never replayed
 
 
 class ResultCacheMiss(RuntimeError):

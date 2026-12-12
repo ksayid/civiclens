@@ -51,9 +51,10 @@ RESULT_CACHE=only TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   
 ## Sample images
 
 `demo/samples/` (gitignored: press photos, keep them out of the repo) holds 11 test notices, served at `/samples` and shown as a
-gallery on the page. Two recreations match U-26-19 → 26-O-1700. The Dezeen/SaportaReport photos have blank or unreadable case
-fields: U/Z signs list same-type upcoming cases as *possible* matches; V/S/T/B signs get a cited explainer of the notice type
-(`pipeline.notice_type_card`, `prompts.NOTICE_SYSTEM`). Re-run all of them: see `scripts/` or POST each file to `/api/resolve`.
+gallery. Credits: `SAMPLE_SOURCES.md` / `app/static/sample-sources.json`. Vision (P2) returns `sign_type` (Z/U/V/T only),
+`zoning_case_id`, `is_labelled_recreation`, `confidence`, `candidates`. Only a confidently read, well-formed ID (or a printed address)
+is routed to the resolver; otherwise the card is `match_status: "needs_input"` with `input_request` + `candidates` and no
+claims/hearing/evidence. The two recreations resolve to U-26-19 → 26-O-1700; the blank/unreadable photos ask the user to type the number.
 
 ## Guardrails (do not break these)
 

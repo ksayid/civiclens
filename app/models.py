@@ -40,20 +40,18 @@ class AgendaItem(BaseModel):
 # ---- What Claude returns ---------------------------------------------------------------
 
 class NoticeFields(BaseModel):
-    """Claude vision output: only what the image visibly supports."""
+    """Claude vision output (spec 6B + P2): only what the image visibly shows."""
     input_type: Literal["notice_photo", "agenda_screenshot", "other_image"]
+    sign_type: Literal["Z", "U", "V", "T"] | None  # the big code letter on an Atlanta City Planning sign
     zoning_case_id: str | None
     legislation_id: str | None
     property_address: str | None
     printed_hearing_date: str | None
     printed_hearing_type: str | None
+    is_labelled_recreation: bool  # the image itself says it is a recreation / not an official notice
     visible_text: str
-    confidence: Literal["high", "medium", "low"]
-    candidates: list[str]  # alternative readings of an ambiguous identifier
-    notice_type: str | None  # e.g. "Special Use Permit", "Rezoning", "Variance/Special Exception/Appeal", "Tree Appeal"
-    sign_letter: str | None  # the large code letter on Atlanta City Planning signs: Z, U, V, S, T, B ...
-    printed_contact: str | None  # phone number / website printed on the sign
-    fields_blank: bool  # True if the sign has labelled fields (Application Number, Hearing Date) that are empty
+    confidence: Literal["high", "medium", "low"]  # of the case number reading; low if any digit is unclear
+    candidates: list[str]  # possible readings of an unclear case number (never a guess presented as fact)
 
 
 class Claim(BaseModel):
@@ -74,7 +72,7 @@ class CardDraft(BaseModel):
 # ---- What the UI renders -------------------------------------------------------------------
 
 class ActionCard(BaseModel):
-    match_status: Literal["matched", "ambiguous", "not_found", "unavailable"]
+    match_status: Literal["matched", "ambiguous", "not_found", "unavailable", "needs_input"]
     zoning_case_id: str | None = None
     legislation_id: str | None = None
     property_address: str | None = None
@@ -91,5 +89,8 @@ class ActionCard(BaseModel):
     notice_type: str | None = None
     printed_contact: str | None = None
     printed_hearing_date: str | None = None
+    sign_type: str | None = None
+    input_request: str | None = None  # needs_input: what to ask the user to type
+    candidates: list[str] = []  # needs_input: possible readings of an unclear case number
     result_cached: bool = False
     result_generated_at: str | None = None

@@ -8,7 +8,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import agendas, pipeline, tavily_client
+from . import agendas, claude, pipeline, tavily_client
 from .ics import build_ics
 from .resolve import resolve
 
@@ -48,8 +48,8 @@ def status():
 async def resolve_endpoint(text: str = Form(""), stance: str = Form("questions"), file: UploadFile | None = File(None)):
     image = media_type = None
     if file and file.filename:
-        if file.content_type not in {"image/jpeg", "image/png", "image/webp", "image/gif"}:
-            raise HTTPException(415, "Upload a JPEG, PNG, WebP or GIF image")
+        if file.content_type not in {"image/jpeg", "image/png"}:
+            raise HTTPException(415, "Upload a JPEG or PNG image")
         image = await file.read()
         if len(image) > MAX_IMAGE:
             raise HTTPException(413, "Image is larger than 5 MB")
@@ -58,7 +58,9 @@ async def resolve_endpoint(text: str = Form(""), stance: str = Form("questions")
         raise HTTPException(400, "Upload a notice or enter a case number or address")
     try:
         return pipeline.run(text=text, image=image, media_type=media_type, stance=stance)
-    except tavily_client.CacheMiss as exc:
+    except claude.UnsupportedImage as exc:
+        raise HTTPException(415, str(exc))
+    except (tavily_client.CacheMiss, pipeline.ResultCacheMiss) as exc:
         raise HTTPException(503, f"Offline replay has no saved result for this input: {exc}")
 
 
