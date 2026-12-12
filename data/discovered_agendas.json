@@ -329,6 +329,490 @@
    ],
    "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4409&MediaPosition=&ID=40054&CssClass=",
    "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-01",
+   "legislation_id": "25-O-1094",
+   "property_address": "1215 Sylvan Road SW And 1313 Sylvan Road SW And 984 Cox Avenue SW 985 Cox Avenue SW And 997 Cox Avenue SW",
+   "raw_item_text": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF INTERSECTION OF THE SOUTHERLY RIGHT-OF-WAY LINE OF AVON AVENUE WITH THE WESTERLY RIGHT-OF-WAY LINE OF SYLVAN ROAD DEPTH: VARIES AREA: 13.87 ACRES LAND LOT 120, 14TH DISTRICT FULTON COUNTY, GEORGIA NPU X COUNCIL DISTRICT 12",
+   "meeting": {
+    "id": "4103",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-02-10T11:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4103",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4103"
+   },
+   "npu": "X",
+   "district": "12",
+   "evidence_ids": [
+    "item-4103-25-O-1094",
+    "meeting-4103"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4103&MediaPosition=&ID=37328&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-01",
+   "legislation_id": "25-O-1094",
+   "property_address": "1215 Sylvan Road SW And 1313 Sylvan Road SW And 984 Cox Avenue SW 985 Cox Avenue SW And 997 Cox Avenue SW",
+   "raw_item_text": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF INTERSECTION OF THE SOUTHERLY RIGHT-OF-WAY LINE OF AVON AVENUE WITH THE WESTERLY RIGHT-OF-WAY LINE OF SYLVAN ROAD DEPTH: VARIES AREA: 13.87 ACRES LAND LOT 120, 14TH DISTRICT FULTON COUNTY, GEORGIA NPU X COUNCIL DISTRICT 12",
+   "meeting": {
+    "id": "4104",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-02-24T11:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4104",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4104"
+   },
+   "npu": "X",
+   "district": "12",
+   "evidence_ids": [
+    "item-4104-25-O-1094",
+    "meeting-4104"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4104&MediaPosition=1444.550&ID=37328&CssClass=",
+   "recorded_action": "Referred to Committee [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-01",
+   "legislation_id": "26-O-1039",
+   "property_address": "1215 Sylvan Road SW",
+   "raw_item_text": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD, SW AND 1313 SYLVAN ROAD, SW AND 984 COX AVENUE, SW, 985 COX AVENUE, SW AND 997 COX AVENUE, SW, FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD, SW, BEGINNING AT A NAIL SET AT THE POINT OF INTERSECTION OF THE SOUTHERLY RIGHT-OF-WAY LINE OF AVON AVENUE WITH THE WESTERLY RIGHT-OF-WAY LINE OF SYLVAN ROAD. DEPTH: VARIES; AREA: 13.87 ACRES, LAND LOT 120, 14TH DISTRICT FULTON COUNTY, GEORGIA. NPU X COUNCIL DISTRICT 12",
+   "meeting": {
+    "id": "4264",
+    "committee": "Zoning Committee",
+    "starts_at": "2026-03-23T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4264",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4264"
+   },
+   "npu": "X",
+   "district": "12",
+   "evidence_ids": [
+    "item-4264-26-O-1039",
+    "meeting-4264"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4264&MediaPosition=&ID=39449&CssClass=",
+   "recorded_action": "Held in Committee"
+  },
+  {
+   "zoning_case_id": "Z-25-01",
+   "legislation_id": "25-O-1094",
+   "property_address": "1215 Sylvan Road SW And 1313 Sylvan Road SW And 984 Cox Avenue SW 985 Cox Avenue SW And 997 Cox Avenue SW",
+   "raw_item_text": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF INTERSECTION OF THE SOUTHERLY RIGHT-OF-WAY LINE OF AVON AVENUE WITH THE WESTERLY RIGHT-OF-WAY LINE OF SYLVAN ROAD DEPTH: VARIES AREA: 13.87 ACRES LAND LOT 120, 14TH DISTRICT FULTON COUNTY, GEORGIA NPU X COUNCIL DISTRICT 12",
+   "meeting": {
+    "id": "4095",
+    "committee": "Atlanta City Council",
+    "starts_at": "2025-12-01T13:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4095",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4095"
+   },
+   "npu": "X",
+   "district": "12",
+   "evidence_ids": [
+    "item-4095-25-O-1094",
+    "meeting-4095"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=&ID=37328&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-61",
+   "legislation_id": "25-O-1434",
+   "property_address": null,
+   "raw_item_text": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4094",
+    "committee": "Atlanta City Council",
+    "starts_at": "2025-11-17T13:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4094",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4094"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4094-25-O-1434",
+    "meeting-4094"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4094&MediaPosition=&ID=38513&CssClass=",
+   "recorded_action": "Failed [6 to 7]"
+  },
+  {
+   "zoning_case_id": "Z-25-61",
+   "legislation_id": "25-O-1434",
+   "property_address": null,
+   "raw_item_text": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4167",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-11-10T10:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4167",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4167"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4167-25-O-1434",
+    "meeting-4167"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=1871.207&ID=38513&CssClass=",
+   "recorded_action": "Favorable on Substitute [3 to 1]"
+  },
+  {
+   "zoning_case_id": "Z-25-61",
+   "legislation_id": "25-O-1434",
+   "property_address": null,
+   "raw_item_text": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4172",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-08-11T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4172",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4172"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4172-25-O-1434",
+    "meeting-4172"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4172&MediaPosition=1453.266&ID=38513&CssClass=",
+   "recorded_action": "Held in Committee [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-61",
+   "legislation_id": "25-O-1434",
+   "property_address": null,
+   "raw_item_text": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4177",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-10-27T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4177",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4177"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4177-25-O-1434",
+    "meeting-4177"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4177&MediaPosition=0.000&ID=38513&CssClass=",
+   "recorded_action": "Held in Committee [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-64",
+   "legislation_id": "25-O-1533",
+   "property_address": "942 Gresham Avenue SE",
+   "raw_item_text": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4168",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-11-24T10:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4168",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4168"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4168-25-O-1533",
+    "meeting-4168"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=38797&CssClass=",
+   "recorded_action": "Favorable [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-64",
+   "legislation_id": "25-O-1533",
+   "property_address": "942 Gresham Avenue SE",
+   "raw_item_text": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4095",
+    "committee": "Atlanta City Council",
+    "starts_at": "2025-12-01T13:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4095",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4095"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4095-25-O-1533",
+    "meeting-4095"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=15626.743&ID=38797&CssClass=",
+   "recorded_action": "Adopted By Consent Vote [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-64",
+   "legislation_id": "25-O-1533",
+   "property_address": "942 Gresham Avenue SE",
+   "raw_item_text": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "meeting": {
+    "id": "4175",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-09-22T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4175",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4175"
+   },
+   "npu": null,
+   "district": null,
+   "evidence_ids": [
+    "item-4175-25-O-1533",
+    "meeting-4175"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4175&MediaPosition=998.466&ID=38797&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "25-O-1637",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4167",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-11-10T10:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4167",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4167"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4167-25-O-1637",
+    "meeting-4167"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=3463.207&ID=39164&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "25-O-1637",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4168",
+    "committee": "Zoning Committee",
+    "starts_at": "2025-11-24T10:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4168",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4168"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4168-25-O-1637",
+    "meeting-4168"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=39164&CssClass=",
+   "recorded_action": "Referred to Committee [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "25-O-1637",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4094",
+    "committee": "Atlanta City Council",
+    "starts_at": "2025-11-17T13:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4094",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4094"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4094-25-O-1637",
+    "meeting-4094"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4094&MediaPosition=&ID=39164&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "25-O-1637",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4095",
+    "committee": "Atlanta City Council",
+    "starts_at": "2025-12-01T13:00:00-05:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4095",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4095"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4095-25-O-1637",
+    "meeting-4095"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=&ID=39164&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "26-O-1173",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4410",
+    "committee": "Atlanta City Council",
+    "starts_at": "2026-05-18T13:00:00-04:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-4410",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4410"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4410-26-O-1173",
+    "meeting-4410"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4410&MediaPosition=&ID=39759&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "26-O-1173",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4266",
+    "committee": "Zoning Committee",
+    "starts_at": "2026-05-11T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4266",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4266"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4266-26-O-1173",
+    "meeting-4266"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4266&MediaPosition=1682.785&ID=39759&CssClass=",
+   "recorded_action": "Favorable as Amended [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "26-O-1173",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4263",
+    "committee": "Zoning Committee",
+    "starts_at": "2026-03-09T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4263",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4263"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4263-26-O-1173",
+    "meeting-4263"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4263&MediaPosition=1598.708&ID=39759&CssClass=",
+   "recorded_action": "Referred to Committee [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-25-67",
+   "legislation_id": "26-O-1173",
+   "property_address": "78 Howard Street And 88 Howard Street NE",
+   "raw_item_text": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "meeting": {
+    "id": "4262",
+    "committee": "Zoning Committee",
+    "starts_at": "2026-02-23T11:00:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-4262",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4262"
+   },
+   "npu": "O",
+   "district": "5",
+   "evidence_ids": [
+    "item-4262-26-O-1173",
+    "meeting-4262"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4262&MediaPosition=0.000&ID=39759&CssClass=",
+   "recorded_action": null
+  },
+  {
+   "zoning_case_id": "Z-23-57",
+   "legislation_id": "23-O-1565",
+   "property_address": "657 Jones Avenue NW",
+   "raw_item_text": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT RIGHT-OF-WAY) WITH THE NORTHERN RIGHT-OF-WAY LINE FOR JONES AVENUE (40-FOOT RIGHT-OF-WAY). DEPTH: 131.20 FEET; AREA: 0.27 ACRES, LAND LOT 111, 14TH DISTRICT, FULTON COUNTY, GEORGIA. NPU L COUNCIL DISTRICT 3",
+   "meeting": {
+    "id": "3891",
+    "committee": "Zoning Committee",
+    "starts_at": "2024-01-17T09:30:00-05:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-3891",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3891"
+   },
+   "npu": "L",
+   "district": "3",
+   "evidence_ids": [
+    "item-3891-23-O-1565",
+    "meeting-3891"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3891&MediaPosition=0.000&ID=33720&CssClass=",
+   "recorded_action": "Favorable [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-23-57",
+   "legislation_id": "23-O-1565",
+   "property_address": "657 Jones Avenue NW",
+   "raw_item_text": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT RIGHT-OF-WAY) WITH THE NORTHERN RIGHT-OF-WAY LINE FOR JONES AVENUE (40-FOOT RIGHT-OF-WAY). DEPTH: 131.20 FEET; AREA: 0.27 ACRES, LAND LOT 111, 14TH DISTRICT, FULTON COUNTY, GEORGIA. NPU L COUNCIL DISTRICT 3",
+   "meeting": {
+    "id": "3881",
+    "committee": "Atlanta City Council",
+    "starts_at": "2023-10-16T13:00:00-04:00",
+    "location": "Council Chamber",
+    "source_id": "meeting-3881",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3881"
+   },
+   "npu": "L",
+   "district": "3",
+   "evidence_ids": [
+    "item-3881-23-O-1565",
+    "meeting-3881"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3881&MediaPosition=&ID=33720&CssClass=",
+   "recorded_action": "Referred to ZRB and ZC [Unanimous]"
+  },
+  {
+   "zoning_case_id": "Z-23-57",
+   "legislation_id": "23-O-1565",
+   "property_address": "657 Jones Avenue NW",
+   "raw_item_text": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT RIGHT-OF-WAY) WITH THE NORTHERN RIGHT-OF-WAY LINE FOR JONES AVENUE (40-FOOT RIGHT-OF-WAY). DEPTH: 131.20 FEET; AREA: 0.27 ACRES, LAND LOT 111, 14TH DISTRICT, FULTON COUNTY, GEORGIA. NPU L COUNCIL DISTRICT 3",
+   "meeting": {
+    "id": "3732",
+    "committee": "Zoning Committee",
+    "starts_at": "2023-10-09T11:00:00-04:00",
+    "location": "Committee Room 55",
+    "source_id": "meeting-3732",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3732"
+   },
+   "npu": "L",
+   "district": "3",
+   "evidence_ids": [
+    "item-3732-23-O-1565",
+    "meeting-3732"
+   ],
+   "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3732&MediaPosition=&ID=33720&CssClass=",
+   "recorded_action": null
   }
  ],
  "evidence": [
@@ -507,6 +991,286 @@
    "quote": "Z-26-16 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4 (SINGLE FAMILY RESIDENTIAL) TO R-4B (SINGLE FAMILY RESIDENTIAL) FOR PROPERTY LOCATED AT 80 OAK DRIVE, SW, FRONTING 184.40 FEET ON THE NORTH SIDE OF OAK DRIVE, SW, BEGINNING AT A POINT LOCATED AT THE INTERSECTION OF THE NORTHERLY SIDE OF OAK DRIVE AND THE EASTERLY SIDE OF EMPIRE BOULEVARD. DEPTH:184.40 FEET; AREA: 1.187 ACRES, LAND",
    "retrieved_at": "2026-12-12T19:39:41+00:00",
    "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4103",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4103",
+   "title": "2025/02/10 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:57:34+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4103-25-O-1094",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4103&MediaPosition=&ID=37328&CssClass=",
+   "title": "25-O-1094 \u00b7 Zoning Committee",
+   "quote": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF I",
+   "retrieved_at": "2026-12-12T19:57:34+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4104",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4104",
+   "title": "2025/02/24 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:57:34+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4104-25-O-1094",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4104&MediaPosition=1444.550&ID=37328&CssClass=",
+   "title": "25-O-1094 \u00b7 Zoning Committee",
+   "quote": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF I",
+   "retrieved_at": "2026-12-12T19:57:34+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4264-26-O-1039",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4264&MediaPosition=&ID=39449&CssClass=",
+   "title": "26-O-1039 \u00b7 Zoning Committee",
+   "quote": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD, SW AND 1313 SYLVAN ROAD, SW AND 984 COX AVENUE, SW, 985 COX AVENUE, SW AND 997 COX AVENUE, SW, FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD, SW, BEGINNING AT A NAIL SET AT THE PO",
+   "retrieved_at": "2026-12-12T19:38:49+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4095",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4095",
+   "title": "IQM2 meeting 4095",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:57:42+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4095-25-O-1094",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=&ID=37328&CssClass=",
+   "title": "25-O-1094 \u00b7 Atlanta City Council",
+   "quote": "Z-25-01 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM I-1-C/BL (LIGHT INDUSTRIAL CONDITIONAL/BELTLINE OVERLAY) TO MRC-3/BL (MIXED RESIDENTIAL COMMERCIAL/BELTLINE OVERLAY) FOR PROPERTIES LOCATED AT 1215 SYLVAN ROAD SW AND 1313 SYLVAN ROAD SW AND 984 COX AVENUE SW, 985 COX AVENUE SW AND 997 COX AVENUE SW FRONTING 215 FEET ON THE WEST SIDE OF SYLVAN ROAD SW BEGINNING AT A NAIL SET AT THE POINT OF I",
+   "retrieved_at": "2026-12-12T19:57:42+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4094",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4094",
+   "title": "2025/11/17 01:00 PM Atlanta City Council Regular Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:09+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4094-25-O-1434",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4094&MediaPosition=&ID=38513&CssClass=",
+   "title": "25-O-1434 \u00b7 Atlanta City Council",
+   "quote": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:09+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4167",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4167",
+   "title": "2025/11/10 10:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:06+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4167-25-O-1434",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=1871.207&ID=38513&CssClass=",
+   "title": "25-O-1434 \u00b7 Zoning Committee",
+   "quote": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:06+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4172",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4172",
+   "title": "2025/08/11 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:12+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4172-25-O-1434",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4172&MediaPosition=1453.266&ID=38513&CssClass=",
+   "title": "25-O-1434 \u00b7 Zoning Committee",
+   "quote": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:12+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4177",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4177",
+   "title": "2025/10/27 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:17+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4177-25-O-1434",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4177&MediaPosition=0.000&ID=38513&CssClass=",
+   "title": "25-O-1434 \u00b7 Zoning Committee",
+   "quote": "Z-25-61 AN ORDINANCE BY COUNCILMEMBER HOWARD SHOOK AS SUBSTITUTED BY ZONING COMMITTEE TO AMEND THE 1982 ZONING ORDINANCE OF THE CITY OF ATLANTA, AS AMENDED, SO AS TO CREATE A NEW OVERLAY ENTITLED \u201cNORTHEAST ATLANTA QUALITY OF LIFE REGULATION OVERLAY DISTRICT\u201d FOR THE PURPOSE OF LIMITING CERTAIN USES; TO AMEND THE OFFICIAL ZONING MAP; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:17+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4168",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4168",
+   "title": "2025/11/24 10:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:29+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4168-25-O-1533",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=38797&CssClass=",
+   "title": "25-O-1533 \u00b7 Zoning Committee",
+   "quote": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:29+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4095-25-O-1533",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=15626.743&ID=38797&CssClass=",
+   "title": "25-O-1533 \u00b7 Atlanta City Council",
+   "quote": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:57:42+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4175",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4175",
+   "title": "2025/09/22 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T19:58:33+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4175-25-O-1533",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4175&MediaPosition=998.466&ID=38797&CssClass=",
+   "title": "25-O-1533 \u00b7 Zoning Committee",
+   "quote": "Z-25-64 AN ORDINANCE BY COUNCILMEMBER LILIANA BAKHTIARI TO ZONE PROPERTY LOCATED AT 942 GRESHAM AVENUE, SE, ATLANTA, GEORGIA 30316, TO THE R-4 (SINGLE FAMILY RESIDENTIAL) ZONING DISTRICT; AND FOR OTHER PURPOSES.",
+   "retrieved_at": "2026-12-12T19:58:33+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4167-25-O-1637",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=3463.207&ID=39164&CssClass=",
+   "title": "25-O-1637 \u00b7 Zoning Committee",
+   "quote": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "retrieved_at": "2026-12-12T19:58:06+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4168-25-O-1637",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=39164&CssClass=",
+   "title": "25-O-1637 \u00b7 Zoning Committee",
+   "quote": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "retrieved_at": "2026-12-12T19:58:29+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4094-25-O-1637",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4094&MediaPosition=&ID=39164&CssClass=",
+   "title": "25-O-1637 \u00b7 Atlanta City Council",
+   "quote": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "retrieved_at": "2026-12-12T19:58:09+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4095-25-O-1637",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4095&MediaPosition=&ID=39164&CssClass=",
+   "title": "25-O-1637 \u00b7 Atlanta City Council",
+   "quote": "Z-25-67 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES; LAND LOT 206, 15TH DISTRICT, DEKALB COUNTY, GEORGIA. NPU O COUNCIL DISTRICT 5",
+   "retrieved_at": "2026-12-12T19:57:42+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4410-26-O-1173",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4410&MediaPosition=&ID=39759&CssClass=",
+   "title": "26-O-1173 \u00b7 Atlanta City Council",
+   "quote": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH",
+   "retrieved_at": "2026-12-12T19:39:58+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4266-26-O-1173",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4266&MediaPosition=1682.785&ID=39759&CssClass=",
+   "title": "26-O-1173 \u00b7 Zoning Committee",
+   "quote": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH",
+   "retrieved_at": "2026-12-12T19:39:35+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4263-26-O-1173",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4263&MediaPosition=1598.708&ID=39759&CssClass=",
+   "title": "26-O-1173 \u00b7 Zoning Committee",
+   "quote": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH",
+   "retrieved_at": "2026-12-12T19:38:50+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-4262",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4262",
+   "title": "2026/02/23 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T20:01:04+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-4262-26-O-1173",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4262&MediaPosition=0.000&ID=39759&CssClass=",
+   "title": "26-O-1173 \u00b7 Zoning Committee",
+   "quote": "Z-25-67 AN AMENDED ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4A (SINGLE FAMILY RESIDENTIAL) TO PD-H (PLANNED DEVELOPMENT HOUSING) FOR PROPERTY LOCATED AT 78 HOWARD STREET AND 88 HOWARD STREET, NE, FRONTING 145 FEET ON THE WEST SIDE OF HOWARD STREET, BEGINNING WHERE THE WEST SIDE OF HOWARD STREET INTERSECTS THE SOUTH SIDE OF HALLMAN STREET. DEPTH: 200 FEET; AREA: 0.66 ACRES, LAND LOT 206, 15TH",
+   "retrieved_at": "2026-12-12T20:01:04+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-3891",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3891",
+   "title": "2024/01/17 09:30 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T20:01:17+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-3891-23-O-1565",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3891&MediaPosition=0.000&ID=33720&CssClass=",
+   "title": "23-O-1565 \u00b7 Zoning Committee",
+   "quote": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT ",
+   "retrieved_at": "2026-12-12T20:01:17+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-3881",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3881",
+   "title": "2023/10/16 01:00 PM Atlanta City Council Regular Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T20:01:24+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-3881-23-O-1565",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3881&MediaPosition=&ID=33720&CssClass=",
+   "title": "23-O-1565 \u00b7 Atlanta City Council",
+   "quote": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT ",
+   "retrieved_at": "2026-12-12T20:01:24+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "meeting-3732",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=3732",
+   "title": "2023/10/09 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+   "quote": null,
+   "retrieved_at": "2026-12-12T20:01:16+00:00",
+   "kind": "official_agenda"
+  },
+  {
+   "id": "item-3732-23-O-1565",
+   "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=3732&MediaPosition=&ID=33720&CssClass=",
+   "title": "23-O-1565 \u00b7 Zoning Committee",
+   "quote": "Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 1) TO SPI-3 SA3 (ENGLISH AVENUE SPECIAL PUBLIC INTEREST DISTRICT SUBAREA 3) FOR PROPERTY LOCATED AT 657 JONES AVENUE, NW, FRONTING 92 FEET ON THE NORTH SIDE OF JONES AVENUE, NW, COMMENCING ON A POINT AT THE INTERSECTION OF THE WESTERN RIGHT-OF-WAY LINE FOR ELM STREET (30-FOOT ",
+   "retrieved_at": "2026-12-12T20:01:16+00:00",
+   "kind": "official_agenda"
   }
  ],
  "lookups": {
@@ -575,6 +1339,114 @@
    "search_urls": [
     "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4266",
     "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4265"
+   ]
+  },
+  "zoning:Z-25-1": {
+   "query": "Z-25-1",
+   "found_at": "2026-12-12T19:58:00+00:00",
+   "legislation_ids": [
+    "25-O-1094",
+    "26-O-1039"
+   ],
+   "meeting_ids": [
+    "4103",
+    "4104",
+    "4264",
+    "4095"
+   ],
+   "search_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4264",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4104",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4103"
+   ]
+  },
+  "zoning:Z-25-61": {
+   "query": "Z-25-61",
+   "found_at": "2026-12-12T19:58:21+00:00",
+   "legislation_ids": [
+    "25-O-1434"
+   ],
+   "meeting_ids": [
+    "4094",
+    "4167",
+    "4172",
+    "4177"
+   ],
+   "search_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=1871.207&ID=38513&CssClass=",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4094&MediaPosition=&ID=38513&CssClass=",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?MeetingID=4094&ID=38513",
+    "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3784&Inline=True",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4167"
+   ]
+  },
+  "zoning:Z-25-64": {
+   "query": "Z-25-64",
+   "found_at": "2026-12-12T19:58:37+00:00",
+   "legislation_ids": [
+    "25-O-1533"
+   ],
+   "meeting_ids": [
+    "4168",
+    "4095",
+    "4175"
+   ],
+   "search_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=38797&CssClass=",
+    "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3784&Inline=True"
+   ]
+  },
+  "zoning:Z-25-67": {
+   "query": "Z-25-67",
+   "found_at": "2026-12-12T20:01:06+00:00",
+   "legislation_ids": [
+    "25-O-1637",
+    "26-O-1173"
+   ],
+   "meeting_ids": [
+    "4410",
+    "4266",
+    "4263",
+    "4262",
+    "4168",
+    "4167",
+    "4095",
+    "4094"
+   ],
+   "search_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4168&MediaPosition=&ID=39164&CssClass=",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4167&MediaPosition=3463.207&ID=39164&CssClass=",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4167"
+   ],
+   "index_meeting_ids": [
+    "4094",
+    "4095",
+    "4167",
+    "4168",
+    "4256",
+    "4262",
+    "4263",
+    "4266",
+    "4410"
+   ]
+  },
+  "zoning:Z-23-57": {
+   "query": "Z-23-57",
+   "found_at": "2026-12-12T20:01:25+00:00",
+   "legislation_ids": [
+    "23-O-1565"
+   ],
+   "meeting_ids": [
+    "3891",
+    "3881",
+    "3732"
+   ],
+   "search_urls": [],
+   "index_meeting_ids": [
+    "3732",
+    "3881",
+    "3886",
+    "3891"
    ]
   }
  }

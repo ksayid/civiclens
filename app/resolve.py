@@ -92,6 +92,9 @@ def resolve(query: str, items: list[AgendaItem]) -> dict:
         near = [i for i in items if street and any(a[1] == street for a in norm_addresses(i.property_address))]
         return {"status": "ambiguous" if near else "not_found", "kind": kind, "matches": _future_first(near)}
     hits = _future_first(hits)
-    cases = {(i.legislation_id, norm_zoning(i.zoning_case_id)) for i in hits}
+    # A case number re-filed under a new legislation number is still one case (latest filing first); a legislation
+    # number or address that maps to two different cases is ambiguous.
+    cases = ({norm_zoning(i.zoning_case_id) for i in hits} if kind == "zoning"
+             else {(i.legislation_id, norm_zoning(i.zoning_case_id)) for i in hits})
     status = "matched" if len(cases) == 1 else ("ambiguous" if hits else "not_found")
     return {"status": status, "kind": kind, "matches": hits}

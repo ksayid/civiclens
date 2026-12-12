@@ -25,7 +25,8 @@ from .resolve import classify, norm_address, norm_addresses, norm_zoning
 
 STORE = agendas.SNAPSHOT.parent / "discovered_agendas.json"
 IQM2 = "atlantacityga.iqm2.com"
-MAX_MEETINGS = 10  # meeting pages extracted per lookup (search hits + legislation history)
+MAX_MEETINGS = 14  # meeting pages extracted per lookup (index + search hits + legislation history)
+INDEX = agendas.SNAPSHOT.parent / "iqm2_meeting_index.json"  # case/legislation -> meeting ids (2023-2026), ids only
 URL_MEETING_RE = re.compile(r"Detail_Meeting\.aspx\?ID=(\d+)|[?&]MeetingID=(\d+)")
 URL_LEGI_RE = re.compile(r"Detail_LegiFile\.aspx\?\S*?[?&]ID=(\d+)")
 HISTORY_MEETING_RE = re.compile(r"Detail_Meeting\.aspx\?ID=(\d+)")
@@ -113,6 +114,17 @@ def _history_meetings(legi_id: str) -> set[str]:
     return set(HISTORY_MEETING_RE.findall(pages[0].get("raw_content") or "")) if pages else set()
 
 
+def _index_meetings(kind: str, q: str) -> set[str]:
+    """Meeting ids that listed this case number (every filing: re-filed cases get a new legislation number) or legislation
+    number, from the saved IQM2 index. Only ids: each page is still fetched and parsed from the official site."""
+    if kind not in ("zoning", "legislation") or not INDEX.exists():
+        return set()
+    rows = json.loads(INDEX.read_text()).get("rows", [])
+    key = "case" if kind == "zoning" else "leg"
+    want = q if kind == "legislation" else norm_zoning(q)
+    return {r["meeting_id"] for r in rows if (norm_zoning(r[key]) if kind == "zoning" else r[key]) == want}
+
+
 def load() -> tuple[list[AgendaItem], list[Evidence]]:
     if not STORE.exists():
         return [], []
@@ -146,11 +158,13 @@ def find(query: str) -> dict:
         return {"searched": False, "found": [], "meetings": [], "urls": []}
     pat = _pattern(kind, q)
     meeting_ids, legi_ids, urls = _search(kind, q, pat)
+    indexed = _index_meetings(kind, q)
+    meeting_ids = indexed | meeting_ids
 
     parsed: dict[str, tuple] = {}
 
-    def fetch(ids: set[str]) -> None:
-        todo = sorted(i for i in ids if i not in parsed)[: max(0, MAX_MEETINGS - len(parsed))]
+    def fetch(ids: set[str]) -> None:  # newest meeting ids first, so the latest listings survive the cap
+        todo = sorted((i for i in ids if i not in parsed), key=int, reverse=True)[: max(0, MAX_MEETINGS - len(parsed))]
         with ThreadPoolExecutor(5) as pool:
             for mid, res in zip(todo, pool.map(_fetch_meeting, todo)):
                 parsed[mid] = res
@@ -172,7 +186,7 @@ def find(query: str) -> dict:
         _save(found, evidence, f"{kind}:{q}", {
             "query": query, "found_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "legislation_ids": sorted({i.legislation_id for i in found if i.legislation_id}),
-            "meeting_ids": [m.id for m in meetings], "search_urls": urls,
+            "meeting_ids": [m.id for m in meetings], "search_urls": urls, "index_meeting_ids": sorted(indexed, key=int),
         })
     else:
         meetings = []

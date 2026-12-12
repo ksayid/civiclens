@@ -142,7 +142,9 @@ def routed_query(fields: NoticeFields) -> str | None:
     return fields.property_address or None
 
 
-CHANGE_RE = re.compile(r"\bFROM\s+([A-Z0-9][A-Z0-9/-]*)\s+TO\s+([A-Z0-9][A-Z0-9/-]*)")
+_ZONE = r"[A-Z0-9][A-Z0-9/-]*(?:\s+(?=[A-Z/-]*\d)[A-Z0-9/-]{2,6})?"  # 'R-3/LBS', 'SPI-3 SA1' (2nd word needs a digit)
+CHANGE_RE = re.compile(rf"\bFROM\s+({_ZONE})\s+TO\s+({_ZONE})")
+ARROW_RE = re.compile(rf"\b({_ZONE})\s*(?:→|->)\s*({_ZONE})")  # 'SPI-3 SA1 → SPI-3 SA3' as vision often transcribes it
 
 
 def corroborated_reading(fields: NoticeFields) -> tuple[str, str] | None:
@@ -156,7 +158,8 @@ def corroborated_reading(fields: NoticeFields) -> tuple[str, str] | None:
         reads = {r for r in reads if r[0] == fields.sign_type}
     if not reads or len(reads) > 3:
         return None
-    change = CHANGE_RE.search((fields.visible_text or "").upper())
+    text = (fields.visible_text or "").upper()
+    change = CHANGE_RE.search(text) or ARROW_RE.search(text)
     confirmed = []
     for r in sorted(reads):
         items, _, _ = load_items()
@@ -167,7 +170,8 @@ def corroborated_reading(fields: NoticeFields) -> tuple[str, str] | None:
             continue
         item = res["matches"][0]
         rec = item.raw_item_text.upper()
-        if change and re.search(rf"\bFROM\s+{re.escape(change[1])}(?![A-Z0-9/-]).*?\bTO\s+{re.escape(change[2])}(?![A-Z0-9/-])", rec):
+        zone = lambda z: r"\s+".join(map(re.escape, z.split())) + r"(?![A-Z0-9/-])"
+        if change and re.search(rf"\bFROM\s+{zone(change[1])}.*?\bTO\s+{zone(change[2])}", rec):
             confirmed.append((r, f"the sign's change {change[1]} → {change[2]} matches the official record for {r}"))
         elif fields.property_address and norm_address(fields.property_address) in norm_addresses(item.property_address):
             confirmed.append((r, f"the sign's address matches the official record for {r} ({item.property_address})"))
