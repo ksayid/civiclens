@@ -44,6 +44,7 @@ curl -s -F file=@app/static/sample-notice-U-26-019.png http://localhost:8000/api
     snapshot_as_of: string | null;   // when the official agenda snapshot was retrieved (ISO 8601 UTC)
     result_cached: boolean;          // true = this whole card was replayed from .cache/results
     result_generated_at: string | null; // when a replayed card was originally generated (ISO 8601 UTC)
+    ics_url: string | null;          // "/api/ics?case=26-O-1700" when next_listed_hearing is set, else null (see Calendar file)
   };
 }
 
@@ -96,9 +97,41 @@ Rendering rules:
 - **When `result_cached` is true,** also show "Replayed saved result · generated {result_generated_at}".
 - **When `is_labelled_recreation` is true,** show a "Labelled recreation" badge.
 - **When `match_status` is `ambiguous`,** render `possible_matches` as choices. A street-only match is never a verified match.
+- **Evidence with `kind: "local_context"`** comes from the optional context search (below). Show it apart from the official record.
 - Render all source text with `textContent`.
 
-Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 409 if the hearing is past or unknown).
+### Context search (matched cards only; never blocks the card)
+
+After a match, the server runs 2–3 Tavily **basic** searches built from the case ID, legislation ID and address
+(e.g. `"U-26-19" "Kirkwood" Atlanta`, `"26-O-1700" Atlanta zoning`, `"222 Kirkwood" Atlanta zoning`), in parallel, 12 s deadline.
+No `include_domains`, no `time_range`.
+- **Kept** only if title + content contains the case ID (`U-26-019` counts), the legislation ID, or a street number plus street name (`222 Kirkwood Rd`). `iqm2.com` results are dropped (already cited as `official_agenda`).
+- **Kept results** are added to `evidence` as `ctx-0, ctx-1, …` with `kind: "local_context"`.
+- **On an error, a timeout, or zero kept results,** the card is still returned. `uncertainties[]` gets one entry beginning `Local context unavailable:` and the stage reads `Context search unavailable` (error) or `Context searched · 0 relevant result(s) · context unavailable`.
+- **A card whose context search errored is never saved to the result cache.**
+
+## Calendar file
+
+`GET /api/ics?case=<case ID | legislation ID | address>` → `text/calendar` attachment `civiclens-<id>.ics`. Link to `card.ics_url`; don't build the URL.
+
+Generated deterministically from the parsed `Meeting` and `AgendaItem` (`app/ics.py`). The same record always gives the same bytes. Fields:
+- `DTSTART`: UTC (`20261214T160000Z` = Dec 14 11:00 AM ET).
+- `UID`: uuid5 of meeting URL + legislation ID.
+- `DTSTAMP`: when the agenda snapshot was retrieved.
+- `SUMMARY`: `<committee>: <case ID> / <legislation ID>`.
+- `LOCATION`: the parsed room, or "Room not listed on the official agenda".
+- `DESCRIPTION`: the case ID, legislation ID, address, official agenda URL and item excerpt.
+- `URL`.
+- `VALARM`: `TRIGGER:-PT1H`.
+- **No `DTEND`:** the agenda publishes no end time.
+
+No file is returned, with a reason in `{"detail": "…"}`:
+- **`404`:** not a single verified case (`not in the loaded official agendas`, or `matches N agenda items`).
+- **`409`:** the hearing has already taken place, or the agenda lists no start time.
+
+```bash
+curl -OJ "http://localhost:8000/api/ics?case=U-26-19"   # -> civiclens-U-26-19.ics (fixtures/civiclens-U-26-19.ics)
+```
 
 ## Example: matched (real output, trimmed; full file `fixtures/hero_card.json`, generated fresh with `RESULT_CACHE=off`)
 
@@ -258,7 +291,7 @@ Calendar file: `GET /api/ics?case=U-26-19` (404 unless a single verified case; 4
 }
 ```
 
-Other fixtures: `fixtures/ambiguous.json` (`432 Inman St SW` → 26-O-1513 / 26-O-1664), `fixtures/not_found.json` (`Z-99-999`).
+Other fixtures: `fixtures/ambiguous.json` (`432 Inman St SW` → 26-O-1513 / 26-O-1664), `fixtures/not_found.json` (`Z-99-999`), `fixtures/context_unavailable.json` (`U-26-19` with Tavily forced to fail: still a full matched card), `fixtures/civiclens-U-26-19.ics`.
 
 ---
 

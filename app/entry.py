@@ -7,6 +7,7 @@ Kept in its own module so pipeline/server changes elsewhere don't collide with t
 from __future__ import annotations
 
 import re
+from urllib.parse import quote
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
@@ -41,6 +42,9 @@ def build(*, text: str = "", image: bytes | None = None, media_type: str | None 
     card["is_labelled_recreation"] = is_labelled_recreation(extracted)
     card["source_mode"] = source_mode
     card.setdefault("snapshot_as_of", None)
+    # Link for "Add to calendar": only when the parsed agenda lists an upcoming hearing (GET /api/ics re-checks it).
+    key = card.get("legislation_id") or card.get("zoning_case_id")
+    card["ics_url"] = f"/api/ics?case={quote(key)}" if card.get("next_listed_hearing") and key else None
     return {"stages": out["steps"], "extracted": extracted, "card": card}
 
 
