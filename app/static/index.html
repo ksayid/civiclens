@@ -270,7 +270,10 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
 .say .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
 .say ol { margin:0; padding-left:22px; }
 .say ol li { margin:0 0 8px; }
-.say h4 { margin:0 0 8px; font:700 13px var(--narrow); letter-spacing:.1em; text-transform:uppercase; }
+.say h4, .say label.draft { margin:0 0 8px; font:700 13px var(--narrow); letter-spacing:.1em; text-transform:uppercase; }
+.say label.draft { display:block; }
+.say .confirm { margin:8px 0 0; font-size:14px; color:var(--ink); max-width:70ch; }
+.icserr { margin-top:10px; font-size:14px; }
 
 .foot { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px; margin-top:34px; }
 .limits ul { margin:0; padding:0; list-style:none; }
@@ -476,16 +479,18 @@ async function go(carry = null) {  // carry: photo + vision fields kept for disp
   $("trace").scrollIntoView({ behavior: "smooth", block: "start" });
   clearInterval(timer); timer = setInterval(() => { clock.textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"; }, 100);
   try {
-    const r = await fetch("/api/card", { method: "POST", body: fd });
-    let data; try { data = await r.json(); } catch { data = { detail: r.statusText }; }
-    if (!r.ok) throw new Error(data.detail || r.statusText);
+    let r;
+    try { r = await fetch("/api/card", { method: "POST", body: fd }); }
+    catch (e) { throw new Error(`Couldn't reach the CivicLens server (${e.message}). Check that it is running, then try again.`); }
+    if (!r.ok) throw new Error(`Error ${r.status}: ${await errorText(r)}`);
+    const data = await r.json();
     clearInterval(timer);
     lastStages = data.stages || [];
     renderTrace(data.stages || [], data.card, (performance.now() - t0) / 1000);
     render(data.card, data.extracted || (carry && carry.f) || null);
   } catch (e) {
     clearInterval(timer);
-    $("trace").replaceChildren(el("div", { class: "err" }, el("b", { text: "Couldn't build a card. " }), e.message));
+    $("trace").replaceChildren(el("div", { class: "err", role: "alert" }, el("b", { text: "Couldn't build a card. " }), e.message));
   } finally { $("go").disabled = false; $("go").textContent = "Find the decision →"; }
 }
 
@@ -807,7 +812,7 @@ function ticket(c, ev) {
     if (src) where.append(el("div", { style: "margin-top:6px" }, chipFor(src, where)));
     card.append(where);
     const acts = el("div", { class: "acts" });
-    if (c.legislation_id) acts.append(el("a", { class: "btn primary", href: "/api/ics?case=" + encodeURIComponent(c.legislation_id), text: "Add to calendar" }));
+    const cal = calButton(c, "btn primary", "Add to calendar"); if (cal) acts.append(cal);
     if (safeUrl(h.url)) acts.append(el("a", { class: "btn", href: h.url, target: "_blank", rel: "noopener", text: "Official agenda ↗" }));
     if (c.public_comment) { const b = el("button", { class: "btn", type: "button", text: "Draft a comment ↓" }); b.onclick = () => $("say").scrollIntoView({ behavior: "smooth" }); acts.append(b); }
     card.append(acts);
@@ -898,17 +903,48 @@ function possible(c) {
   return el("section", { class: "blk" }, el("h3", { text: "Possible matches · a street match is never a verified match, so pick yours" }), wrap);
 }
 
+const detailText = d => Array.isArray(d) ? d.map(x => x.msg || JSON.stringify(x)).join("; ") : typeof d === "string" ? d : d ? JSON.stringify(d) : "";
+async function errorText(r) {  // FastAPI {"detail": …} (string or validation array) or a plain-text body
+  const body = await r.text().catch(() => "");
+  let d = body; try { d = JSON.parse(body).detail; } catch {}
+  return detailText(d).slice(0, 400) || r.statusText || "request failed";
+}
+
+function calButton(c, cls, label) {  // GET /api/ics (CONTRACT.md); only for a verified upcoming hearing, else nothing
+  const h = c.next_listed_hearing;
+  if (c.match_status !== "matched" || !h || !h.starts_at || new Date(h.starts_at) <= new Date()) return null;
+  const url = c.ics_url;  // set by the server only for a verified upcoming hearing (CONTRACT.md: never build it here)
+  if (!url) return null;
+  const a = el("a", { class: cls, href: url, download: "", text: label });
+  a.onclick = async ev => {  // fetch first so a 404/409 reason shows here instead of a raw JSON page
+    ev.preventDefault();
+    const box = a.parentElement, old = box.parentElement.querySelector(":scope > .icserr");
+    if (old) old.remove();
+    try {
+      let r;
+      try { r = await fetch(url); } catch (e) { throw new Error(`Couldn't reach the CivicLens server (${e.message}).`); }
+      if (!r.ok) throw new Error(`Error ${r.status}: ${await errorText(r)}`);
+      const name = (/filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "") || [])[1] || "hearing.ics";
+      const u = URL.createObjectURL(await r.blob()), tmp = el("a", { href: u, download: name });
+      document.body.append(tmp); tmp.click(); tmp.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+    } catch (e) {
+      box.after(el("p", { class: "err icserr", role: "alert" }, el("b", { text: "No calendar file. " }), e.message));
+    }
+  };
+  return a;
+}
+
 function say(c) {
   const s = el("section", { class: "say", id: "say" }, el("h3", { text: c.public_comment ? "Have your say" : "Questions to ask" }),
     el("p", { class: "sub", text: c.public_comment ? "A neutral draft to start from. Edit it, then confirm how the committee takes public comment before you send it. CivicLens never submits anything." : "No hearing is listed for this case, so there is no comment to draft. These are questions to ask the City." }));
   const g = el("div", { class: "say-grid" });
   if (c.public_comment) {
-    const t = el("textarea", { id: "comment", "aria-label": "Draft public comment" }); t.value = c.public_comment;
+    const t = el("textarea", { id: "comment" }); t.value = c.public_comment;
     const copy = el("button", { class: "btn primary", type: "button", text: "Copy comment" });
     copy.onclick = async () => { try { await navigator.clipboard.writeText(t.value); copy.textContent = "Copied ✓"; } catch { t.select(); copy.textContent = "Press ⌘C to copy"; } setTimeout(() => copy.textContent = "Copy comment", 2200); };
-    const row = el("div", { class: "row" }, copy);
-    if (c.match_status === "matched" && c.next_listed_hearing && c.legislation_id) row.append(el("a", { class: "btn", href: "/api/ics?case=" + encodeURIComponent(c.legislation_id), text: "Add hearing to calendar" }));
-    g.append(el("div", {}, t, row));
+    const row = el("div", { class: "row" }, copy, calButton(c, "btn", "Add hearing to calendar"));
+    g.append(el("div", {}, el("label", { class: "draft", for: "comment", text: "Draft" }), t,
+      el("p", { class: "confirm", text: "Before you submit, confirm the committee's participation instructions (how and when it takes public comment) on the official agenda." }), row));
   } else g.style.gridTemplateColumns = "minmax(0,1fr)";
   if ((c.questions_to_ask || []).length) g.append(el("div", {}, c.public_comment ? el("h4", { text: "Questions to ask" }) : null, el("ol", {}, ...c.questions_to_ask.map(q => el("li", { text: q })))));
   s.append(g);
