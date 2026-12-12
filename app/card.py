@@ -9,6 +9,16 @@ from .models import AgendaItem, Claim, ClaudeCard, Evidence
 
 STATUS_LISTED = "Listed on upcoming committee agenda"
 STATUS_PAST = "Listed on a committee agenda whose meeting date has passed"
+STATUS_ADOPTED = "Adopted by City Council"
+
+
+def status_for(future: bool, actions) -> str:
+    """Fixed phrases only. Adopted only when the official history records an adoption by the City Council."""
+    if future:
+        return STATUS_LISTED
+    if any("city council" in a.body.lower() and re.search(r"\bADOPT", a.action, re.I) for a in actions):
+        return STATUS_ADOPTED
+    return STATUS_PAST
 POSITION_RE = re.compile(
     r"\b(?:I|we)\s+(?:live|reside|own|rent|support|oppose|favor|object)\b|\bI\s+am\s+(?:a\s+)?(?:neighbor|resident|homeowner)\b"
     r"|\bmy\s+(?:home|house|street|block|neighborhood|property|family)\b|\bnear\s+(?:me|my)\b", re.I)
@@ -87,7 +97,8 @@ def template_comment(item: AgendaItem, questions: list[str]) -> str:
     return text
 
 
-def finalize(draft: ClaudeCard, *, item: AgendaItem, matches: list[AgendaItem], evidence: list[Evidence], future: bool) -> tuple[dict, list[str]]:
+def finalize(draft: ClaudeCard, *, item: AgendaItem, matches: list[AgendaItem], evidence: list[Evidence], future: bool,
+             status: str | None = None) -> tuple[dict, list[str]]:
     """-> (validated ActionCard fields, list of corrections made). Identity, hearing and evidence always come from our records."""
     fixes: list[str] = []
     valid = {e.id: e for e in evidence}
@@ -120,18 +131,21 @@ def finalize(draft: ClaudeCard, *, item: AgendaItem, matches: list[AgendaItem], 
     gaps = known_gaps(item)
     uncertainties = gaps + [u for u in draft.uncertainties if u.strip() and _norm(u) not in {_norm(g) for g in gaps}]
 
-    comment = _strip_foreign_urls(draft.public_comment.strip(), allowed_urls)
-    problems = comment_problems(comment, item)
-    if problems:
-        fixes.append("public comment replaced by neutral template: " + "; ".join(problems))
-        comment = template_comment(item, questions)
+    if future:
+        comment = _strip_foreign_urls(draft.public_comment.strip(), allowed_urls)
+        problems = comment_problems(comment, item)
+        if problems:
+            fixes.append("public comment replaced by neutral template: " + "; ".join(problems))
+            comment = template_comment(item, questions)
+    else:
+        comment = None  # decided or past: there is no upcoming hearing to comment at
 
     if draft.next_listed_hearing and draft.next_listed_hearing.model_dump() != item.meeting.model_dump():
         fixes.append("next_listed_hearing overwritten with the parsed meeting")
     return {
         "zoning_case_id": item.zoning_case_id, "legislation_id": item.legislation_id, "property_address": item.property_address,
         "proposal_summary": _strip_foreign_urls(draft.proposal_summary, allowed_urls),
-        "documented_status": STATUS_LISTED if future else STATUS_PAST,
+        "documented_status": status or (STATUS_LISTED if future else STATUS_PAST),
         "next_listed_hearing": item.meeting if future else None,
         "claims": claims, "questions_to_ask": questions, "public_comment": comment,
         "uncertainties": uncertainties, "evidence": ordered,

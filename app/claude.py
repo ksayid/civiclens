@@ -84,7 +84,8 @@ def read_notice(image: bytes, media_type: str | None) -> NoticeFields:
 
 
 def draft_card(*, user_input: dict, matches: list[AgendaItem], evidence: list[Evidence], known_gaps: list[str],
-               stance: str = "questions") -> ClaudeCard:
+               stance: str = "questions", documented_status: str = "Listed on upcoming committee agenda",
+               record_actions: list | None = None, decided: bool = False) -> ClaudeCard:
     """Only the matched record(s), the extracted input fields, meeting metadata and evidence go to Claude."""
     item = matches[0]
     payload = {
@@ -93,19 +94,23 @@ def draft_card(*, user_input: dict, matches: list[AgendaItem], evidence: list[Ev
         "meeting": item.meeting.model_dump(),
         "evidence": [e.model_dump() for e in evidence],
         "known_gaps": known_gaps,
+        "recorded_actions": [a.model_dump() for a in (record_actions or [])],
         "stance": stance,  # questions | support | oppose
     }
     ids = " and ".join(x for x in [item.zoning_case_id, item.legislation_id] if x)
+    comment_rule = ('an empty string. This case is decided or its meeting has passed; there is no upcoming hearing. '
+                    'Describe the recorded_actions verbatim in claims, citing their evidence ids.' if decided else
+                    f'80 to 120 words. Start with "My name is [name]." Cite {ids}. Ask neutral questions (or follow the '
+                    'stated stance). Make no claim about where the resident lives or what they support.')
     content = [{"type": "text", "text": "<case_data>\n" + json.dumps(payload, ensure_ascii=False, indent=1) + "\n</case_data>\n" + f"""
 Return the ActionCard JSON for this case.
 - proposal_summary: 2-4 plain-language sentences on what is being requested. It is a proposal, not a decision.
-- documented_status: "Listed on upcoming committee agenda". Never imply approval or a vote.
+- documented_status: "{documented_status}". Never imply approval or a vote beyond the recorded_actions.
 - claims: material facts only, each with evidence_ids from the evidence list. quote: an exact substring copied from the
   cited record's text, or null.
 - questions_to_ask: 3 to 5 neutral questions.
 - uncertainties: include every item in known_gaps, plus anything else missing, stale or inconsistent.
-- public_comment: 80 to 120 words. Start with "My name is [name]." Cite {ids}. Ask neutral questions (or follow the stated
-  stance). Make no claim about where the resident lives or what they support.
+- public_comment: {comment_rule}
 - zoning_case_id, legislation_id, property_address, next_listed_hearing, evidence: copy from the supplied data only.
   Never invent URLs."""}]
     return _parse(system=CARD_SYSTEM, content=content, output_format=ClaudeCard, effort="high")

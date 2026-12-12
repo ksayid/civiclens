@@ -35,6 +35,16 @@ class AgendaItem(BaseModel):
     district: str | None
     evidence_ids: list[str]
     detail_url: str | None
+    recorded_action: str | None = None  # verbatim result printed after the item on a past meeting page
+
+
+class RecordAction(BaseModel):
+    """One recorded action on a council item, verbatim from the official legislative history."""
+    date: str  # ISO 8601 meeting start
+    body: str  # e.g. "Zoning Committee", "Atlanta City Council"
+    action: str  # verbatim result text, e.g. "ADOPTED [13 TO 0]"
+    meeting_id: str
+    evidence_id: str
 
 
 # ---- What Claude returns ---------------------------------------------------------------
@@ -101,6 +111,7 @@ class ActionCard(BaseModel):
     notice_type: str | None = None
     printed_contact: str | None = None
     printed_hearing_date: str | None = None
+    record_actions: list[RecordAction] = []  # chronological; empty when none
     sign_type: str | None = None
     input_request: str | None = None  # needs_input: what to ask the user to type
     candidates: list[str] = []  # needs_input: possible readings of an unclear case number
