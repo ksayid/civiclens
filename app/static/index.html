@@ -260,7 +260,6 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
         <button class="btn primary" id="go" type="button">Find the decision →</button>
       </div>
       <div class="try"><span class="k">Try</span>
-        <button id="sampleNotice" type="button">Sample notice (recreated)</button>
         <button type="button" data-q="U-26-19">U-26-19</button>
         <button type="button" data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button>
         <button type="button" data-q="26-O-1700">26-O-1700</button>
@@ -270,7 +269,7 @@ table.cmp { width:100%; border-collapse:collapse; font-size:15px; }
   </section>
 
   <section id="samplesWrap" hidden>
-    <div class="strip-head"><span class="k">Or try a real Atlanta sign</span><small>Credited press photos, whose case numbers aren't readable, so CivicLens asks instead of guessing. Recreations are labelled.</small></div>
+    <div class="strip-head"><span class="k">Or try a real Atlanta sign</span><small>Credited press photos, whose case numbers aren't readable, so CivicLens asks instead of guessing.</small></div>
     <div class="gallery" id="gallery" aria-label="Sample notices"></div>
   </section>
   <section class="landing-week" id="landingWeek" hidden></section>
@@ -360,7 +359,6 @@ function clearFile() { file = null; $("preview").replaceChildren(); $("preview")
 function runText(t) { clearFile(); $("q").value = t; go(); }
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => runText(b.dataset.q));
-$("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-019.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-019.png", { type: "image/png" })); go(); };
 $("go").onclick = () => go();
 $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 $("q").oninput = () => { if (file) clearFile(); };  // typing a case or address replaces a selected image (the image would otherwise win)
@@ -369,16 +367,15 @@ Promise.all([
   fetch("/api/samples").then(r => r.json()),
   fetch("/static/sample-sources.json").then(r => r.ok ? r.json() : { samples: [] }).catch(() => ({ samples: [] })),
 ]).then(([list, src]) => {
-  if (!list.length) return;
   const meta = Object.fromEntries((src.samples || []).map(x => [x.file, x]));
-  const rec = n => (meta[n] || {}).kind === "recreation" ? 0 : 1;
-  list.slice().sort((a, b) => rec(a) - rec(b)).forEach(name => {
+  const real = list.filter(n => (meta[n] || {}).kind !== "recreation" && !/recreat/i.test(n));  // recreated notices are not shown
+  if (!real.length) return;
+  real.forEach(name => {
     const m = meta[name] || {};
     const b = el("button", { type: "button", title: m.shows || name, "aria-label": "Try sample: " + (m.shows || name) });
     b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: "", loading: "lazy" }));
     b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
     const cap = el("figcaption");
-    if (m.kind === "recreation") cap.append(el("span", { class: "rec", text: "Recreation" }));
     if (safeUrl(m.page)) cap.append(el("a", { href: m.page, target: "_blank", rel: "noopener", title: m.credit || m.publisher || "", text: (m.publisher || "Source") + " ↗" }));
     $("gallery").append(el("figure", {}, b, cap));
   });
