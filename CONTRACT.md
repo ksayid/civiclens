@@ -42,6 +42,9 @@ curl -s -F file=@app/static/sample-notice-U-26-019.png http://localhost:8000/api
     source_mode: "live" | "cache";   // "cache" = TAVILY_CACHE=only, or every Tavily call for this request came from
                                      // .cache/tavily (replays and needs_input make no Tavily calls, so they are "cache")
     snapshot_as_of: string | null;   // when the official agenda snapshot was retrieved (ISO 8601 UTC)
+    coverage: { loaded: number; expected: number; label: string; missing_urls: string[] } | null;
+                                     // committees in the snapshot, e.g. "5 of 5 committees"; a page that fails is listed, never filled in
+    discovery: "seeded" | "mapped" | null; // "seeded": Tavily Map found no meeting URLs on the calendar, so the seeded meeting pages were extracted
     result_cached: boolean;          // true = this whole card was replayed from .cache/results
     result_generated_at: string | null; // when a replayed card was originally generated (ISO 8601 UTC)
     ics_url: string | null;          // "/api/ics?case=26-O-1700" when next_listed_hearing is set, else null (see Calendar file)

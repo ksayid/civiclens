@@ -41,6 +41,7 @@ RESULT_CACHE=only TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   
 
 ## Verified data (Tavily, 2026-12-12 18:41 UTC)
 
+- **P5 snapshot (2026-12-12 19:29 UTC, 5 of 5 committees):** 4351 Public Safety & Legal Administration (Mon Dec 14 1:00 PM, 89 items) now loads: basic Extract fails, so `ingest` retries that page once alone with `extract_depth="advanced"` (absolute item links, parsed too). Tavily Map is still called and recorded in `snapshot.map_call` (0 URLs) → `discovery: "seeded"`, and the stage reads "Official agendas loaded from seeded meeting pages". In `TAVILY_CACHE=only` a miss raises `CacheMiss` (Map, Extract and context Search alike; the API returns 503).
 - Meetings parsed: 4280 Zoning (Mon Dec 14 11:00 AM, Council Chamber, 22 items), 4341 CD/HS (Tue Dec 15 1:30 PM), 4434 Transportation (Wed Dec 16 10:00 AM), 4302 Finance/Executive (Wed Dec 16 1:30 PM), all "Committee Room 55" except Zoning. **4351 (Public Safety, Dec 14) failed to extract**: retry alone or with `extract_depth="advanced"` if needed.
 - Tavily Map of the calendar returns 0 URLs → seeds are used (`SEED_MEETING_IDS`). Still real Extract on the official pages.
 - Hero: `U-26-19` ↔ `26-O-1700`, 222 Kirkwood Road NE, special use permit for a personal care home, NPU O, District 5, Zoning Committee Dec 14 11 AM.
