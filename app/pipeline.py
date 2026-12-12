@@ -164,8 +164,12 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 
     t0 = time.time()
     items, all_ev, snap = load_items()
-    _step(steps, "Official agendas loaded", True, f"{len(snap['meetings'])} meetings · retrieved {snap['retrieved_at']}"
-          + (" · cached" if snap.get("from_cache") else ""), t0)
+    cov, mc = snap.get("coverage") or {}, snap.get("map_call") or {}
+    seeded = snap.get("discovery", "seeded") == "seeded"
+    _step(steps, "Official agendas loaded from seeded meeting pages" if seeded else "Official agendas loaded from mapped calendar",
+          True, f"{cov.get('label') or str(len(snap['meetings'])) + ' meetings'}"
+          + (f" · Tavily Map found {mc['urls_found']} calendar URLs" if mc.get("urls_found") is not None else "")
+          + f" · retrieved {snap['retrieved_at']}" + (" · cached" if snap.get("from_cache") else ""), t0)
     card = ActionCard(match_status="unavailable", snapshot_as_of=snap["retrieved_at"])
     if not query:
         card.uncertainties = ["No case number, legislation number or address could be read from the input."]
@@ -197,6 +201,8 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
             record_actions, hist_ev, draft_minutes = history.fetch_history(item.detail_url, item.legislation_id)
             evidence += hist_ev
             _step(steps, "Legislative history checked", bool(record_actions), f"{len(record_actions)} recorded action(s)", t0)
+        except tavily_client.CacheMiss:  # replay mode: a missing call is an error (503), never a fallback card
+            raise
         except Exception as exc:
             _step(steps, "Legislative history unavailable", False, type(exc).__name__)
         if not record_actions:  # fall back to results printed on the past meeting page(s)
@@ -212,6 +218,8 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
         evidence += ctx
         ctx_note = None if ctx else context_unavailable(item)
         _step(steps, "Context searched", True, f"{len(ctx)} relevant result(s)" + ("" if ctx else " · context unavailable"), t0)
+    except tavily_client.CacheMiss:  # replay mode: a missing call is an error (503), never a quietly thinner card
+        raise
     except Exception as exc:  # enrichment is never on the critical path
         ctx_note = context_unavailable(item, exc)
         _step(steps, "Context search unavailable", False, type(exc).__name__)
@@ -247,7 +255,7 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
 # RESULT_CACHE=on (default) replay a saved card for identical input, else compute and save · off always recompute ·
 # only replay or fail. Replayed cards are labelled (card.result_cached + result_generated_at); never silent.
 RESULT_DIR = Path(__file__).resolve().parent.parent / ".cache" / "results"
-RESULT_VERSION = "5"  # bump when card semantics change; old results are never replayed
+RESULT_VERSION = "6"  # bump when card semantics change; old results are never replayed (v6: P5 5-meeting snapshot, seeded label)
 
 
 class ResultCacheMiss(RuntimeError):
