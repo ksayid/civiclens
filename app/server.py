@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import agendas, claude, pipeline, tavily_client
-from .ics import build_ics
+from .ics import NoCalendar, build_ics
 from .resolve import resolve
 
 app = FastAPI(title="CivicLens")
@@ -66,14 +66,18 @@ async def resolve_endpoint(text: str = Form(""), stance: str = Form("questions")
 
 @app.get("/api/ics")
 def ics(case: str):
-    items, _, _ = pipeline.load_items()
+    """Calendar file for one verified hearing. 404 = no single verified case, 409 = hearing past or start unknown."""
+    items, _, snap = pipeline.load_items()
     res = resolve(case, items)
+    if res["status"] == "ambiguous":
+        raise HTTPException(404, f"No calendar file: '{case}' matches {len(res['matches'])} agenda items; "
+                                 "use the legislation number (e.g. 26-O-1700)")
     if res["status"] != "matched":
-        raise HTTPException(404, "No single verified case for that identifier")
+        raise HTTPException(404, f"No calendar file: '{case}' is not in the loaded official agendas")
     try:
-        body = build_ics(res["matches"][0])
-    except ValueError as exc:
-        return PlainTextResponse(str(exc), status_code=409)
+        body = build_ics(res["matches"][0], dtstamp=snap["retrieved_at"])
+    except NoCalendar as exc:
+        raise HTTPException(409, str(exc))
     name = (res["matches"][0].zoning_case_id or res["matches"][0].legislation_id or "hearing").replace(" ", "")
     return Response(body, media_type="text/calendar",
                     headers={"Content-Disposition": f'attachment; filename="civiclens-{name}.ics"'})

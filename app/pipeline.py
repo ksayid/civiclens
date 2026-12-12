@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -23,21 +25,99 @@ def load_items() -> tuple[list[AgendaItem], list[Evidence], dict]:
     return ([AgendaItem(**i) for i in snap["items"]], [Evidence(**e) for e in snap["evidence"]], snap)
 
 
+# ---- Context search (PLAN §6D): optional, never blocks the card --------------------------------------------------
+_STREET_SUFFIX = {"road", "rd", "street", "st", "avenue", "ave", "drive", "dr", "lane", "ln", "boulevard", "blvd", "place",
+                  "pl", "court", "ct", "circle", "cir", "way", "parkway", "pkwy", "terrace", "ter", "trail", "trl",
+                  "highway", "hwy", "square", "sq", "alley", "walk", "row", "path", "crossing", "point", "pt"}
+_DIRECTION = {"n", "s", "e", "w", "ne", "nw", "se", "sw"}
+CONTEXT_DEADLINE_S = 12  # the card never waits longer than this for context
+
+
+def address_keys(address: str | None) -> tuple[list[str], str | None]:
+    """House numbers and street name: '2400 and 2413 Leila Lane SE' -> (['2400', '2413'], 'leila')."""
+    words = re.findall(r"[A-Za-z0-9]+", address or "")
+    nums = [w for w in words if w.isdigit()]
+    if not nums:
+        return [], None
+    after = words[len(words) - words[::-1].index(nums[-1]):]
+    while after and after[0].lower() in _DIRECTION:
+        after = after[1:]
+    name = []
+    for w in after:
+        if w.lower() in _STREET_SUFFIX or w.lower() in _DIRECTION:
+            break
+        name.append(w.lower())
+    return nums, " ".join(name) or None
+
+
+def _id_pattern(ident: str) -> re.Pattern:
+    """'U-26-19' also matches 'U-26-019' / 'U 26 19'; '26-O-1700' also matches '26O1700'. Not 'U-26-190'."""
+    parts = [f"0*{int(p)}" if p.isdigit() else re.escape(p) for p in re.findall(r"[A-Za-z]+|\d+", ident)]
+    return re.compile(r"(?<![A-Za-z0-9])" + r"[-\s]?".join(parts) + r"(?![A-Za-z0-9])", re.I)
+
+
+def context_patterns(item: AgendaItem) -> list[re.Pattern]:
+    """A result is kept only if its text contains the case ID, the legislation ID, or street number + street name."""
+    pats = [_id_pattern(x) for x in [item.zoning_case_id, item.legislation_id] if x]
+    nums, street = address_keys(item.property_address)
+    if nums and street:
+        name = r"\s+".join(map(re.escape, street.split()))
+        pats.append(re.compile(rf"\b(?:{'|'.join(nums)})\s+(?:(?:n|s|e|w|north|south|east|west)\.?\s+)?{name}\b", re.I))
+    return pats
+
+
+def context_queries(item: AgendaItem) -> list[str]:
+    """2-3 targeted queries from the case ID, legislation ID and address (PLAN §6D examples)."""
+    nums, street = address_keys(item.property_address)
+    qs = []
+    if item.zoning_case_id:
+        qs.append(f'"{item.zoning_case_id}" ' + (f'"{street.title()}" ' if street else "") + "Atlanta")
+    if item.legislation_id:
+        qs.append(f'"{item.legislation_id}" Atlanta ' + ("zoning" if item.zoning_case_id else "City Council"))
+    if item.property_address:
+        qs.append((f'"{nums[0]} {street.title()}"' if nums and street else f'"{item.property_address}"') + " Atlanta zoning")
+    return list(dict.fromkeys(qs))[:3]
+
+
 def context_search(item: AgendaItem) -> list[Evidence]:
-    """Optional enrichment. Results that don't mention this case/address are dropped. Failure is non-fatal."""
-    q = " ".join(x for x in [f'"{item.zoning_case_id}"' if item.zoning_case_id else "", f'"{item.legislation_id}"',
-                             item.property_address or "", "Atlanta"] if x)
-    r = tavily_client.call("search", query=q, search_depth="basic", max_results=5, include_favicon=False)
-    addr_words = (item.property_address or "").split()
-    house_and_street = " ".join(addr_words[:2]) if len(addr_words) >= 2 else None  # e.g. "222 kirkwood"
-    keys = [k.lower() for k in [item.zoning_case_id, item.legislation_id, house_and_street] if k]
-    out = []
-    for n, x in enumerate(r["result"].get("results", [])):
-        text = f"{x.get('title', '')} {x.get('content', '')}".lower()
-        if any(k in text for k in keys) and "iqm2.com" not in x.get("url", ""):
-            out.append(Evidence(id=f"ctx-{n}", url=x["url"], title=x.get("title") or x["url"],
+    """Tavily basic searches in parallel. No include_domains (hard filter) and no time_range (drops agenda pages).
+    Returns only results that mention this case/address, labelled local_context. Raises only if every query failed."""
+    queries, pats = context_queries(item), context_patterns(item)
+    if not queries:
+        return []
+    ex = ThreadPoolExecutor(max_workers=len(queries))
+    futs = [ex.submit(tavily_client.call, "search", query=q, search_depth="basic", max_results=5, include_favicon=False)
+            for q in queries]
+    wait(futs, timeout=CONTEXT_DEADLINE_S)
+    ex.shutdown(wait=False, cancel_futures=True)
+    responses, errors = [], []
+    for f in futs:  # query order, so evidence IDs are stable
+        if not f.done():
+            errors.append(TimeoutError(f"context search exceeded {CONTEXT_DEADLINE_S}s"))
+        elif f.exception():
+            errors.append(f.exception())
+        else:
+            responses.append(f.result())
+    if errors and not responses:
+        raise errors[0]
+    out, seen = [], set()
+    for r in responses:
+        for x in r["result"].get("results", []):
+            url = x.get("url") or ""
+            text = f"{x.get('title') or ''} {x.get('content') or ''}"
+            # iqm2.com is the official agenda, already cited as official_agenda; never relabel it as local context
+            if not url or url in seen or "iqm2.com" in url or not any(p.search(text) for p in pats):
+                continue
+            seen.add(url)
+            out.append(Evidence(id=f"ctx-{len(out)}", url=url, title=x.get("title") or url,
                                 quote=(x.get("content") or "")[:300], retrieved_at=r["retrieved_at"], kind="local_context"))
     return out
+
+
+def context_unavailable(item: AgendaItem, exc: Exception | None = None) -> str:
+    what = " / ".join(x for x in [item.zoning_case_id, item.legislation_id, item.property_address] if x)
+    why = f"the search failed ({type(exc).__name__})" if exc else f"no search result mentioned {what}"
+    return f"Local context unavailable: {why}. This card relies only on the official agenda record."
 
 
 SIGN_LABELS = {"Z": "rezoning", "U": "special use permit", "V": "variance/special exception/appeal", "T": "tree appeal"}
@@ -110,12 +190,15 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
     card.next_listed_hearing = item.meeting if future else None
     _step(steps, "Hearing details checked", bool(future), f"{item.meeting.committee} · {item.meeting.starts_at}")
 
+    ctx_note = None  # appended last, so later uncertainty rewrites can't drop it
     try:
         t0 = time.time()
         ctx = context_search(item)
         evidence += ctx
-        _step(steps, "Context searched", True, f"{len(ctx)} relevant result(s)", t0)
+        ctx_note = None if ctx else context_unavailable(item)
+        _step(steps, "Context searched", True, f"{len(ctx)} relevant result(s)" + ("" if ctx else " · context unavailable"), t0)
     except Exception as exc:  # enrichment is never on the critical path
+        ctx_note = context_unavailable(item, exc)
         _step(steps, "Context search unavailable", False, type(exc).__name__)
 
     card.evidence = list({e.id: e for e in evidence}.values())
@@ -132,6 +215,8 @@ def _run(*, text: str | None = None, image: bytes | None = None, media_type: str
         except Exception as exc:
             card.uncertainties.append(f"Claude summary unavailable: {exc}")
             _step(steps, "Claude summary unavailable", False, type(exc).__name__)
+    if ctx_note:
+        card.uncertainties.append(ctx_note)
     return {"steps": steps, "fields": fields and fields.model_dump(), "card": card.model_dump(), "cache_mode": tavily_client.cache_mode()}
 
 
