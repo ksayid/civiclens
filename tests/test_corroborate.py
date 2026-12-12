@@ -51,3 +51,36 @@ def test_gallery_hides_samples_that_cannot_work():
     off = server._off_gallery()
     assert "z-26-21_sign_crop_1400.jpg" not in off
     assert {"template-U-special-use-permit-dezeen.jpg", "carey-park-Z-sign-2018-saportareport.jpg", "dezeen_col_10.jpg"} <= off
+
+
+def test_arrow_change_and_two_word_zones(monkeypatch):
+    from app import resolve as R
+    from app.models import AgendaItem, Meeting
+    m = Meeting(id="3891", committee="Zoning Committee", starts_at="2024-01-17T09:30:00-05:00", location=None, source_id="meeting-3891", url="u")
+    item = AgendaItem(zoning_case_id="Z-23-57", legislation_id="23-O-1565", property_address="657 Jones Avenue NW",
+                      raw_item_text="Z-23-57 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM SPI-3 SA1 (ENGLISH AVENUE) TO SPI-3 SA3 (ENGLISH AVENUE)",
+                      meeting=m, npu=None, district=None, evidence_ids=[], detail_url=None)
+    monkeypatch.setattr(pipeline, "load_items", lambda: ([item], [], {}))
+    f = fields(candidates=["Z-23-57", "Z-23-37"], visible_text="Z Zoning Application; Change: SPI-3 SA1 → SPI-3 SA3; Application Number: Z-23-57")
+    assert pipeline.corroborated_reading(f)[0] == "Z-23-57"
+    f = fields(candidates=["Z-23-57"], visible_text="Change: SPI-3 SA1 → SPI-3 SA4")  # wrong subarea: not confirmed
+    assert pipeline.corroborated_reading(f) is None
+
+
+def test_refiled_case_is_one_case_latest_filing_first():
+    from app.models import AgendaItem, Meeting
+    def it(leg, mid, when):
+        m = Meeting(id=mid, committee="Atlanta City Council", starts_at=when, location=None, source_id=f"meeting-{mid}", url="u")
+        return AgendaItem(zoning_case_id="Z-25-67", legislation_id=leg, property_address="88 Howard Street NE", raw_item_text="Z-25-67 ...",
+                          meeting=m, npu=None, district=None, evidence_ids=[], detail_url=None)
+    from app.resolve import resolve
+    items = [it("25-O-1637", "4095", "2025-12-01T13:00:00-05:00"), it("26-O-1173", "4410", "2026-05-18T13:00:00-04:00")]
+    r = resolve("Z-25-67", items)
+    assert r["status"] == "matched" and r["matches"][0].legislation_id == "26-O-1173"
+    assert resolve("88 Howard St NE", items)["status"] == "ambiguous"  # by address, two legislation numbers stay ambiguous
+
+
+def test_index_seeds_every_filing():
+    ids = discovery._index_meetings("zoning", "Z-25-67")
+    assert {"4095", "4410"} <= ids  # first filing (filed) and re-filing (adopted)
+    assert discovery._index_meetings("street_or_text", "x") == set()
