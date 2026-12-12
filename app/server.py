@@ -13,14 +13,26 @@ from .ics import build_ics
 from .resolve import resolve
 
 app = FastAPI(title="CivicLens")
+from .entry import router as entry_router  # noqa: E402  POST /api/card, the UI contract (CONTRACT.md)
+app.include_router(entry_router)
 STATIC = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+SAMPLES = Path(__file__).resolve().parent.parent / "demo" / "samples"  # local test images, not committed
+if SAMPLES.is_dir():
+    app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
 MAX_IMAGE = 5 * 1024 * 1024
 
 
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/samples")
+def samples():
+    if not SAMPLES.is_dir():
+        return []
+    return sorted(f.name for f in SAMPLES.iterdir() if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
 
 
 @app.get("/api/status")

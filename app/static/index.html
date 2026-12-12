@@ -39,6 +39,10 @@ textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--li
 .note { color:var(--warn); background:var(--warnbg); padding:10px 12px; border-radius:8px; font-size:14px; }
 .err { color:var(--err); }
 .match { display:block; width:100%; text-align:left; margin-top:8px; font-weight:400; }
+.gallery { display:flex; gap:8px; overflow-x:auto; margin-top:12px; padding-bottom:4px; }
+.gallery button { padding:0; border-radius:8px; overflow:hidden; flex:none; }
+.gallery img { height:84px; display:block; }
+.kv { color:var(--muted); font-size:14px; margin:4px 0; }
 </style>
 </head>
 <body>
@@ -59,6 +63,7 @@ textarea { width:100%; min-height:150px; padding:12px; border:1px solid var(--li
       <button class="primary" id="go">Find the decision</button>
     </div>
     <div class="samples">Try: <button id="sampleNotice" type="button">Sample notice (recreated)</button> <button data-q="U-26-19">U-26-19</button> <button data-q="222 Kirkwood Rd NE">222 Kirkwood Rd NE</button> <button data-q="26-O-1700">26-O-1700</button></div>
+    <div class="gallery" id="gallery" aria-label="Sample notices"></div>
   </section>
   <section class="panel" id="progress" hidden><ul id="steps"></ul></section>
   <section class="panel card" id="result" hidden></section>
@@ -87,6 +92,11 @@ function setFile(f) { if (!f) return; file = f; $("preview").replaceChildren(el(
 
 document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { file = null; $("preview").replaceChildren(); $("q").value = b.dataset.q; go(); });
 $("sampleNotice").onclick = async () => { const b = await (await fetch("/static/sample-notice-U-26-19.png")).blob(); $("q").value = ""; setFile(new File([b], "sample-notice-U-26-19.png", { type: "image/png" })); go(); };
+fetch("/api/samples").then(r => r.json()).then(list => list.forEach(name => {
+  const b = el("button", { type: "button", title: name }); b.append(el("img", { src: "/samples/" + encodeURIComponent(name), alt: name, loading: "lazy" }));
+  b.onclick = async () => { const blob = await (await fetch("/samples/" + encodeURIComponent(name))).blob(); $("q").value = ""; setFile(new File([blob], name, { type: blob.type })); go(); };
+  $("gallery").append(b);
+})).catch(() => {});
 $("go").onclick = go;
 $("q").onkeydown = e => { if (e.key === "Enter") go(); };
 
@@ -110,20 +120,37 @@ async function go() {
 
 function render(c, fields) {
   const box = $("result"); box.replaceChildren(); box.hidden = false;
+  const evIndex = Object.fromEntries((c.evidence || []).map((e, i) => [e.id, i + 1]));
+  const cites = ids => el("span", { class: "cite", text: ids.map(i => `[${evIndex[i] || "?"}]`).join("") });
+  const evidenceList = () => { if (!c.evidence.length) return; box.append(el("h3", { text: "Evidence" }));
+    c.evidence.forEach((e, i) => box.append(el("div", { class: "ev" }, `[${i + 1}] `, el("a", { href: e.url, target: "_blank", rel: "noopener", text: e.title }),
+      el("small", { text: ` · ${e.kind.replace("_", " ")} · retrieved ${e.retrieved_at}` }), e.quote ? el("q", { text: e.quote }) : null))); };
+  const list = (title, arr, withCites) => { if (!arr.length) return; box.append(el("h3", { text: title })); const ul = el("ul");
+    arr.forEach(x => ul.append(withCites ? el("li", {}, x.text, cites(x.evidence_ids)) : el("li", { text: x }))); box.append(ul); };
   if (c.match_status !== "matched") {
-    box.append(el("h2", { text: c.match_status === "ambiguous" ? "Possible matches" : "No matching case found in the loaded agendas" }));
-    if (fields) box.append(el("p", { class: "proposal", text: `Read from the image: ${fields.visible_text}` }));
-    if (c.match_status === "not_found") box.append(el("p", { class: "note", text: "This doesn't mean the case was cancelled, approved or doesn't exist; it isn't on the agendas loaded here." }));
-    (c.possible_matches || []).forEach(m => { const b = el("button", { class: "match", text: `${m.property_address || ""} · ${m.zoning_case_id || ""} ${m.legislation_id} · ${m.meeting.committee}` }); b.onclick = () => { $("q").value = m.legislation_id; file = null; go(); }; box.append(b); });
+    const typed = !!c.notice_type && !c.zoning_case_id;
+    box.append(el("h2", { text: typed ? `${c.notice_type} notice` : (c.match_status === "ambiguous" ? "Possible matches" : "No matching case found in the loaded agendas") }));
+    if (typed) box.append(el("p", { class: "proposal", text: "No case number or address is readable on this notice, so it can't be linked to one case." }));
+    else if (fields) box.append(el("p", { class: "proposal", text: `Read from the image: ${fields.visible_text}` }));
+    if (c.printed_contact) box.append(el("p", { class: "kv", text: "Contact printed on the sign: " + c.printed_contact }));
+    if (c.printed_hearing_date) box.append(el("p", { class: "kv", text: "Hearing printed on the sign: " + c.printed_hearing_date }));
+    if (c.proposal_summary) box.append(el("p", { text: c.proposal_summary }));
+    list("What the sources say", c.claims || [], true);
+    if ((c.possible_matches || []).length) {
+      box.append(el("h3", { text: typed ? `Upcoming ${c.notice_type} cases on the loaded agendas (possible matches, not confirmed): pick the one on your sign` : "Pick the case you mean" }));
+      c.possible_matches.forEach(m => { const b = el("button", { class: "match", text: `${m.property_address || "address not listed"} · ${m.zoning_case_id || ""} ${m.legislation_id} · ${m.meeting.committee} · ${fmt(m.meeting.starts_at)}` }); b.onclick = () => { $("q").value = m.legislation_id; file = null; $("preview").replaceChildren(); go(); }; box.append(b); });
+    }
+    if (c.match_status === "not_found" && !typed) box.append(el("p", { class: "note", text: "This doesn't mean the case was cancelled, approved or doesn't exist; it isn't on the agendas loaded here." }));
+    list("Questions to ask", c.questions_to_ask || [], false);
     (c.uncertainties || []).forEach(u => box.append(el("p", { class: "note", text: u })));
+    evidenceList();
     return;
   }
-  const evIndex = Object.fromEntries(c.evidence.map((e, i) => [e.id, i + 1]));
-  const cites = ids => el("span", { class: "cite", text: ids.map(i => `[${evIndex[i] || "?"}]`).join("") });
   box.append(el("h2", { text: c.property_address || "Case " + (c.zoning_case_id || c.legislation_id) }));
   if (c.proposal_summary) box.append(el("p", { class: "proposal", text: c.proposal_summary }));
   box.append(el("span", { class: "ids", text: `Zoning case ${c.zoning_case_id || "—"}  →  Council legislation ${c.legislation_id || "—"}` }));
   if (c.documented_status) box.append(el("p", { text: "Status: " + c.documented_status }));
+  if (c.printed_hearing_date) box.append(el("p", { class: "kv", text: "Hearing printed on the notice: " + c.printed_hearing_date + " (checked against the official agenda below)" }));
   const h = c.next_listed_hearing;
   box.append(el("div", { class: "hearing" }, el("span", { class: "k", text: "NEXT LISTED HEARING" }),
     el("b", { text: h ? fmt(h.starts_at) : "No future hearing listed in the loaded agendas" }),
@@ -136,9 +163,7 @@ function render(c, fields) {
   if (c.questions_to_ask.length) { box.append(el("h3", { text: "Questions to ask" })); const ul = el("ul"); c.questions_to_ask.forEach(q => ul.append(el("li", { text: q }))); box.append(ul); }
   if (c.public_comment) { box.append(el("h3", { text: "Draft public comment (edit before using; confirm how to submit)" })); const t = el("textarea", { id: "comment" }); t.value = c.public_comment; box.append(t); }
   if (c.uncertainties.length) { box.append(el("h3", { text: "Limits" })); c.uncertainties.forEach(u => box.append(el("p", { class: "note", text: u }))); }
-  box.append(el("h3", { text: "Evidence" }));
-  c.evidence.forEach((e, i) => box.append(el("div", { class: "ev" }, `[${i + 1}] `, el("a", { href: e.url, target: "_blank", rel: "noopener", text: e.title }),
-    el("small", { text: ` · ${e.kind.replace("_", " ")} · retrieved ${e.retrieved_at}` }), e.quote ? el("q", { text: e.quote }) : null)));
+  evidenceList();
 }
 }
 </script>

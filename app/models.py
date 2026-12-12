@@ -50,6 +50,10 @@ class NoticeFields(BaseModel):
     visible_text: str
     confidence: Literal["high", "medium", "low"]
     candidates: list[str]  # alternative readings of an ambiguous identifier
+    notice_type: str | None  # e.g. "Special Use Permit", "Rezoning", "Variance/Special Exception/Appeal", "Tree Appeal"
+    sign_letter: str | None  # the large code letter on Atlanta City Planning signs: Z, U, V, S, T, B ...
+    printed_contact: str | None  # phone number / website printed on the sign
+    fields_blank: bool  # True if the sign has labelled fields (Application Number, Hearing Date) that are empty
 
 
 class Claim(BaseModel):
@@ -84,3 +88,6 @@ class ActionCard(BaseModel):
     evidence: list[Evidence] = []
     snapshot_as_of: str | None = None
     possible_matches: list[AgendaItem] = []
+    notice_type: str | None = None
+    printed_contact: str | None = None
+    printed_hearing_date: str | None = None

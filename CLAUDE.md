@@ -46,6 +46,13 @@ TAVILY_CACHE=only uv run uvicorn app.server:app --port 8000   # recording: repla
 - Stretch: `26-R-4475` (water/sewer write-off) is on Finance/Executive Dec 16.
 - atlantaga.gov and Municode return only a banner/JS shell through Tavily: search snippets only. Live banner: "City of Atlanta Permit Services Suspended December 10–21 for New System Launch" (ATL OPAL).
 
+## Sample images
+
+`demo/samples/` (gitignored: press photos, keep them out of the repo) holds 11 test notices, served at `/samples` and shown as a
+gallery on the page. Two recreations match U-26-19 → 26-O-1700. The Dezeen/SaportaReport photos have blank or unreadable case
+fields: U/Z signs list same-type upcoming cases as *possible* matches; V/S/T/B signs get a cited explainer of the notice type
+(`pipeline.notice_type_card`, `prompts.NOTICE_SYSTEM`). Re-run all of them: see `scripts/` or POST each file to `/api/resolve`.
+
 ## Guardrails (do not break these)
 
 1. A zoning case ID (U-26-19) and a legislation ID (26-O-1700) are different things; link them only from the agenda record.

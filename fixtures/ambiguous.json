@@ -1,0 +1,81 @@
+{
+ "stages": [
+  {
+   "label": "Official agendas loaded",
+   "ok": true,
+   "detail": "4 meetings · retrieved 2026-12-12T18:41:25+00:00 · cached",
+   "ms": 1
+  },
+  {
+   "label": "Possible matches found",
+   "ok": false,
+   "detail": "Z-26-51 → 26-O-1513,  → 26-O-1664",
+   "ms": null
+  }
+ ],
+ "extracted": null,
+ "card": {
+  "match_status": "ambiguous",
+  "zoning_case_id": null,
+  "legislation_id": null,
+  "property_address": null,
+  "proposal_summary": null,
+  "documented_status": null,
+  "next_listed_hearing": null,
+  "claims": [],
+  "questions_to_ask": [],
+  "public_comment": null,
+  "uncertainties": [],
+  "evidence": [],
+  "snapshot_as_of": "2026-12-12T18:41:25+00:00",
+  "possible_matches": [
+   {
+    "zoning_case_id": "Z-26-51",
+    "legislation_id": "26-O-1513",
+    "property_address": "432 Inman Street SW",
+    "raw_item_text": "Z-26-51 AN ORDINANCE BY ZONING COMMITTEE TO REZONE FROM R-4/BL (SINGLE FAMILY RESIDENTIAL/BELTLINE OVERLAY) TO NC-15/BL (WESTVIEW NEIGHBORHOOD COMMERCIAL DISTRICT/BELTLINE OVERLAY) FOR PROPERTY LOCATED AT 432 INMAN STREET, SW, FRONTING 50 FEET ON THE EAST SIDE OF INMAN STREET, SW, COMMENCING AT THE INTERSECTION OF THE NORTHEASTERN RIGHT-OF-WAY OF RALPH DAVID ABERNATHY BOULEVARD WITH THE NORTHERN RIGHT-OF-WAY OF LUCILE AVENUE. DEPTH: 148.70 FEET; AREA: .213 ACRES, LAND LOTS 140 AND 149, 14TH DISTRICT, FULTON COUNTY, GEORGIA. NPU T COUNCIL DISTRICT 4",
+    "meeting": {
+     "id": "4280",
+     "committee": "Zoning Committee",
+     "starts_at": "2026-12-14T11:00:00-05:00",
+     "location": "Council Chamber",
+     "source_id": "meeting-4280",
+     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4280"
+    },
+    "npu": "T",
+    "district": "4",
+    "evidence_ids": [
+     "item-4280-26-O-1513",
+     "meeting-4280"
+    ],
+    "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4280&MediaPosition=&ID=41124&CssClass="
+   },
+   {
+    "zoning_case_id": null,
+    "legislation_id": "26-O-1664",
+    "property_address": "432 Inman Street SW",
+    "raw_item_text": "AN ORDINANCE BY COMMUNITY DEVELOPMENT/HUMAN SERVICES COMMITTEE TO AMEND THE LAND USE ELEMENT OF THE 2025 ATLANTA COMPREHENSIVE DEVELOPMENT PLAN (CDP) SO AS TO REDESIGNATE PROPERTY LOCATED AT 432 INMAN STREET, SW, FROM THE MLSF (MEDIUM LOT SINGLE FAMILY) DEVELOPMENT PATTERN DESIGNATION TO THE LDMU (LOW DENSITY MIXED USE) DEVELOPMENT PATTERN DESIGNATION; AND FOR OTHER PURPOSES (Z-26-051). NPU-T COUNCIL DISTRICT 4",
+    "meeting": {
+     "id": "4341",
+     "committee": "Community Development/Human Services Committee",
+     "starts_at": "2026-12-15T13:30:00-05:00",
+     "location": "Committee Room 55",
+     "source_id": "meeting-4341",
+     "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4341"
+    },
+    "npu": "T",
+    "district": "4",
+    "evidence_ids": [
+     "item-4341-26-O-1664",
+     "meeting-4341"
+    ],
+    "detail_url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4341&MediaPosition=&ID=41525&CssClass="
+   }
+  ],
+  "notice_type": null,
+  "printed_contact": null,
+  "printed_hearing_date": null,
+  "is_labelled_recreation": false,
+  "source_mode": "cache"
+ }
+}

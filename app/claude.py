@@ -13,7 +13,7 @@ import anthropic
 from dotenv import find_dotenv, load_dotenv
 
 from .models import AgendaItem, CardDraft, Evidence, NoticeFields
-from .prompts import CARD_SYSTEM, VISION_PROMPT
+from .prompts import CARD_SYSTEM, NOTICE_SYSTEM, VISION_PROMPT
 
 load_dotenv(find_dotenv())
 
@@ -75,3 +75,17 @@ def draft_card(*, user_input: dict, matches: list[AgendaItem], evidence: list[Ev
     content = [{"type": "text", "text": "<case_data>\n" + json.dumps(payload, ensure_ascii=False, indent=1) + "\n</case_data>\n"
                 "Write the action card for this case. Cite evidence ids for every factual claim."}]
     return _parse(system=CARD_SYSTEM, content=content, output_format=CardDraft, effort="high")
+
+
+def explain_notice(*, fields: NoticeFields, notice_label: str, possible: list[AgendaItem], evidence: list[Evidence]) -> CardDraft:
+    payload = {
+        "notice_fields": fields.model_dump(),
+        "notice_type": notice_label,
+        "possible_matches_same_type": [{"zoning_case_id": m.zoning_case_id, "legislation_id": m.legislation_id,
+                                        "address": m.property_address, "committee": m.meeting.committee,
+                                        "starts_at": m.meeting.starts_at} for m in possible[:8]],
+        "evidence": [e.model_dump() for e in evidence],
+    }
+    content = [{"type": "text", "text": "<notice_data>\n" + json.dumps(payload, ensure_ascii=False, indent=1) + "\n</notice_data>\n"
+                "Explain this notice for the resident. Cite evidence ids for every factual claim."}]
+    return _parse(system=NOTICE_SYSTEM, content=content, output_format=CardDraft, effort="medium")
