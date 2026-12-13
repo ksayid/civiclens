@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CivicLens pitch deck</title>
-<meta name="claude:search" content="A two-minute pitch deck for CivicLens, a hackathon app that turns a photo of an Atlanta zoning sign, a case number or an address into the official record, the next hearing and a drafted public comment, shown with real app screenshots. Ten slides with large serif type and sign photos, styled after city notice signs (flat teal, orange and blue fields with giant white letters and hand-drawn marker notes), with three alternate editorial looks. A scaffolded slide deck with speaker notes, to-do tags and closing QR codes for the slides and the demo video.">
+<meta name="claude:search" content="A two-minute pitch deck for CivicLens, an Atlanta civic-information app: start from an address, discover nearby zoning cases and upcoming hearings, understand them in plain language with the official record quoted, and prepare to take part. Seven slides styled after city notice signs plus a technical appendix, with real app screenshots and speaker notes.">
 <!-- Fonts for the three looks: Soft Editorial, Editorial Forest, Cobalt Grid -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,16 @@ mark.hl { color: inherit; background: linear-gradient(100deg, transparent 1%, va
 .bt.sm { font-size: calc(25px * var(--bs)); line-height: 1.3; }
 .flow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; pointer-events: none; color: var(--ink); z-index: 4; }
 .flow path { fill: none; stroke: currentColor; stroke-width: 4; }
+.tile { position: absolute; width: 420px; height: 200px; padding: 22px 26px; background: var(--panel); border-radius: var(--rad); display: flex; flex-direction: column; gap: 12px; }
+.tile .tx { font: 400 19px/1.5 'DM Mono', ui-monospace, monospace; letter-spacing: .02em; color: var(--ink); }
+.fb.kw .d, .kc.kw .d { color: var(--ink); }
+.kc.kw { background: var(--bg); color: var(--ink); border: var(--rw) solid var(--ink); }
+ul.lst { list-style: none; display: grid; gap: 16px; }
+ul.lst li { position: relative; padding-left: 26px; }
+ul.lst li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; background: currentColor; }
+.ev { width: 100%; border-collapse: collapse; font-family: var(--f-b); font-size: 24px; }
+.ev th, .ev td { text-align: left; padding: 12px 14px; border-bottom: var(--rw) solid var(--rule); vertical-align: top; }
+.ev th { font-family: var(--f-l); font-size: 20px; letter-spacing: var(--ls); text-transform: var(--lt); color: var(--soft); font-weight: var(--lw); }
 .shot { position: absolute; border: var(--rw) solid var(--rule); border-radius: var(--prad); overflow: hidden; background: #fff; }
 .shot img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
 .chips { display: flex; gap: 14px; margin-top: 40px; }
@@ -199,111 +209,189 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage" aria-label="CivicLens pitch deck">
 
-<!-- 1 · 0:00 — the problem: a real sign -->
-<section class="slide active" aria-label="The problem">
-  <div class="abs photo reveal" style="left:120px;top:120px;width:616px;height:840px;--i:0"><img src="assets/z-26-21_sign_crop_1400.jpg" data-fb="../demo/samples/z-26-21_sign_crop_1400.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="A real posted Z zoning sign, filled in by hand: hearing May 7, 2026, application Z-26-21"></div>
-  <h2 class="abs d x2 reveal" style="left:860px;top:260px;width:940px;--i:1">The sign has <em>one</em> date.</h2>
-  <p class="abs bt reveal" style="left:864px;top:640px;width:900px;color:var(--soft);--i:2">The rest is public, but scattered across agendas, City websites and PDFs.</p>
-  <svg class="mk" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M520 210 C620 196 684 226 678 262 C671 300 600 314 540 310 C470 305 440 282 450 250 C460 222 520 205 610 208"/></svg>
-  <div class="chrome"><span class="lab">Photo: DorMiya Vance / WABE</span><span class="lab">01</span></div>
+<!-- 1 · 0:00 — the information gap -->
+<section class="slide active" aria-label="What's changing around you?">
+  <h1 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">What's changing <em>around you?</em></h1>
+  <div class="abs" style="left:120px;top:300px;width:720px">
+    <div class="row reveal" style="grid-template-columns:1fr;padding:26px 0;--i:1"><span class="d x6">What's being proposed near me?</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:26px 0;--i:2"><span class="d x6">What has the City already decided?</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:26px 0;border-bottom:var(--rw) solid var(--rule);--i:3"><span class="d x6">If I care, how do I have a say?</span></div>
+  </div>
+  <p class="abs lab reveal" style="left:940px;top:262px;--i:2">Near Pullman Yards, the answers sit in four places</p>
+  <div class="tile reveal" style="left:940px;top:310px;--i:3"><span class="lab">Council agenda</span><p class="tx">U-26-19 AN ORDINANCE BY ZONING COMMITTEE FOR A SPECIAL USE PERMIT FOR A PERSONAL CARE HOME…</p></div>
+  <div class="tile reveal" style="left:1380px;top:310px;--i:4"><span class="lab">City zoning map</span><p class="tx">Z-25-067 · R-4A → PD-H · 0.67 AC · STATUS: COMPLETE</p></div>
+  <div class="tile reveal" style="left:940px;top:540px;--i:5"><span class="lab">Final-action PDF</span><p class="tx">NPU: DENIAL · ZRB: APPROVAL CONDITIONAL · ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]</p></div>
+  <div class="tile reveal" style="left:1380px;top:540px;--i:6"><span class="lab">Local news</span><p class="tx">“KIRKWOOD SENIOR HOUSING HEADS TO A VOTE” · BUSYBODY ATL</p></div>
+  <p class="abs d x5 reveal" style="left:120px;top:820px;width:1600px;--i:7"><em>Public isn't the same as accessible.</em></p>
+  <div class="chrome"><span class="lab">Records as retrieved Dec 12–13, 2026</span><span class="lab">01</span></div>
 </section>
 
-<!-- 2 · 0:16 — what CivicLens is: three questions, three ways in -->
+<!-- 2 · 0:18 — CivicLens: start with an address -->
 <section class="slide s-title" aria-label="CivicLens">
-  <h1 class="abs d x1 reveal" style="left:112px;top:230px;font-size:200px;--i:0">CivicLens</h1>
-  <p class="abs d x5 reveal" style="left:120px;top:470px;width:820px;--i:1">Understand what's changing around you, <em>and have your say.</em></p>
-  <p class="abs bt reveal" style="left:120px;top:660px;width:820px;--i:2">Start from a photo, a case number or an address.</p>
-  <div class="abs" style="left:1040px;top:240px;width:760px">
-    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;--i:2"><span class="lab">Decided</span><span class="d x5">What has the City decided?</span></div>
-    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;--i:3"><span class="lab">Get involved</span><span class="d x5">Where can I still have a say?</span></div>
-    <div class="row reveal" style="grid-template-columns:1fr;gap:8px;padding:24px 0;border-bottom:var(--rw) solid var(--rule);--i:4"><span class="lab">Around me</span><span class="d x5">What's happening near me?</span></div>
+  <h2 class="abs d x1 reveal" style="left:112px;top:130px;font-size:200px;--i:0">CivicLens</h2>
+  <p class="abs d x5 reveal" style="left:120px;top:360px;width:920px;--i:1">Understand what's changing in your community. <em>Have your say.</em></p>
+  <p class="abs bt reveal" style="left:120px;top:540px;width:920px;--i:2">Start with an address. No case number, no zoning vocabulary, no sign required.</p>
+  <div class="shot reveal" style="left:1160px;top:130px;width:640px;--i:2"><img src="assets/app-addr-input.jpg" alt="CivicLens search box with 225 Rogers St NE typed, and the link: Or see all zoning activity within half a mile of this address"></div>
+  <div class="abs" style="left:120px;top:690px;width:1680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px">
+    <div class="row reveal" style="grid-template-columns:1fr;gap:10px;--i:3"><span class="lab">Discover</span><span class="d x6">What's nearby</span><span class="bt sm">Cases within half a mile, past and upcoming</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;gap:10px;--i:4"><span class="lab">Understand</span><span class="d x6">What it means</span><span class="bt sm">Plain language, with the official record quoted</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;gap:10px;--i:5"><span class="lab">Participate</span><span class="d x6">How to have a say</span><span class="bt sm">The next listed hearing, a calendar file, a draft comment</span></div>
   </div>
   <div class="chrome"><span class="lab">Atlanta · City Hall Decoded</span><span class="lab">02</span></div>
 </section>
 
-<!-- 3 · 0:22 — demo: the sign, checked against the record -->
-<section class="slide" aria-label="The sign, checked against the record">
-  <h2 class="abs d x2 reveal" style="left:116px;top:130px;--i:0">The sign vs. <em>the record.</em></h2>
-  <div class="shot reveal" style="left:120px;top:300px;width:940px;--i:1"><img src="assets/app-sign-vs-record.jpg" alt="On the sign: Z-26-21, hearing May 7 handwritten. In the official record: 26-O-1218, 3012 Arden Road NW, adopted 13 to 0 on June 1 2026"></div>
-  <p class="abs bt reveal" style="left:1160px;top:380px;width:640px;color:var(--soft);--i:2">Claude reads the sign. Tavily finds the record. The handwritten number has to match twice: the case number and the zoning change.</p>
+<!-- 3 · 0:30 — discover from an address -->
+<section class="slide" aria-label="Discover">
+  <h2 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">One address. <em>A hearing nearby.</em></h2>
+  <p class="abs bt reveal" style="left:120px;top:236px;color:var(--soft);--i:1">225 Rogers St NE (Pullman Yards) · saved result from Dec 13, 2026</p>
+  <div class="shot reveal" style="left:120px;top:310px;width:1000px;--i:1"><img src="assets/app-area-head.jpg" alt="Around 225 Rogers Street NE within half a mile: 1 on upcoming agendas, 19 rezonings, 0 special use permits, 1 land use amendment; counts cover all years, 11 cases since 2017 listed, 9 older"></div>
+  <div class="shot reveal" style="left:120px;top:615px;width:1000px;--i:2"><img src="assets/app-area-digest.jpg" alt="Digest: since 2017 the area has seen a series of rezonings, and a special use permit for a personal care home nearby is scheduled for an upcoming committee hearing"></div>
+  <div class="shot reveal" style="left:1240px;top:310px;width:560px;--i:3"><img src="assets/app-area-upcoming.jpg" alt="Upcoming near you: U-26-19 to 26-O-1700, special use permit at 222 Kirkwood Road NE, Monday Dec 14, 11:00 AM ET, Zoning Committee, Council Chamber, Open action card"></div>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">03</span></div>
 </section>
 
-<!-- 4 · 0:40 — what's already been decided -->
-<section class="slide" aria-label="Adopted June 1">
-  <h2 class="abs d x3 reveal" style="left:116px;top:140px;--i:0">A landmark,<br><em>adopted 13–0.</em></h2>
-  <p class="abs bt reveal" style="left:120px;top:400px;width:660px;color:var(--soft);--i:1">New Hope AME Church on Arden Road: R-3 to R-3/LBS, a Landmark Building or Site. Council vote, June 1.</p>
-  <div class="shot reveal" style="left:120px;top:575px;width:390px;--i:1"><img src="assets/app-decided-ticket.jpg" alt="Latest recorded action: adopted 13 to 0, Monday June 1 2026, Atlanta City Council"></div>
-  <div class="shot reveal" style="left:840px;top:140px;width:960px;--i:2"><img src="assets/app-decided-record.jpg" alt="The case in the official record, from March 9 to the June 1 adoption"></div>
-  <svg class="mk" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M905 803 C1000 788 1090 800 1086 830 C1082 856 990 864 912 858 C862 854 852 826 878 812 C910 796 990 794 1040 800"/></svg>
-  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">04</span></div>
+<!-- 4 · 0:50 — understand and participate -->
+<section class="slide" aria-label="Understand and participate">
+  <h2 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">Understand it. <em>Have your say.</em></h2>
+  <div class="shot reveal" style="left:120px;top:270px;width:760px;--i:1"><img src="assets/app-card-head.jpg" alt="222 Kirkwood Road NE, zoning case U-26-19 to council legislation 26-O-1700, listed on upcoming committee agenda"></div>
+  <p class="abs bt reveal" style="left:120px;top:580px;width:760px;--i:2">A special use permit is how the City approves a use the zoning allows only with its approval: here, a personal care home. Listed for the Zoning Committee on Dec 14, 2026 at 11 AM. That's a committee consideration, not a final decision.</p>
+  <div class="shot reveal" style="left:920px;top:270px;width:880px;--i:3"><img src="assets/app-card-say.jpg" alt="Have your say: a neutral draft comment that asks questions, five questions to ask, Copy comment and Add hearing to calendar buttons"></div>
+  <p class="abs bt reveal" style="left:920px;top:720px;width:880px;color:var(--soft);--i:4">Each claim on the card shows its quote from the agenda. The comment is a draft to edit; CivicLens never submits anything.</p>
+  <div class="chrome"><span class="lab">Saved result from Dec 12, 2026</span><span class="lab">04</span></div>
 </section>
 
-<!-- 5 · 0:51 — where you can still have a say -->
-<section class="slide" aria-label="Still open">
-  <h2 class="abs d x2 reveal" style="left:116px;top:140px;--i:0">Still <em>open.</em></h2>
-  <div class="shot reveal" style="left:120px;top:380px;width:1060px;--i:1"><img src="assets/app-hero-head.jpg" alt="222 Kirkwood Road NE, U-26-19 to 26-O-1700, listed on upcoming committee agenda"></div>
-  <p class="abs bt reveal" style="left:120px;top:810px;width:1060px;color:var(--soft);--i:2">Read the source. Add the hearing to your calendar.</p>
-  <div class="shot reveal" style="left:1340px;top:140px;width:460px;--i:2"><img src="assets/app-hero-ticket.jpg" alt="Next listed hearing: Monday Dec 14, 11:00 AM, Zoning Committee, Add to calendar"></div>
+<!-- 5 · 1:12 — why not just search? -->
+<section class="slide" aria-label="Why not just search?">
+  <h2 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">Why not just <em>search?</em></h2>
+  <div class="kc kw reveal" style="left:120px;top:290px;width:540px;height:560px;--i:1"><span class="lab">The City's websites</span><div><p class="d x6">Every piece, in a different place</p><p class="bt sm" style="margin-top:18px">The zoning map shows where cases are. Agendas show what's scheduled. PDFs show how votes went. Connecting them is on you.</p></div></div>
+  <div class="kc kw reveal" style="left:690px;top:290px;width:540px;height:560px;--i:2"><span class="lab">An assistant with web search</span><div><p class="d x6">No map to search</p><p class="bt sm" style="margin-top:18px">It reads well: in our check it got a handwritten sign right. Starting from an address, it found 2 of 11 nearby cases and missed the upcoming hearing.</p></div></div>
+  <div class="kc k1 reveal" style="left:1260px;top:290px;width:540px;height:560px;--i:3"><span class="lab">CivicLens</span><div><p class="d x6">Starts from a place</p><p class="bt sm" style="margin-top:18px">Finds nearby cases on the City's map, matches each to its official records, reads the documents, and says what it couldn't verify.</p></div></div>
+  <p class="abs bt sm reveal" id="evalLine" style="left:120px;top:880px;width:1680px;color:var(--soft);--i:4">Three-task check, Dec 13, 2026, same model on both sides: from an address, CivicLens found 11 of 11 nearby cases and the hearing; the assistant found 2. Both identified the sign's case. A sanity check, not a benchmark (appendix A6).</p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">05</span></div>
 </section>
 
-<!-- 6 · 1:05 — have your say -->
-<section class="slide" aria-label="Have your say">
-  <h2 class="abs d x3 reveal" style="left:116px;top:110px;--i:0">It asks. <em>It doesn't pick a side.</em></h2>
-  <div class="shot reveal" style="left:260px;top:270px;width:1400px;--i:1"><img src="assets/app-hero-say.jpg" alt="Have your say: a neutral draft comment, questions to ask, copy and calendar buttons"></div>
+<!-- 6 · 1:30 — how it works -->
+<section class="slide" aria-label="How it works">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">Structured context first. <em>Then Claude explains.</em></h2>
+  <div class="fb kw reveal" style="left:120px;top:250px;width:370px;height:190px;--i:1"><span class="lab">Input</span><span class="d x6">An address</span><span class="bt sm">225 Rogers St NE</span></div>
+  <div class="fb kw reveal" style="left:565px;top:250px;width:370px;height:190px;--i:1"><span class="lab">City of Atlanta GIS</span><span class="d x6">What's nearby?</span><span class="bt sm">Locator · zoning case layers</span></div>
+  <div class="fb k2 reveal" style="left:1010px;top:250px;width:370px;height:190px;--i:2"><span class="lab">Tavily Extract + Search</span><span class="d x6">Read decisions</span><span class="bt sm">Final-action PDFs · local news</span></div>
+  <div class="fb k1 reveal" style="left:1455px;top:250px;width:370px;height:190px;--i:2"><span class="lab">Claude</span><span class="d x6">Neighborhood digest</span><span class="bt sm">Every point cites a case</span></div>
+  <div class="fb kw reveal" style="left:120px;top:540px;width:370px;height:190px;--i:3"><span class="lab">Input</span><span class="d x6">Photo or case #</span><span class="bt sm">Notice · screenshot · ID</span></div>
+  <div class="fb k1 reveal" style="left:565px;top:540px;width:370px;height:190px;--i:3"><span class="lab">Claude vision + code</span><span class="d x6">Which case?</span><span class="bt sm">Read · normalize · corroborate</span></div>
+  <div class="fb k2 reveal" style="left:1010px;top:540px;width:370px;height:190px;--i:4"><span class="lab">Tavily Search + Extract</span><span class="d x6">Official record</span><span class="bt sm">Agendas · legislative history</span></div>
+  <div class="fb k1 reveal" style="left:1455px;top:540px;width:370px;height:190px;--i:4"><span class="lab">Claude</span><span class="d x6">Action card</span><span class="bt sm">Summary · questions · draft</span></div>
+  <div class="fb out reveal" style="left:120px;top:800px;width:1705px;--i:5"><span class="lab">Our code, before anything is shown</span><span class="bt sm">Case IDs, hearing details and recorded votes are parsed from the records · every card claim and digest point must cite a known source · card quotes are matched against the record · only our URLs · the calendar file is built from parsed fields</span></div>
+  <svg class="flow" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+    <path d="M494 345 H557" marker-end="url(#ah)"/><path d="M939 345 H1002" marker-end="url(#ah)"/><path d="M1384 345 H1447" marker-end="url(#ah)"/>
+    <path d="M494 635 H557" marker-end="url(#ah)"/><path d="M939 635 H1002" marker-end="url(#ah)"/><path d="M1384 635 H1447" marker-end="url(#ah)"/>
+    <path d="M750 444 V532" stroke-dasharray="10 8" marker-end="url(#ah)"/>
+    <path d="M1640 734 V792" marker-end="url(#ah)"/>
+    <path d="M1829 345 H1872 V852 H1833" marker-end="url(#ah)"/>
+  </svg>
+  <p class="abs lab" style="left:768px;top:470px;width:230px">Upcoming case → open its action card</p>
+  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">06</span></div>
 </section>
 
-<!-- 7 · 1:11 — what's happening around me (today's venue) -->
-<section class="slide" aria-label="No sign needed">
-  <h2 class="abs d x3 reveal" style="left:116px;top:120px;--i:0">No sign <em>needed.</em></h2>
-  <div class="shot reveal" style="left:120px;top:275px;width:1160px;--i:1"><img src="assets/app-venue-head.jpg" alt="Around 90 Broad Street SW within half a mile: 0 on upcoming agendas, 14 rezonings, 13 special use permits; counts cover all years, 11 cases since 2017 listed"></div>
-  <div class="shot reveal" style="left:120px;top:615px;width:1160px;--i:2"><img src="assets/app-venue-news.jpg" alt="Local coverage found with Tavily Search: Urbanize Atlanta on a third new Centennial Yards hotel in the former Gulch, linked to case U-24-042"></div>
-  <p class="abs d x1 reveal" style="left:1420px;top:300px;--i:3">27</p>
-  <p class="abs bt reveal" style="left:1424px;top:590px;width:380px;color:var(--soft);--i:3">City zoning cases within ½ mile of this room, 11 of them since 2017</p>
+<!-- 7 · 1:48 — close -->
+<section class="slide closer" aria-label="Close">
+  <h2 class="abs d x3 reveal" style="left:116px;top:150px;width:900px;line-height:1.02;--i:0">Understand what's changing in your community.<br><em>Have your say.</em></h2>
+  <p class="abs bt reveal" style="left:120px;top:620px;width:880px;--i:1">Zoning is the first domain. Other public notices and city decisions could follow; they aren't built yet.</p>
+  <p class="abs bt sm reveal" style="left:120px;top:760px;width:880px;--i:2">Built individually at Claude × Tavily Build Day, Atlanta · December 12, 2026 · City Hall Decoded track<br>github.com/ksayid/civiclens</p>
+  <div class="abs qrbox reveal" style="left:1060px;top:300px;padding:22px;--i:2"><div id="qr" role="img" aria-label="QR code for the GitHub repository">QR loads here</div></div>
+  <p class="abs qrcap" style="left:1060px;top:662px;width:344px"><b>Code + README</b><span id="qrText"></span></p>
+  <div class="abs qrbox reveal" style="left:1456px;top:300px;padding:22px;--i:3"><div id="qrVideo" role="img" aria-label="QR code for the demo video in the README">QR loads here</div></div>
+  <p class="abs qrcap" style="left:1456px;top:662px;width:344px"><b>Demo video</b><span id="qrVideoText"></span></p>
+  <p class="abs d x4 reveal" style="left:1060px;top:840px;--i:4"><em>Thank you.</em></p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">07</span></div>
 </section>
 
-<!-- 8 · 1:28 — how it works: the flow -->
-<section class="slide" aria-label="How it works">
-  <h2 class="abs d x4 reveal" style="left:116px;top:120px;--i:0">Claude reads. Tavily finds. <em>Code checks.</em></h2>
-  <div class="fb k1 reveal" style="left:120px;top:270px;--i:1"><span class="lab">Claude + City GIS</span><span class="d x6">Read the input</span><span class="bt sm">Photo, case number or address</span></div>
-  <div class="fb k2 reveal" style="left:720px;top:270px;--i:2"><span class="lab">Tavily Search</span><span class="d x6">Find the records</span><span class="bt sm">Council site · local news</span></div>
-  <div class="fb k2 reveal" style="left:1320px;top:270px;--i:3"><span class="lab">Tavily Extract</span><span class="d x6">Read the records</span><span class="bt sm">Agendas · case history · final-action PDFs</span></div>
-  <div class="fb kw reveal" style="left:1320px;top:540px;--i:4"><span class="lab">Our code</span><span class="d x6">Pin down the facts</span><span class="bt sm">Case identity · hearing · votes</span></div>
-  <div class="fb k1 reveal" style="left:720px;top:540px;--i:5"><span class="lab">Claude Opus 5.5</span><span class="d x6">Explain it</span><span class="bt sm">Summary · digest · questions · comment</span></div>
-  <div class="fb kw reveal" style="left:120px;top:540px;--i:6"><span class="lab">Our code</span><span class="d x6">Check it</span><span class="bt sm">Known sources · verbatim quotes · our URLs</span></div>
-  <div class="fb out reveal" style="left:120px;top:800px;--i:7"><span class="d x6">Action card · Neighborhood digest</span></div>
-  <svg class="flow" viewBox="0 0 1920 1080" aria-hidden="true">
-    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-    <path d="M606 370 H710" marker-end="url(#ah)"/><path d="M1206 370 H1310" marker-end="url(#ah)"/>
-    <path d="M1560 476 V530" marker-end="url(#ah)"/>
-    <path d="M1314 640 H1210" marker-end="url(#ah)"/><path d="M714 640 H610" marker-end="url(#ah)"/>
-    <path d="M360 746 V790" marker-end="url(#ah)"/>
-  </svg>
-  <p class="abs d x5 reveal" style="left:720px;top:800px;width:1080px;--i:8"><em>Without Tavily, we could read the sign, but not what happened after it was posted.</em></p>
-  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">08</span></div>
+<!-- A1 · appendix — geospatial discovery -->
+<section class="slide" aria-label="Appendix: geospatial discovery">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">From an address to <em>nearby cases</em></h2>
+  <div class="abs" style="left:120px;top:250px;width:740px">
+    <div class="row reveal" style="grid-template-columns:60px 1fr;padding:20px 0;--i:1"><span class="d x6">1</span><span class="bt sm">The City's own locator turns the address into a point. No third-party geocoder.</span></div>
+    <div class="row reveal" style="grid-template-columns:60px 1fr;padding:20px 0;--i:2"><span class="d x6">2</span><span class="bt sm">The City's rezoning, special-use-permit and land-use layers are queried around it. Distance is measured to each case's boundary, out to half a mile.</span></div>
+    <div class="row reveal" style="grid-template-columns:60px 1fr;padding:20px 0;--i:3"><span class="d x6">3</span><span class="bt sm">Cases since 2017 are listed; older ones are counted. Agenda items with an address are placed the same way and kept if they fall inside the radius.</span></div>
+    <div class="row reveal" style="grid-template-columns:60px 1fr;padding:20px 0;border-bottom:var(--rw) solid var(--rule);--i:4"><span class="d x6">4</span><span class="bt sm">Tavily Extract reads each case's final-action PDF (staff, NPU, ZRB, Council). Tavily Search finds local coverage, labelled unofficial.</span></div>
+  </div>
+  <div class="shot reveal" style="left:920px;top:250px;width:880px;--i:2"><img src="assets/app-area-cases.jpg" alt="Zoning cases within half a mile of 225 Rogers St NE: Z-25-067, 0.43 mi, staff and ZRB approval conditional, NPU denial, Council adopted as amended 12 to 0 on May 18 2026; Z-23-005, 0.22 mi, all approval, adopted 13 to 0 on June 5 2023; each with Final action (PDF, read with Tavily) and City record links"></div>
+  <p class="abs bt sm reveal" style="left:920px;top:600px;width:880px;color:var(--soft);--i:3">For 225 Rogers St NE: distance to each case, the City's status, and the decision trail parsed from each final-action PDF. The live run took 14.3 seconds; slides show the saved result from Dec 13, 2026.</p>
+  <div class="chrome"><span class="lab">Appendix</span><span class="lab">A1</span></div>
 </section>
 
-<!-- 9 · 1:45 — close -->
-<section class="slide closer" aria-label="Close">
-  <h2 class="abs d x3 reveal" style="left:116px;top:190px;width:1200px;line-height:1.02;--i:0">Understand what's changing.<br><em>Have your say.</em></h2>
-  <p class="abs bt reveal" style="left:120px;top:460px;width:880px;--i:1">For residents and local business owners.<br>Zoning first. Then licenses, public projects and ordinances.</p>
-  <div class="abs qrbox reveal" style="left:1060px;top:470px;padding:22px;--i:2"><div id="qr" role="img" aria-label="QR code for these slides">QR loads here</div></div>
-  <p class="abs qrcap" style="left:1060px;top:832px;width:344px"><b>Slides</b><span id="qrText"></span></p>
-  <div class="abs qrbox reveal" style="left:1456px;top:470px;padding:22px;--i:3"><div id="qrVideo" role="img" aria-label="QR code for the demo video">QR loads here</div></div>
-  <p class="abs qrcap" style="left:1456px;top:832px;width:344px"><b>Demo video</b><span id="qrVideoText"></span></p>
-  <p class="abs d x4 reveal" style="left:118px;top:800px;--i:4"><em>Thank you.</em></p>
-  <div class="chrome"><span class="lab">CivicLens</span><span class="lab">09</span></div>
+<!-- A2 · appendix — retrieval across documents -->
+<section class="slide" aria-label="Appendix: retrieval across documents">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">Finding the record <em>behind a case</em></h2>
+  <div class="abs" style="left:120px;top:250px;width:840px">
+    <div class="row reveal" style="grid-template-columns:1fr;padding:18px 0;--i:1"><span class="bt sm"><b>IDs normalized:</b> a sign's U-26-019 and an agenda's U-26-19 are the same case.</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:18px 0;--i:2"><span class="bt sm"><b>Two numbers, linked by the agenda:</b> zoning case U-26-19 is council legislation 26-O-1700. Never assumed.</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:18px 0;--i:3"><span class="bt sm"><b>Search on the council's site:</b> when a case isn't in the loaded agendas, Tavily Search, limited to the agenda site, looks for the agenda's own wording; Extract reads the meeting and legislation pages it finds.</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:18px 0;--i:4"><span class="bt sm"><b>History reconstructed:</b> recorded actions are parsed from the legislation page, in order, with their votes.</span></div>
+    <div class="row reveal" style="grid-template-columns:1fr;padding:18px 0;border-bottom:var(--rw) solid var(--rule);--i:5"><span class="bt sm"><b>Every filing:</b> a re-filed case is followed to its final number (Z-25-67 was adopted as 26-O-1173).</span></div>
+  </div>
+  <div class="shot reveal" style="left:1060px;top:240px;width:740px;--i:2"><img src="assets/app-decided-record.jpg" alt="The case in the official record for Z-26-21: Zoning Committee March 9, Council March 16, Zoning Committee March 23, favorable 5 to 0 May 27, adopted 13 to 0 June 1 2026"></div>
+  <div class="chrome"><span class="lab">Appendix</span><span class="lab">A2</span></div>
 </section>
 
-<!-- 10 · backup for questions: what didn't work -->
-<section class="slide" aria-label="What didn't work (backup)">
-  <h2 class="abs d x3 reveal" style="left:116px;top:140px;--i:0">What we <em>learned</em></h2>
-  <div class="kc k1 reveal" style="left:120px;top:330px;width:540px;height:600px;--i:1"><span class="lab">Tavily Map</span><div><p class="d x5">Found nothing on the council calendar</p><p class="bt" style="margin-top:20px;font-size:28px">So Extract reads the known meeting pages, and Search finds cases beyond them.</p></div></div>
-  <div class="kc k2 reveal" style="left:690px;top:330px;width:540px;height:600px;--i:2"><span class="lab">The photo</span><div><p class="d x5">No real sign for an open case</p><p class="bt" style="margin-top:20px;font-size:28px">The one real sign we found was out of date. It became the demo.</p></div></div>
-  <div class="kc k1 reveal" style="left:1260px;top:330px;width:540px;height:600px;--i:3"><span class="lab">Sources disagree</span><div><p class="d x5">Adopted 13–0, but the map says "Reserved"</p><p class="bt" style="margin-top:20px;font-size:28px">Z-23-025: the City's final-action PDF vs. its zoning map. We show it as a question, not an answer.</p></div></div>
-  <div class="chrome"><span class="lab">Backup · for questions</span><span class="lab">10</span></div>
+<!-- A3 · appendix — reading a handwritten sign -->
+<section class="slide" aria-label="Appendix: reading a handwritten sign">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">A handwritten sign, <em>checked twice</em></h2>
+  <div class="abs photo reveal" style="left:120px;top:250px;width:380px;height:519px;--i:1"><img src="assets/z-26-21_sign_crop_1400.jpg" data-fb="../demo/samples/z-26-21_sign_crop_1400.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="A real posted Z zoning sign with a handwritten application number Z-26-21 and change From R-3 to R-3/LBS"></div>
+  <div class="shot reveal" style="left:540px;top:250px;width:640px;--i:2"><img src="assets/app-sign-vs-record.jpg" alt="On the sign versus in the official record: case Z-26-21, legislation 26-O-1218, 3012 Arden Road NW, adopted 13 to 0 on June 1 2026"></div>
+  <div class="abs" style="left:1230px;top:250px;width:570px">
+    <p class="bt sm reveal" style="--i:2">Claude reads the sign and returns possible readings: Z-26-21 or Z-26-2l.</p>
+    <p class="bt sm reveal" style="margin-top:18px;--i:3">Code accepts an unclear number only if exactly one well-formed reading matches a record and the sign's written zoning change, R-3 to R-3/LBS, matches that same record. Otherwise it asks.</p>
+    <p class="bt sm reveal" style="margin-top:18px;--i:4">The record: New Hope AME Church, 3012 Arden Road NW, a landmark designation. Zoning Committee 5–0 on May 27, 2026; City Council adopted 13–0 on June 1, 2026.</p>
+  </div>
+  <div class="chrome"><span class="lab">Appendix · Photo: DorMiya Vance / WABE (Atlanta’s NPR station), article published Sep 17, 2026</span><span class="lab">A3</span></div>
+</section>
+
+<!-- A4 · appendix — what Claude decides, and what it doesn't -->
+<section class="slide" aria-label="Appendix: reliability and grounding">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">What Claude decides, <em>and what it doesn't</em></h2>
+  <div class="kc kw reveal" style="left:120px;top:250px;width:820px;height:520px;justify-content:flex-start;gap:34px;--i:1"><span class="lab">From the records, in code</span><ul class="bt sm lst"><li>Case and legislation IDs, and the link between them</li><li>Hearing committee, date, time and place</li><li>Recorded actions and votes; documented status</li><li>The calendar file (refuses past or unknown hearings)</li></ul></div>
+  <div class="kc k1 reveal" style="left:980px;top:250px;width:820px;height:520px;justify-content:flex-start;gap:34px;--i:2"><span class="lab">From Claude, then checked</span><ul class="bt sm lst"><li>Plain-language summary, questions, and the neighborhood digest</li><li>Card claims citing an unknown source are dropped; a quote not found in the record (ignoring case and spacing) is removed</li><li>Digest points must cite known cases; unlisted dates and links are dropped</li><li>Draft comment: 80–120 words, both IDs, no stance. Otherwise a fixed neutral template is used</li></ul></div>
+  <p class="abs bt sm reveal" style="left:120px;top:810px;width:1680px;--i:3"><b>What the checks don't establish:</b> that every sentence is fully supported by its source. They check references, quotations, links and dates, not meaning, and the digest's restated votes aren't re-checked. Known gaps are listed first, but they come from the agenda text alone and can be wrong for decided cases (A6).</p>
+  <div class="chrome"><span class="lab">Appendix</span><span class="lab">A4</span></div>
+</section>
+
+<!-- A5 · appendix — when records disagree -->
+<section class="slide" aria-label="Appendix: when records disagree">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">When official records <em>disagree</em></h2>
+  <div class="shot reveal" style="left:120px;top:300px;width:1680px;--i:1"><img src="assets/app-z23-row.jpg" alt="Z-23-025, 2023 rezoning: City Council June 20, 2023 adopted 13 to 0; City record status Reserved; final action PDF read with Tavily"></div>
+  <div class="abs" style="left:120px;top:520px;width:1680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px">
+    <p class="bt reveal" style="--i:2">Z-23-025, near 90 Broad St SW. The City's final-action PDF, read with Tavily Extract, says <b>ADOPTED [13 TO 0]</b> on June 20, 2023. The City's zoning map labels the same case <b>Reserved</b>.</p>
+    <p class="bt reveal" style="--i:3">CivicLens shows both, each with its source, and doesn't pick one. The neighborhood digest states both values side by side instead of resolving them on an assumption.</p>
+  </div>
+  <div class="chrome"><span class="lab">Appendix · saved result from Dec 12, 2026</span><span class="lab">A5</span></div>
+</section>
+
+<!-- A6 · appendix — baseline comparison -->
+<section class="slide" aria-label="Appendix: a small baseline comparison">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">A small <em>baseline comparison</em></h2>
+  <div class="abs reveal" id="evalBox" style="left:120px;top:240px;width:1680px;--i:1">
+    <table class="ev">
+      <thead><tr><th style="width:22%">Task</th><th style="width:39%">Claude + web search (general assistant)</th><th style="width:39%">CivicLens</th></tr></thead>
+      <tbody>
+        <tr><td><b>From an address</b><br>225 Rogers St NE</td><td>Said it can't search by radius. Found 2 of 11 cases since 2017, without docket numbers; missed the upcoming hearing. No links. 106 s.</td><td>11 of 11, plus U-26-19 at 0.34 mi. The 5 Council outcomes checked match the City's PDFs. About 14 s.</td></tr>
+        <tr><td><b>From the sign photo</b><br>Z-26-21</td><td>Read the handwritten number. Right case, votes and recommendations. 63 s.</td><td>Right case and full history. <b>Two wrong statements:</b> said the record has no NPU/ZRB recommendation and no district; the legislation page has both.</td></tr>
+        <tr><td><b>How to take part</b><br>U-26-19</td><td>Couldn't find the case, and said so; one wrong claim about speaking "at each stage". 52 s.</td><td>Right committee, date, time and place. Missed that Dec 14 is a first reading, and the agenda's public-comment period.</td></tr>
+      </tbody>
+    </table>
+    <p class="bt sm" style="margin-top:26px;color:var(--soft)">December 13, 2026 · claude-opus-5-5 on both sides; the baseline had web search and fetch (10 uses each) · one run per task · graded by Claude against official City records · two of the three tasks are CivicLens demo cases, which favors it · no GIS tool for the baseline. Full prompts, outputs and ground truth: docs/evaluation/.</p>
+  </div>
+  <div class="chrome"><span class="lab">Appendix</span><span class="lab">A6</span></div>
+</section>
+
+<!-- A7 · appendix — what didn't work, limits, next -->
+<section class="slide" aria-label="Appendix: what didn't work, limitations, next steps">
+  <h2 class="abs d x4 reveal" style="left:116px;top:110px;--i:0">What didn't work, <em>limits, next</em></h2>
+  <div class="kc k2 reveal" style="left:120px;top:250px;width:540px;height:620px;justify-content:flex-start;gap:34px;--i:1"><span class="lab">Didn't work</span><ul class="bt sm lst"><li>Tavily Map returned no URLs for the council calendar, so known meeting pages are seeded and read with Extract, and Search finds cases beyond them.</li><li>No photo of a sign for an open case; the one real sign found was already decided.</li></ul></div>
+  <div class="kc kw reveal" style="left:690px;top:250px;width:540px;height:620px;justify-content:flex-start;gap:34px;--i:2"><span class="lab">Limits</span><ul class="bt sm lst"><li>Agendas loaded for Dec 14–16, 2026; after that nothing in the snapshot is upcoming. Atlanta only.</li><li>Saved results don't expire on their own.</li><li>Doesn't yet say which stage takes public input.</li><li>Depends on the City's page and PDF formats.</li><li>No semantic check of every sentence; no user study yet.</li><li>A local prototype, not a public service.</li></ul></div>
+  <div class="kc k1 reveal" style="left:1260px;top:250px;width:540px;height:620px;justify-content:flex-start;gap:34px;--i:3"><span class="lab">Next</span><ul class="bt sm lst"><li>Neighborhood alerts when a nearby case is filed, scheduled or decided.</li><li>Other public notices: variances, alcohol licenses.</li><li>Other cities, through the same retrieval layer.</li><li>Stronger evidence checks and a proper evaluation.</li></ul></div>
+  <div class="chrome"><span class="lab">Appendix</span><span class="lab">A7</span></div>
 </section>
 
 </main>
@@ -322,148 +410,163 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 [
  {
   "t": "0:00",
-  "h": "The problem: a real sign",
-  "say": "So, you've probably walked past one of these zoning signs before. But what's actually being proposed? What has the City decided? And how can you have a say? A lot of this is public, but it's scattered across government websites, meeting agendas and PDFs.",
+  "h": "What's changing around you?",
+  "say": "Say I want to understand what's happening in my neighborhood. What's being proposed near me? What has the City already decided? And if I care, how do I have a say? The records exist, but they're spread across agendas, a zoning map, decision PDFs and the local news.",
   "check": [
    {
-    "todo": true,
-    "x": "About 300 words, about 2:00 at 150 words a minute plus clicks. If you run over, shorten slide 7, then drop slide 8's line (show the diagram silently)."
-   },
-   {
-    "x": "Photo: DorMiya Vance / WABE. 'Photographed in Buckhead' is fine (no date claimed); if you mention the date, say the article was published in September."
-   }
-  ]
- },
- {
-  "t": "0:16",
-  "h": "CivicLens: three questions, three ways in",
-  "say": "So we built CivicLens to make that information easier to use. You can start from a photo, a case number or an address.",
-  "check": [
-   {
-    "x": "Core message if you remember nothing else: CivicLens helps people understand what's happening in their community, what's already been decided, and where they can still have a say."
-   }
-  ]
- },
- {
-  "t": "0:22",
-  "h": "Demo: the sign vs. the record",
-  "say": "This is a real zoning sign WABE photographed in Buckhead. We're replaying saved, real results, so the demo doesn't depend on the Wi-Fi. Claude reads the sign and Tavily finds the government records. The case number is handwritten, so we cross-check the zoning change on the sign to confirm the case.",
-  "check": [
-   {
-    "x": "In the app: click 'Try this sign →'. Point at 'How CivicLens got here' for the handwritten-number check."
+    "x": "The four tiles are real records near Pullman Yards: U-26-19's agenda text (Zoning Committee agenda, meeting 4280); the City GIS row for Z-25-067 (R-4A → PD-H, 0.67 acres, Complete); its final-action PDF 26-O-1173 (Staff and ZRB: approval conditional; NPU: denial; Council 5/18/2026: ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]); and a Busybody ATL headline about the same case. Retrieved Dec 12–13, 2026."
    },
    {
     "todo": true,
-    "x": "Start the server fully offline: RESULT_CACHE=only TAVILY_CACHE=only GIS_CACHE=only uv run uvicorn app.server:app --port 8000. Test all three buttons first."
+    "x": "Timing: about 260 words, roughly 1:50 at a relaxed pace. If you run long, shorten slide 6 first."
    }
   ]
  },
  {
-  "t": "0:40",
-  "h": "What's already been decided",
-  "say": "It was a proposal to make New Hope AME Church a landmark, and City Council adopted it 13 to 0 on June 1st, months before the article came out.",
+  "t": "0:20",
+  "h": "CivicLens: start with an address",
+  "say": "So I built CivicLens. You start with an address. No case number, no zoning vocabulary, and you don't need to walk past a sign first.",
   "check": [
    {
-    "x": "LBS = Landmark Building/Site (Chapter 20). From the record for 26-O-1218: Zoning Committee favorable 5–0 on May 27; Council adopted 13–0 on Jun 1 2026. WABE's article ran Sep 17 2026."
+    "x": "A photo, an agenda screenshot or a case number still work; they're the other way in (slide 6, bottom row)."
+   }
+  ]
+ },
+ {
+  "t": "0:31",
+  "h": "Discover: one address, a hearing nearby",
+  "say": "Let's try Pullman Yards, on Rogers Street. CivicLens finds twenty City zoning cases within half a mile. And one is coming up: a special use permit for a personal care home, about a third of a mile away, on the Zoning Committee agenda for December 14th.",
+  "check": [
+   {
+    "x": "In the app: type 225 Rogers St NE, then click 'Or see all zoning activity within ½ mile of this address'. Saved result from Dec 13, 2026, 2:21 AM ET (original run 14.3 s)."
+   },
+   {
+    "x": "Counts cover all years: 20 cases within 0.5 mi (19 rezonings, 1 land use amendment); 11 since 2017 are listed, 9 older are counted. One item on the loaded Dec 14–16 agendas: U-26-19 at 222 Kirkwood Road NE, 0.34 mi away. Say 'twenty within half a mile', not 'since 2017'."
+   },
+   {
+    "x": "Pullman Yards is a public event venue at 225 Rogers St NE. The case is on a different property, so this is genuine discovery, not a search of the applicant's own address."
    }
   ]
  },
  {
   "t": "0:51",
-  "h": "Where you can still have a say",
-  "say": "Now here's a proposal for a personal care home on Kirkwood Road, on Monday's Zoning Committee agenda. CivicLens explains the proposal, gives me the original sources, and lets me add the meeting to my calendar.",
+  "h": "Understand and participate",
+  "say": "I open it. A special use permit is how the City approves a use the zoning allows only with its approval. Each claim quotes the agenda. I can add the hearing to my calendar and start from a draft comment that asks questions, without taking a side.",
   "check": [
    {
-    "x": "In the app: click 'U-26-19' under Try. Keep this demo: it's the 'have your say' part of City Hall Decoded."
+    "x": "In the app: click 'Open action card →' on the U-26-19 card. Saved card from Dec 12, 2026."
    },
    {
-    "x": "Say 'on Kirkwood Road', not 'in Kirkwood': the record gives the street and NPU O, not the neighborhood name."
-   }
-  ]
- },
- {
-  "t": "1:05",
-  "h": "Have your say",
-  "say": "And it helps me draft a public comment that asks questions without taking a side for me.",
-  "check": [
+    "x": "As of the Dec 12 snapshot, U-26-19 / 26-O-1700 was listed for the Zoning Committee on Dec 14, 2026 at 11:00 AM, Council Chamber. That's a scheduled committee consideration, not a final decision. After Dec 16, 2026 the snapshot has no upcoming items and the calendar button returns an error by design."
+   },
    {
-    "x": "Say 'the next documented committee consideration', not 'when public comment closes'; the app doesn't know comment deadlines."
+    "x": "Don't invent participation procedures or deadlines; the draft tells people to confirm how the committee takes public comment."
+   },
+   {
+    "x": "From the evaluation: the Dec 14 listing is a first reading on the consent agenda, and the agenda prints a 3-minute public comment period. The City's ATL311 guidance describes the Zoning Review Board hearing as 'the last opportunity for public input'. CivicLens doesn't surface either yet, so don't promise that Dec 14 is the moment to speak; say 'the next documented committee consideration'."
    }
   ]
  },
  {
   "t": "1:11",
-  "h": "No sign needed: around this building",
-  "say": "But what if I just want to know what's happening around my home or my business? Let's look at the building we're in right now. We found 27 zoning cases within half a mile. Tavily Extract pulls the City's actual decisions, and Tavily Search finds local reporting, like plans for another hotel in Centennial Yards, a few blocks from here.",
+  "h": "Why not just search?",
+  "say": "Why not just search? Search works when you know what to look for. Here you start from a place. CivicLens finds what's nearby on the City's map, connects each case to its records, and says what it couldn't verify.",
   "check": [
    {
-    "x": "In the app: click 'Near today's venue · 90 Broad St SW'. Data: 27 cases within ½ mile in total (14 rezonings, 13 special use permits); 11 of them since 2017 are listed; none on the loaded agendas (not 'none upcoming at all'). The hotel permit U-24-042 at 88 Elliott St SW is 0.27 mi away; Urbanize Atlanta covers it as Centennial Yards' third hotel."
-   },
-   {
-    "x": "The app's header now says the counts cover all years within 0.5 mi, with 11 cases since 2017 listed. Say '27 within half a mile', not '27 since 2017'."
+    "x": "Evidence (docs/evaluation, Dec 13, 2026): same model, one run per task, graded against official records. From 225 Rogers St NE, CivicLens returned 11 of 11 cases since 2017 plus U-26-19; Claude with web search found 2 of 11 and no hearing. On the Z-26-21 sign both got the case and outcome right; CivicLens made two wrong statements about missing recommendations. Two of three tasks are CivicLens's own demo cases. Call it a sanity check, not a benchmark."
    }
   ]
  },
  {
   "t": "1:28",
   "h": "How it works",
-  "say": "Under the hood: Claude reads, Tavily finds, and our code checks the facts.",
+  "say": "Under the hood, the City's GIS finds what's nearby, Tavily finds and reads the agendas, histories and decision PDFs, and my code pins down IDs, dates and votes. Claude explains it last.",
   "check": [
    {
-    "x": "Optional 15 seconds on accuracy: 'We don't let Claude invent hearing dates or decide whether something was approved. Those come from the records we retrieve, and we check Claude's citations and quotations against them.'"
-   },
-   {
-    "x": "Say 'we check citations and quotations against the retrieved records', not 'every claim is verified'."
+    "x": "Accurate details if asked: the City's locator and three GIS layers (rezoning, special use permit, land use amendment); Tavily Extract for agendas, legislation history and final-action PDFs; Tavily Search on the council's agenda site and for local news; Claude (claude-opus-5-5) for reading images, the card and the digest. Server checks: known evidence IDs, card quotes matched against the record, our URLs only, comment rules."
    }
   ]
  },
  {
-  "t": "1:45",
+  "t": "1:42",
   "h": "Close",
-  "say": "So we built a way for residents and local business owners to understand what's changing in their communities, what their local government is doing, and where they can take part. Zoning is where we started. That's CivicLens. Thank you!",
+  "say": "Zoning is where I started. The goal is simple: understand what's changing in your community, and have your say. Thank you!",
   "check": [
    {
-    "x": "Optional thanks (adds ~8 s): 'Thanks to Tyler for hosting, to Justin and the Silicon South team for the space, and to Claude and Tavily for the credits.'"
-   },
-   {
-    "x": "Positioning if asked: CivicLens is an interface to local government, grounded in where you live or work. Zoning is the first use case."
+    "x": "QR codes: the GitHub repository and the README's demo video. Other notice types and cities are possible extensions, not built."
    }
   ]
  },
  {
-  "t": "Q&A",
-  "h": "Backup: what we learned + judges' questions",
-  "say": "One thing we learned is that government sources don't always agree. Tavily Extract pulled a final-action PDF showing a 2023 rezoning near here was adopted 13 to 0, but the City's map still labels it Reserved. We show that as a question instead of picking one.",
+  "t": "A1",
+  "h": "Appendix: geospatial discovery",
+  "say": "From an address: the City's locator gives a point, three City GIS layers are queried within half a mile, distance is measured to each case's boundary, and agenda items are placed the same way. Tavily Extract reads final-action PDFs and Tavily Search finds local coverage.",
   "check": [
    {
-    "x": "If today's criteria ask what didn't work or what you learned (Tyler's August rubric did), say this in the pitch (~15 s). Z-23-025 / ordinance 23-O-1081: final action 'ADOPTED [13 TO 0]' on 2023-06-20; City GIS status 'Reserved'."
+    "x": "Code: app/area.py (geocode, layer_cases, agenda_cases, final actions, local coverage, digest checks). Distances use a local flat-earth approximation; fine at half a mile."
+   }
+  ]
+ },
+ {
+  "t": "A2",
+  "h": "Appendix: retrieval across documents",
+  "say": "Case numbers are normalized, the zoning case and the council legislation are linked only through the agenda, and when a case isn't in the loaded agendas, Tavily Search on the council's site finds it and Extract reads its history.",
+  "check": [
+   {
+    "x": "Code: app/resolve.py (IDs, addresses, ambiguity), app/discovery.py (Search + Extract, meeting index for every filing), app/history.py (recorded actions)."
+   }
+  ]
+ },
+ {
+  "t": "A3",
+  "h": "Appendix: a handwritten sign",
+  "say": "Claude gives possible readings of the handwritten number. Code accepts one only if exactly one reading matches a record and the sign's written zoning change matches that same record. This one is New Hope AME Church's landmark designation, adopted 13 to 0 on June 1st, 2026.",
+  "check": [
+   {
+    "x": "Photo: DorMiya Vance / WABE, Atlanta's NPR station. The article was published Sep 17, 2026; the date the photo was taken isn't stated, so don't claim the sign was still up in September."
    },
    {
-    "x": "Map: we tried Tavily Map to discover the council's meeting pages; it returned no URLs, so Extract reads the known pages and Search finds cases beyond them."
-   },
+    "x": "Code: app/pipeline.py corroborated_reading; tests/test_corroborate.py."
+   }
+  ]
+ },
+ {
+  "t": "A4",
+  "h": "Appendix: what Claude decides, and what it doesn't",
+  "say": "Identity, dates, votes and status come from records in code. Claude writes the explanation, and its references, quotes, links and dates are checked. The checks don't prove every sentence is fully supported.",
+  "check": [
    {
-    "x": "Why not just ChatGPT or Claude? A general assistant can explain a zoning document. CivicLens connects the physical notice to its legislative record, pulls its history, checks for an upcoming hearing, and gives you a way to take part. The City's map data also surfaces cases you didn't know existed."
-   },
+    "x": "Code: app/card.py finalize (evidence IDs, quote matching, URL filter, question count, comment rules, known gaps), app/area.py check_digest, app/ics.py."
+   }
+  ]
+ },
+ {
+  "t": "A5",
+  "h": "Appendix: when records disagree",
+  "say": "For Z-23-025, the final-action PDF says adopted 13 to 0 in June 2023, while the City's map labels it Reserved. CivicLens shows both with their sources instead of picking one.",
+  "check": [
    {
-    "x": "Why Tavily? The records change and are scattered. Search finds them; Extract lets us work from the government documents themselves instead of the model's memory or search snippets."
-   },
+    "x": "Saved result for 90 Broad St SW from Dec 12, 2026. The row shows both values from their sources; in that run the digest also stated both."
+   }
+  ]
+ },
+ {
+  "t": "A6",
+  "h": "Appendix: a small baseline comparison",
+  "say": "Same model on both sides, three tasks, one run each, graded against official records. From an address, CivicLens found all eleven nearby cases and the hearing; the assistant found two. On the sign photo both got the case right, and CivicLens made two wrong statements. Small and biased toward my demo cases, so it's a sanity check.",
+  "check": [
    {
-    "x": "Hallucinations? Claude doesn't decide case identity, hearing dates or vote outcomes; those come from the official records. Claims must cite known sources and their quotes must appear in the records. If we can't identify a case, we ask instead of guessing."
-   },
+    "x": "Details, prompts, raw answers and ground truth: docs/evaluation/README.md. Better evaluation: 30+ held-out tasks, repeated runs, a baseline given the GIS tool, blind independent graders."
+   }
+  ]
+ },
+ {
+  "t": "A7",
+  "h": "Appendix: what didn't work, limits, next",
+  "say": "Tavily Map returned nothing for the council calendar, so known meeting pages are seeded and Search finds cases beyond them. Coverage is limited, saved results don't expire, and there's no user study yet.",
+  "check": [
    {
-    "x": "Unreadable sign? We try to confirm a reading with a second printed field (the zoning change or the address). No unique match: we ask the user to type the number."
-   },
-   {
-    "x": "Small business owner? Search your shop's address: what's been proposed or approved nearby, land-use changes, what's still pending. Say 'understand nearby development', not 'stay compliant'."
-   },
-   {
-    "x": "Is it live? We're replaying real, timestamped retrieval results to avoid network delays on stage. The app does live retrievals too, and it labels saved results versus new ones."
-   },
-   {
-    "x": "What's next? Variance hearings, alcohol-license notices and other Atlanta notices; then a general government-record layer for other cities; then neighborhood alerts when a case is filed, scheduled or decided nearby (a natural fit for Tavily's monitoring)."
-   },
-   {
-    "x": "Coverage: say 'we retrieve the official agendas and discover more cases on demand', not 'we monitor all Atlanta hearings in real time'. Say 'Search and Extract power the workflow; we also tried Map', not 'we use three Tavily capabilities'."
+    "x": "Next steps are proposals, not features: alerts, more notice types, other cities, stronger checks, a proper evaluation."
    }
   ]
  }
@@ -476,10 +579,10 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 /* ===========================================
    CONFIG
    =========================================== */
-const QR_URL = 'https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi';
-const QR_VIDEO_URL = 'https://claude.ai/artifact/Gf8i13xsJHEd3J36HQh1Mt';
+const QR_URL = 'https://github.com/ksayid/civiclens';
+const QR_VIDEO_URL = 'https://github.com/ksayid/civiclens#demo';
 const LOOKS = [['notice', 'Notice'], ['soft', 'Soft Editorial'], ['forest', 'Editorial Forest'], ['cobalt', 'Cobalt Grid']];
-const STORE_KEY = 'civiclens-deck-edits-v5', LOOK_KEY = 'civiclens-deck-look-v3';
+const STORE_KEY = 'civiclens-deck-edits-v6', LOOK_KEY = 'civiclens-deck-look-v3';
 
 const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => { t.style.display = 'none'; }, 2200); };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };

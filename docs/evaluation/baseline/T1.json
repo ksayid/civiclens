@@ -1,0 +1,66 @@
+{
+  "task": "T1",
+  "prompt": "I'm at 225 Rogers St NE, Atlanta, GA 30317 (Pullman Yards). What zoning and land-use cases (rezonings, special use permits, land use amendments) are there within half a mile of this address since 2017, and is anything nearby scheduled for an upcoming City of Atlanta hearing? Cite official sources.",
+  "image_attached": false,
+  "system_prompt": "The current date is Sunday, December 13, 2026.",
+  "timestamp_utc": "2026-12-13T07:24:08+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_reported": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive (model default; not set explicitly)",
+  "tools_enabled": [
+    {
+      "type": "web_search_20260318",
+      "name": "web_search",
+      "max_uses": 10
+    },
+    {
+      "type": "web_fetch_20260318",
+      "name": "web_fetch",
+      "max_uses": 10
+    }
+  ],
+  "api_requests": 1,
+  "stop_reason": "end_turn",
+  "server_tool_calls": {
+    "code_execution": 14,
+    "web_search": 10,
+    "web_fetch": 7
+  },
+  "web_search_requests": 10,
+  "web_fetch_requests": 7,
+  "search_queries": [
+    "Pullman Yards Kirkwood rezoning Z-  NPU-O",
+    "Atlanta Zoning Review Board agenda December 2026",
+    "Rogers Street NE Atlanta rezoning special use permit",
+    "Pullman Yards rezoning 225 Rogers St NE Atlanta zoning case",
+    "Pullman Yards master plan Atlanta City Council zoning ordinance",
+    "NPU-O zoning agenda 2026 Kirkwood",
+    "Pratt Pullman Yard landmark district designation Atlanta ordinance",
+    "Pratt-Pullman Landmark District ordinance adopted Z-17 City Council 18-O",
+    "Pullman Yards apartments residential phase Atomic zoning approval Kirkwood",
+    "88 Howard St Kirkwood rezoning city council final vote May 18 2026"
+  ],
+  "fetched_urls": [
+    "https://library.municode.com/GA/atlanta/codes/code_of_ordinances?nodeId=PTIIICOORANDECO_PT16ZO_CH20TPRLLLADIRE",
+    "https://citycouncil.atlantaga.gov/standing-committees/zoning-committee",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb",
+    "https://atlantaciviccircle.org/2026/05/13/atlanta-city-council-advances-kirkwood-senior-homeless-housing/",
+    "https://roughdraftatlanta.com/2026/05/15/conditions-added-kirkwood-rezoning/",
+    "https://www.decaturish.com/business/kirkwood-neighbors-organization-votes-to-support-zoning-plan-for-pullman-yard/article_a380e513-7a88-506a-8aec-f354a26eca2a.html",
+    "https://citycouncil.atlantaga.gov/Home/Components/News/News/192/175?npage=26&arch=1"
+  ],
+  "latency_s": 106.4,
+  "usage": {
+    "input_tokens": 332743,
+    "output_tokens": 7026,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "web_search_requests": 10,
+    "web_fetch_requests": 7
+  },
+  "final_answer_text": "I couldn't do the half-mile search you asked for, so this isn't a complete list. My search tool hit its usage limit partway through, and I couldn't query the City's map of zoning cases by distance. Here's what I could confirm, and where the gaps are.\n\n## Cases found near Pullman Yards since 2017\n\n**1. Pratt‑Pullman Landmark District (the Pullman Yards site itself, 2017 onward)**\n- **July 2017:** The City Council announced that the Atlanta Urban Design Commission had approved a resolution nominating the Pratt‑Pullman Yard as a Landmark District, citing its cultural and architectural importance. (Official: City Council press release, citycouncil.atlantaga.gov, \"Pratt‑Pullman Yard Nominated as a Landmark District\")\n- **Later in 2017:** The Kirkwood Neighbors' Organization voted 25–0, with two abstentions, to support draft zoning rules for the district. The Urban Design Commission, owner Atomic Entertainment and the neighborhood group wrote the 15‑page draft together. NPU‑O was set to review it next. (Decaturish, not an official source)\n- **Result:** The rules are now in the City's zoning code as Chapter 20T, \"Pratt‑Pullman Landmark District Regulations.\" The district's boundaries are shown on the official zoning map. (Official: Atlanta Code of Ordinances on Municode, Part 16, Ch. 20T) I couldn't open the code page, so I can't give you the adopting ordinance or case number.\n\n**2. 78–88 Howard St NE, Kirkwood: rezoning from single‑family to PD‑H (planned development housing), 2026**\nI'm not sure this is inside half a mile. I estimate it's somewhere around 0.4 to 0.6 miles away and couldn't measure it. Also, my only sources for this case are news outlets, not City documents:\n- **Jan. 27, 2026:** NPU‑O voted against rezoning the 0.66‑acre lot. Turner Monumental AME Church owns the lot and is pursuing the project with developer Stryant Investments. It's senior housing for people who have experienced homelessness.\n- **February 2026:** The Zoning Review Board recommended approval. A mailing error meant notices went to the wrong 88 Howard St (on the Westside), so the board voted again and approved it on April 30.\n- **May 11, 2026:** The Council's Zoning Committee approved it unanimously, with added conditions: 42 units instead of 47, no on‑street parking, at least 10 dedicated spaces in the church lot, no short‑term rentals, and a full‑time employee on site during weekday business hours. The full Council vote was expected May 18 (one article said May 26).\n- **Not confirmed:** the final Council vote and the case number.\n\n**Land use amendments:** I found none near the site.\n\n## Upcoming City hearings\n**I couldn't confirm anything nearby on an upcoming agenda.** The City's Zoning Review Board page, which is official, only lists agendas through May 14, 2026. Board hearings are at 6:00 p.m. in Council Chambers at 55 Trinity Ave, and members are briefed on the agenda at 5:00 p.m. Rezonings that also need a future land use change follow a separate hearing schedule. Recent dates I saw listed have all passed:\n- Zoning Review Board: Dec. 10\n- Board of Zoning Adjustment: Dec. 3\n- Council Zoning Committee: Nov. 23\n- Full Council: Dec. 7\n\n## How to finish the check\n1. **Council legislation search** (atlantacityga.iqm2.com): search for \"NPU O\" and street names like Rogers St, Howard St, DeKalb Ave and Hosea L Williams Dr. This should give you the Howard St ordinance and its final vote.\n2. **2026 hearing schedules and current agendas** on the Zoning Review Board page (atlantaga.gov), plus the Board of Zoning Adjustment page.\n3. **NPU‑O:** new applications show up on NPU agendas before they reach the Zoning Review Board. NPU‑O met on Tuesday, Jan. 27, which suggests it meets on the fourth Tuesday of the month. That's my guess, not something I confirmed.\n4. **Office of Zoning & Development:** 404‑330‑6145, 55 Trinity Ave, Suite 3350. For older cases, use the archives request form.\n\nIf you can share a case list or agenda PDF, I can sort it by distance from 225 Rogers St.",
+  "cited_urls": [],
+  "citation_urls": [],
+  "urls_in_answer_text": []
+}

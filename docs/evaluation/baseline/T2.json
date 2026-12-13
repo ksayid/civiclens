@@ -1,0 +1,66 @@
+{
+  "task": "T2",
+  "prompt": "I saw this zoning sign in Atlanta. What case is it, what was proposed, and what has the City decided? Cite official sources.",
+  "image_attached": true,
+  "system_prompt": "The current date is Sunday, December 13, 2026.",
+  "timestamp_utc": "2026-12-13T07:24:08+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_reported": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive (model default; not set explicitly)",
+  "tools_enabled": [
+    {
+      "type": "web_search_20260318",
+      "name": "web_search",
+      "max_uses": 10
+    },
+    {
+      "type": "web_fetch_20260318",
+      "name": "web_fetch",
+      "max_uses": 10
+    }
+  ],
+  "api_requests": 1,
+  "stop_reason": "end_turn",
+  "server_tool_calls": {
+    "code_execution": 9,
+    "web_search": 5,
+    "web_fetch": 4
+  },
+  "web_search_requests": 5,
+  "web_fetch_requests": 4,
+  "search_queries": [
+    "Z-26-21 R-3 Atlanta Zoning Review Board",
+    "Atlanta Zoning Review Board May 7 2026 agenda",
+    "Z-26-21 Atlanta zoning",
+    "Atlanta \"Z-26-21\" rezoning",
+    "Atlanta zoning \"R-3/LBS\""
+  ],
+  "fetched_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=4084&Inline=True",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4411",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4411&MediaPosition=&ID=39916&CssClass=",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb"
+  ],
+  "latency_s": 63.4,
+  "usage": {
+    "input_tokens": 190122,
+    "output_tokens": 4147,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "web_search_requests": 5,
+    "web_fetch_requests": 4
+  },
+  "final_answer_text": "Your sign is for **Z-26-21**. It proposed making the New Hope AME Church property on Arden Road NW a historic landmark, and Atlanta City Council **approved it 13–0 on June 1, 2026.**\n\n**The case**\n- City Council tracked it as **Ordinance 26-O-1218**. It covers the **New Hope AME Church at 3012 Arden Road NW**, which is also listed as 3030 and 3031 Arden Road NW. The property is in NPU C and Council District 8.\n- **What was proposed:** The property keeps its single-family residential zoning (R-3) and gets a **Landmark Building/Site (LBS) overlay** on top. That's what \"R-3 to R-3/LBS\" on the sign means. It isn't a change to what can be built there. It's a historic-preservation designation under Chapter 20 of Atlanta's zoning code.\n- **What the overlay does:**\n  - Most changes on the site need a **Certificate of Appropriateness**, which is a historic-preservation approval.\n  - It protects **two historic cemeteries**: Cemetery #1 behind the church and Cemetery #2 across Arden Road.\n  - Cemetery #1 is made up of unmarked graves. Any digging nearby needs an archaeologist's report first.\n  - New burials in open plots in Cemetery #2 are still allowed. Historic grave markers there can't be fully replaced.\n\n**What the City decided**\n- **Recommendations:** City planning staff, the neighborhood planning unit (NPU) and the Zoning Review Board all recommended approval. The May 7, 2026, 6 p.m. date on your sign matches a scheduled Zoning Review Board hearing at City Hall.\n- **Zoning Committee:** voted in favor 5–0 on May 27, 2026.\n- **Full City Council:** **adopted it 13–0 on June 1, 2026.**\n\n**Caveats**\n- The city portal still marks the committee and Council minutes as **drafts**, meaning not yet the official record. The votes themselves are listed there.\n- I didn't find a record of the Mayor signing it or the date it took effect.\n- A third-party tracker (P&Z Radar) still lists the case as \"continued,\" but it's out of date. The City's own records show it was adopted.\n\n**Official sources**\n- Ordinance 26-O-1218 (text, recommendations, votes): https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916&MeetingID=4411\n- June 1, 2026 City Council meeting agenda: https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4411\n- Zoning Review Board page, with the May 7, 2026 agenda and staff reports: https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb\n\nThe ordinance page also has the full designation report on the church's history and the boundary map. To confirm the Mayor's action or the official minutes, call the Office of Zoning and Development at the number on the sign (404-330-6145).",
+  "cited_urls": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916&MeetingID=4411",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4411",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb"
+  ],
+  "citation_urls": [],
+  "urls_in_answer_text": [
+    "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916&MeetingID=4411",
+    "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4411",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb"
+  ]
+}
