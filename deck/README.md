@@ -1,22 +1,11 @@
-# CivicLens pitch deck
+# CivicLens presentation
 
-A two-minute pitch (7 slides) and a technical appendix (7 slides), built around one address-first story: **Pullman Yards (225 Rogers St NE) → a nearby proposal (U-26-19) → what it means → how to take part.**
+[Open the deck source](index.html) in a browser. The deck uses a single civic visual identity, seven main slides and seven technical appendix slides. No external fonts or scripts are needed; screenshots are stored in `assets/`.
 
-Open `index.html` in a browser (it's a single file; slides scale to any screen at 16:9).
+Use **← / →** to navigate, **N** for speaker notes, and **Home / End** to jump. Touch users can swipe or use the controls. Browser print exports the slides without the controls or notes. See [speaker notes](SCRIPT.md) for the full narration and source context.
 
-Keys: ← → move · **N** speaker notes (script + checks) · **S** cycle looks (Notice, Soft Editorial, Editorial Forest, Cobalt Grid) · **E** edit text. The script is also in [`SCRIPT.md`](SCRIPT.md), generated from the notes.
+The presentation follows one address-first workflow: Pullman Yards (225 Rogers St NE) → a nearby case (U-26-19) → its official record → preparing to participate. The evaluation appendix includes the baseline's successes, CivicLens's errors and limitations.
 
-| # | Slide | Shows |
-|---|---|---|
-| 1 | What's changing around you? | Four real records near Pullman Yards, in four places and formats |
-| 2 | CivicLens | Start with an address: discover, understand, participate |
-| 3 | One address. A hearing nearby. | Address search for 225 Rogers St NE (saved Dec 13, 2026) |
-| 4 | Understand it. Have your say. | The U-26-19 card and draft comment (saved Dec 12, 2026) |
-| 5 | Why not just search? | Government sites vs. an assistant with web search vs. CivicLens |
-| 6 | Structured context first | Architecture: the address and notice workflows and where they meet |
-| 7 | Close | Purpose, scope, attribution; QR codes to the repository and its demo video |
-| A1–A7 | Appendix | Geospatial discovery, document retrieval, the handwritten sign, model vs. code, contradictory records, baseline comparison, limits |
+Screenshots reflect real saved December 12–13, 2026 results. The original third-party sign photo is linked and credited to DorMiya Vance / WABE rather than embedded; the app's sign-versus-record screenshot remains. The closing QR points to the [repository and demo](https://github.com/ksayid/civiclens).
 
-Images in `assets/app-*.jpg` are screenshots of this app (Dec 12–13, 2026). The one press photo, the Z-26-21 sign by DorMiya Vance for WABE (used on A3), is not committed (see the repository's CLAUDE.md); the page loads it from `../demo/samples/` when present and credits it on the slide.
-
-The closing QR codes point to `https://github.com/ksayid/civiclens` and its README demo video. An earlier version of this deck is published as a Claude artifact; it is updated separately from the repository.
+The repository deck is the revised version. Any previously published Claude artifact is a separate copy.
