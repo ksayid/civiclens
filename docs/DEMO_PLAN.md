@@ -11,8 +11,8 @@ Record against saved results only (`RESULT_CACHE=only TAVILY_CACHE=only GIS_CACH
 | 0:00 | Landing page | The question: what's changing around me, what's decided, how do I have a say |
 | 0:15 | Type `225 Rogers St NE`, click *Or see all zoning activity within ½ mile* | Start with an address; no case number needed |
 | 0:25 | Area result: counts, digest, then scroll to *Upcoming near you* | Twenty cases within half a mile; one coming up, a third of a mile away |
-| 0:50 | *Open action card* on U-26-19 | What a special use permit is; each claim quotes the agenda |
-| 1:10 | Hearing ticket, *Add hearing to calendar*, *Have your say* | Calendar file; a draft that asks questions without taking a side |
+| 0:50 | *Open action card* on U-26-19 | What the permit is for; check the original sources |
+| 1:10 | Hearing ticket, *Add hearing to calendar*, *Have your say* | Listed meeting, calendar file, and a draft that asks questions; verify participation rules |
 | 1:30 | Back to the area result: a case row with its decision trail and *Final action (PDF, read with Tavily)*; the local-coverage block | How it works: the City's GIS, Tavily Search and Extract, code-checked Claude |
 | 1:50 | End card: repository link | Purpose and scope |
 

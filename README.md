@@ -21,7 +21,7 @@ An individual project, built at the Claude × Tavily Build Day in Atlanta on Dec
 
 1. **Enter an address.** `225 Rogers St NE` is Pullman Yards, a public event venue in Kirkwood. Click *Or see all zoning activity within ½ mile of this address*.
 2. **Discover.** The City's locator places the address (NPU O, Council District 5). City GIS layers return 20 rezoning, special-use-permit and land-use cases within half a mile across all years, with the 11 since 2017 listed. One item on the loaded agendas is nearby: **U-26-19**, a special use permit for a personal care home at 222 Kirkwood Road NE, 0.34 mi away. Tavily Extract reads six City final-action PDFs; Tavily Search finds local coverage of nearby cases, labelled unofficial.
-3. **Understand.** *Open action card* shows that zoning case U-26-19 is council legislation 26-O-1700, explains the request, and quotes the agenda for each claim.
+3. **Understand.** *Open action card* shows that zoning case U-26-19 is council legislation 26-O-1700, explains the request, and links claims to retrieved evidence.
 4. **Participate.** As listed on December 12, 2026, the case was on the Zoning Committee agenda for **December 14, 2026 at 11:00 AM, Council Chamber**. That is a committee consideration, not a final decision. The card offers a calendar file, five questions and a draft comment to edit; CivicLens never submits anything.
 
 The address result was generated on December 13, 2026 (saved in [`fixtures/area_225_rogers.json`](fixtures/area_225_rogers.json)); the U-26-19 card on December 12, 2026 ([`fixtures/hero_card.json`](fixtures/hero_card.json)). Both reflect the records available at that time.
