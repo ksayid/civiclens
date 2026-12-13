@@ -1,79 +1,111 @@
-# CivicLens pitch script (one block per slide)
+# CivicLens pitch script
 
-Generated from the deck's speaker notes (press N in the deck): https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi
-Matches the app at main aa191b6 (Dec 12 2026, ~3:50 PM ET). 311 words, about 2:00 at 150 words a minute plus clicks.
+Generated from the speaker notes in [`index.html`](index.html) (press **N** in the deck). Keep the two in sync by editing the notes, then regenerating this file.
 
-**Core message:** CivicLens helps people understand what's changing in their community, what their local government has decided, and where they can still have a say.
+**Main track:** 7 slides, 258 spoken words, about 1:50 at a relaxed, conversational pace. **Appendix:** 7 slides for questions and technical readers.
 
-**Three demos, three questions:** the Buckhead sign (what happened?) → U-26-19 on Kirkwood Road (how can I get involved?) → this building (what's happening around me?).
+**Core message:** CivicLens helps people understand what's changing in their community, what the City has already decided, and where they can still have a say.
 
-## 1 · The problem: a real sign (0:00)
+**One story, one address:** Pullman Yards (225 Rogers St NE) → a nearby proposal (U-26-19) → what it means → how to take part.
 
-> So, you've probably walked past one of these zoning signs before. But what's actually being proposed? What has the City decided? And how can you have a say? A lot of this is public, but it's scattered across government websites, meeting agendas and PDFs.
+## Main track
 
-## 2 · CivicLens: three questions, three ways in (0:16)
+### 1 · What's changing around you? (0:00)
 
-> So we built CivicLens to make that information easier to use. You can start from a photo, a case number or an address.
+> Say I want to understand what's happening in my neighborhood. What's being proposed near me? What has the City already decided? And if I care, how do I have a say? The records exist, but they're spread across agendas, a zoning map, decision PDFs and the local news.
 
-## 3 · Demo: the sign vs. the record (0:22)
+- The four tiles are real records near Pullman Yards: U-26-19's agenda text (Zoning Committee agenda, meeting 4280); the City GIS row for Z-25-067 (R-4A → PD-H, 0.67 acres, Complete); its final-action PDF 26-O-1173 (Staff and ZRB: approval conditional; NPU: denial; Council 5/18/2026: ADOPTED AS AMENDED BY CONSENT VOTE [12 TO 0]); and a Busybody ATL headline about the same case. Retrieved Dec 12–13, 2026.
+- **To do:** Timing: about 260 words, roughly 1:50 at a relaxed pace. If you run long, shorten slide 6 first.
 
-> This is a real zoning sign WABE photographed in Buckhead. We're replaying saved, real results, so the demo doesn't depend on the Wi-Fi. Claude reads the sign and Tavily finds the government records. The case number is handwritten, so we cross-check the zoning change on the sign to confirm the case.
+### 2 · CivicLens: start with an address (0:20)
 
-## 4 · What's already been decided (0:40)
+> So I built CivicLens. You start with an address. No case number, no zoning vocabulary, and you don't need to walk past a sign first.
 
-> It was a proposal to make New Hope AME Church a landmark, and City Council adopted it 13 to 0 on June 1st, months before the article came out.
+- A photo, an agenda screenshot or a case number still work; they're the other way in (slide 6, bottom row).
 
-## 5 · Where you can still have a say (0:51)
+### 3 · Discover: one address, a hearing nearby (0:31)
 
-> Now here's a proposal for a personal care home on Kirkwood Road, on Monday's Zoning Committee agenda. CivicLens explains the proposal, gives me the original sources, and lets me add the meeting to my calendar.
+> Let's try Pullman Yards, on Rogers Street. CivicLens finds twenty City zoning cases within half a mile. And one is coming up: a special use permit for a personal care home, about a third of a mile away, on the Zoning Committee agenda for December 14th.
 
-## 6 · Have your say (1:05)
+- In the app: type 225 Rogers St NE, then click 'Or see all zoning activity within ½ mile of this address'. Saved result from Dec 13, 2026, 2:21 AM ET (original run 14.3 s).
+- Counts cover all years: 20 cases within 0.5 mi (19 rezonings, 1 land use amendment); 11 since 2017 are listed, 9 older are counted. One item on the loaded Dec 14–16 agendas: U-26-19 at 222 Kirkwood Road NE, 0.34 mi away. Say 'twenty within half a mile', not 'since 2017'.
+- Pullman Yards is a public event venue at 225 Rogers St NE. The case is on a different property, so this is genuine discovery, not a search of the applicant's own address.
 
-> And it helps me draft a public comment that asks questions without taking a side for me.
+### 4 · Understand and participate (0:51)
 
-## 7 · No sign needed: around this building (1:11)
+> I open it. A special use permit is how the City approves a use the zoning allows only with its approval. Each claim quotes the agenda. I can add the hearing to my calendar and start from a draft comment that asks questions, without taking a side.
 
-> But what if I just want to know what's happening around my home or my business? Let's look at the building we're in right now. We found 27 zoning cases within half a mile. Tavily Extract pulls the City's actual decisions, and Tavily Search finds local reporting, like plans for another hotel in Centennial Yards, a few blocks from here.
+- In the app: click 'Open action card →' on the U-26-19 card. Saved card from Dec 12, 2026.
+- As of the Dec 12 snapshot, U-26-19 / 26-O-1700 was listed for the Zoning Committee on Dec 14, 2026 at 11:00 AM, Council Chamber. That's a scheduled committee consideration, not a final decision. After Dec 16, 2026 the snapshot has no upcoming items and the calendar button returns an error by design.
+- Don't invent participation procedures or deadlines; the draft tells people to confirm how the committee takes public comment.
+- From the evaluation: the Dec 14 listing is a first reading on the consent agenda, and the agenda prints a 3-minute public comment period. The City's ATL311 guidance describes the Zoning Review Board hearing as 'the last opportunity for public input'. CivicLens doesn't surface either yet, so don't promise that Dec 14 is the moment to speak; say 'the next documented committee consideration'.
 
-## 8 · How it works (1:28)
+### 5 · Why not just search? (1:11)
 
-> Under the hood: Claude reads, Tavily finds, and our code checks the facts.
+> Why not just search? Search works when you know what to look for. Here you start from a place. CivicLens finds what's nearby on the City's map, connects each case to its records, and says what it couldn't verify.
 
-## 9 · Close (1:45)
+- Evidence (docs/evaluation, Dec 13, 2026): same model, one run per task, graded against official records. From 225 Rogers St NE, CivicLens returned 11 of 11 cases since 2017 plus U-26-19; Claude with web search found 2 of 11 and no hearing. On the Z-26-21 sign both got the case and outcome right; CivicLens made two wrong statements about missing recommendations. Two of three tasks are CivicLens's own demo cases. Call it a sanity check, not a benchmark.
 
-> So we built a way for residents and local business owners to understand what's changing in their communities, what their local government is doing, and where they can take part. Zoning is where we started. That's CivicLens. Thank you!
+### 6 · How it works (1:28)
 
-## Before you present
+> Under the hood, the City's GIS finds what's nearby, Tavily finds and reads the agendas, histories and decision PDFs, and my code pins down IDs, dates and votes. Claude explains it last.
 
-1. **Slide 1:** About 300 words, about 2:00 at 150 words a minute plus clicks. If you run over, shorten slide 7, then drop slide 8's line (show the diagram silently).
-2. **Slide 3:** Start the server fully offline: RESULT_CACHE=only TAVILY_CACHE=only GIS_CACHE=only uv run uvicorn app.server:app --port 8000. Test all three buttons first.
+- Accurate details if asked: the City's locator and three GIS layers (rezoning, special use permit, land use amendment); Tavily Extract for agendas, legislation history and final-action PDFs; Tavily Search on the council's agenda site and for local news; Claude (claude-opus-5-5) for reading images, the card and the digest. Server checks: known evidence IDs, card quotes matched against the record, our URLs only, comment rules.
 
-## Optional lines
+### 7 · Close (1:42)
 
-- **Slide 8:** Optional 15 seconds on accuracy: 'We don't let Claude invent hearing dates or decide whether something was approved. Those come from the records we retrieve, and we check Claude's citations and quotations against them.'
-- **Slide 9:** Optional thanks (adds ~8 s): 'Thanks to Tyler for hosting, to Justin and the Silicon South team for the space, and to Claude and Tavily for the credits.'
+> Zoning is where I started. The goal is simple: understand what's changing in your community, and have your say. Thank you!
 
-## Backup slide 10 · What we learned
+- QR codes: the GitHub repository and the README's demo video. Other notice types and cities are possible extensions, not built.
 
-> One thing we learned is that government sources don't always agree. Tavily Extract pulled a final-action PDF showing a 2023 rezoning near here was adopted 13 to 0, but the City's map still labels it Reserved. We show that as a question instead of picking one.
+## Appendix (for questions)
 
-## Judges' questions
+### A1 · geospatial discovery
 
-- If today's criteria ask what didn't work or what you learned (Tyler's August rubric did), say this in the pitch (~15 s). Z-23-025 / ordinance 23-O-1081: final action 'ADOPTED [13 TO 0]' on 2023-06-20; City GIS status 'Reserved'.
-- Map: we tried Tavily Map to discover the council's meeting pages; it returned no URLs, so Extract reads the known pages and Search finds cases beyond them.
-- Why not just ChatGPT or Claude? A general assistant can explain a zoning document. CivicLens connects the physical notice to its legislative record, pulls its history, checks for an upcoming hearing, and gives you a way to take part. The City's map data also surfaces cases you didn't know existed.
-- Why Tavily? The records change and are scattered. Search finds them; Extract lets us work from the government documents themselves instead of the model's memory or search snippets.
-- Hallucinations? Claude doesn't decide case identity, hearing dates or vote outcomes; those come from the official records. Claims must cite known sources and their quotes must appear in the records. If we can't identify a case, we ask instead of guessing.
-- Unreadable sign? We try to confirm a reading with a second printed field (the zoning change or the address). No unique match: we ask the user to type the number.
-- Small business owner? Search your shop's address: what's been proposed or approved nearby, land-use changes, what's still pending. Say 'understand nearby development', not 'stay compliant'.
-- Is it live? We're replaying real, timestamped retrieval results to avoid network delays on stage. The app does live retrievals too, and it labels saved results versus new ones.
-- What's next? Variance hearings, alcohol-license notices and other Atlanta notices; then a general government-record layer for other cities; then neighborhood alerts when a case is filed, scheduled or decided nearby (a natural fit for Tavily's monitoring).
-- Coverage: say 'we retrieve the official agendas and discover more cases on demand', not 'we monitor all Atlanta hearings in real time'. Say 'Search and Extract power the workflow; we also tried Map', not 'we use three Tavily capabilities'.
+> From an address: the City's locator gives a point, three City GIS layers are queried within half a mile, distance is measured to each case's boundary, and agenda items are placed the same way. Tavily Extract reads final-action PDFs and Tavily Search finds local coverage.
 
-## Say instead
+- Code: app/area.py (geocode, layer_cases, agenda_cases, final actions, local coverage, digest checks). Distances use a local flat-earth approximation; fine at half a mile.
 
-- Say 'on Kirkwood Road', not 'in Kirkwood': the record gives the street and NPU O, not the neighborhood name.
-- Say 'the next documented committee consideration', not 'when public comment closes'; the app doesn't know comment deadlines.
-- Say 'we check citations and quotations against the retrieved records', not 'every claim is verified'.
+### A2 · retrieval across documents
 
-Fact sources: `civiclens/SAMPLE_SOURCES.md` (WABE photo), `civiclens/fixtures/z26_21_card.json` (26-O-1218: favorable 5–0 May 27, adopted 13–0 Jun 1 2026), `civiclens/fixtures/hero_card.json` (U-26-19), the venue address search (90 Broad St SW: 27 cases within ½ mile, 11 since 2017; U-24-042 at 0.27 mi; Z-23-025 final action ADOPTED [13 TO 0] 2023-06-20 vs GIS "Reserved").
+> Case numbers are normalized, the zoning case and the council legislation are linked only through the agenda, and when a case isn't in the loaded agendas, Tavily Search on the council's site finds it and Extract reads its history.
+
+- Code: app/resolve.py (IDs, addresses, ambiguity), app/discovery.py (Search + Extract, meeting index for every filing), app/history.py (recorded actions).
+
+### A3 · a handwritten sign
+
+> Claude gives possible readings of the handwritten number. Code accepts one only if exactly one reading matches a record and the sign's written zoning change matches that same record. This one is New Hope AME Church's landmark designation, adopted 13 to 0 on June 1st, 2026.
+
+- Photo: DorMiya Vance / WABE, Atlanta's NPR station. The article was published Sep 17, 2026; the date the photo was taken isn't stated, so don't claim the sign was still up in September.
+- Code: app/pipeline.py corroborated_reading; tests/test_corroborate.py.
+
+### A4 · what Claude decides, and what it doesn't
+
+> Identity, dates, votes and status come from records in code. Claude writes the explanation, and its references, quotes, links and dates are checked. The checks don't prove every sentence is fully supported.
+
+- Code: app/card.py finalize (evidence IDs, quote matching, URL filter, question count, comment rules, known gaps), app/area.py check_digest, app/ics.py.
+
+### A5 · when records disagree
+
+> For Z-23-025, the final-action PDF says adopted 13 to 0 in June 2023, while the City's map labels it Reserved. CivicLens shows both with their sources instead of picking one.
+
+- Saved result for 90 Broad St SW from Dec 12, 2026. The row shows both values from their sources; in that run the digest also stated both.
+
+### A6 · a small baseline comparison
+
+> Same model on both sides, three tasks, one run each, graded against official records. From an address, CivicLens found all eleven nearby cases and the hearing; the assistant found two. On the sign photo both got the case right, and CivicLens made two wrong statements. Small and biased toward my demo cases, so it's a sanity check.
+
+- Details, prompts, raw answers and ground truth: docs/evaluation/README.md. Better evaluation: 30+ held-out tasks, repeated runs, a baseline given the GIS tool, blind independent graders.
+
+### A7 · what didn't work, limits, next
+
+> Tavily Map returned nothing for the council calendar, so known meeting pages are seeded and Search finds cases beyond them. Coverage is limited, saved results don't expire, and there's no user study yet.
+
+- Next steps are proposals, not features: alerts, more notice types, other cities, stronger checks, a proper evaluation.
+
+## Before presenting
+
+1. Start the app from a checkout that has the saved results: `RESULT_CACHE=only TAVILY_CACHE=only GIS_CACHE=only uv run uvicorn app.server:app --port 8000`.
+2. Click through the exact path once: type `225 Rogers St NE` → *Or see all zoning activity within ½ mile* → *Open action card* on U-26-19. A cache miss fails instead of making something up.
+3. Say "as of December 12, 2026" for the hearing; after December 16, 2026 the snapshot has no upcoming items.
+4. Rehearse twice with the clicks; aim for 1:50–2:00.

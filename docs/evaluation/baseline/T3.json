@@ -1,0 +1,79 @@
+{
+  "task": "T3",
+  "prompt": "Atlanta zoning case U-26-19 — what is it, when and where is its next listed hearing, what's the official source, and how can I prepare to take part? Cite official sources.",
+  "image_attached": false,
+  "system_prompt": "The current date is Sunday, December 13, 2026.",
+  "timestamp_utc": "2026-12-13T07:24:08+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_reported": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive (model default; not set explicitly)",
+  "tools_enabled": [
+    {
+      "type": "web_search_20260318",
+      "name": "web_search",
+      "max_uses": 10
+    },
+    {
+      "type": "web_fetch_20260318",
+      "name": "web_fetch",
+      "max_uses": 10
+    }
+  ],
+  "api_requests": 1,
+  "stop_reason": "end_turn",
+  "server_tool_calls": {
+    "code_execution": 9,
+    "web_search": 10,
+    "web_fetch": 5
+  },
+  "web_search_requests": 10,
+  "web_fetch_requests": 5,
+  "search_queries": [
+    "Atlanta zoning \"U-26-19\"",
+    "Atlanta ZRB special use permit U-26-19 hearing",
+    "Atlanta Zoning Review Board 2026 agenda U-26",
+    "Atlanta ZRB January 2027 public hearing special use permit",
+    "\"U-26-019\" Atlanta",
+    "\"U-26-19\" special use permit Atlanta",
+    "Atlanta NPU agenda 2026 \"U-26-19\"",
+    "Atlanta ZRB December 2026 special use permit agenda",
+    "Atlanta zoning committee \"U-26-19\" ordinance",
+    "\"U-26-19\" Atlanta NPU"
+  ],
+  "fetched_urls": [
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb",
+    "https://npufatlanta.org/wp-content/uploads/2026/09/NPU-F-August-2026-Minutes.pdf",
+    "https://www.zonewire.co/meetings/atlanta",
+    "https://council.who-owns-atlanta.org/hopper",
+    "https://council.who-owns-atlanta.org/zrb/cases/U-26-019"
+  ],
+  "latency_s": 52.1,
+  "usage": {
+    "input_tokens": 180616,
+    "output_tokens": 5083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "web_search_requests": 10,
+    "web_fetch_requests": 5
+  },
+  "final_answer_text": "I couldn't confirm what U-26-19 is or when it will be heard. I searched the City of Atlanta Zoning Review Board (ZRB) page, the City Council's Zoning Committee records and several neighborhood planning unit (NPU) agendas, and none of what I could reach lists U-26-19. So I can't tell you the applicant, address or hearing date, and I won't guess. Here is what I did find and how to get the answer.\n\n**What the case number tells you**\n- In Atlanta, a \"U-\" number is a special use permit case (for example, U-26-09 was a permit for a place of worship at 1775 Buckeye Street). \"26\" means it was filed in 2026. A \"Z-\" number is a rezoning and a \"V-\" number is a variance.\n- Under the city code, special use permits are decided by the City Council after public notice, a public hearing and a recommendation from the ZRB. ([Atlanta Code, Ch. 25](https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=PTIIICOORANDECO_PT16ZO_CH25SPPE_S16-25.001INCLSPPE))\n- An unofficial council tracker shows U-26-17 (outdoor dining) being referred to the Zoning Committee on Nov 23, 2026. That suggests U-26-19 was filed recently and may not be on a posted agenda yet. This is my inference, not a confirmed fact.\n- **Check whether you meant Z-26-19.** A Zoning Committee agenda from June 2026 lists rezoning case Z-26-19. The text I could read was jumbled, but it seemed to be held for a May 27, 2026 public hearing, voted favorable, with a next date of June 15, 2026, which has already passed. ([Zoning Committee agenda](https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=4084&Inline=True))\n\n**Official places to check**\n1. **ZRB page:** [atlantaga.gov – Zoning Review Board](https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb). It links the 2026 hearing schedule (PDF), agendas, staff reports and the board's rules. The version I saw only listed agendas through May 14, 2026, so it may be out of date. Confirm by phone.\n2. **Office of Zoning and Development:** 55 Trinity Avenue, Suite 3350; phone 404.330.6145. To see the full file for an active case, contact [a named City staff member; name and email redacted in this copy] to book an appointment. Ask them directly for U-26-19's address, NPU and hearing dates.\n3. **City Council Zoning Committee:** [citycouncil.atlantaga.gov](https://citycouncil.atlantaga.gov/standing-committees/zoning-committee) and the council's legislation site (atlantacityga.iqm2.com). Search there for \"U-26-19.\"\n4. **ATL311 guide to ZRB applications and hearings:** [atl311.com, article KB0013212](https://www.atl311.com/en-us/knowledgearticle/?code=KB0013212).\n\n**How to prepare and take part** (per the official ZRB page)\n- **Order of review:** the NPU reviews and votes first, then the ZRB holds its hearing, then the council's Zoning Committee, then the full City Council. You can speak at each stage. The NPU meeting is the earliest and often the most influential.\n- **ZRB hearings:** City Council Chambers, 2nd floor, Atlanta City Hall, 55 Trinity Ave, at 6:00 p.m. on the scheduled dates. Board members are briefed at 5:00 p.m. You can attend the briefing but can't speak during it.\n- **Written comments:** email documents to **zrb-hearings@atlantaga.gov by 2:00 p.m. the day before the hearing** to have them added to the official record.\n- **Staff reports** are posted on the day of the hearing, so check that morning. Afterward, the agenda is updated with the board's decision, and videos are on the City Council's Meeting Videos page.\n- **Practical steps:**\n  - Find the property's NPU and attend its meeting.\n  - Review the site plan and application.\n  - Keep your comments to what a special use permit is judged on, such as compatibility with nearby properties, traffic, noise and parking (see the code link above).\n  - Bring copies of anything you plan to show.\n  - Hearings are often deferred, so recheck the agenda close to the date.\n\nIf you share the property address or where you saw \"U-26-19,\" I can try to narrow it down.",
+  "cited_urls": [
+    "https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=PTIIICOORANDECO_PT16ZO_CH25SPPE_S16-25.001INCLSPPE",
+    "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=4084&Inline=True",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb",
+    "https://citycouncil.atlantaga.gov/standing-committees/zoning-committee",
+    "https://www.atl311.com/en-us/knowledgearticle/?code=KB0013212"
+  ],
+  "citation_urls": [],
+  "urls_in_answer_text": [
+    "https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=PTIIICOORANDECO_PT16ZO_CH25SPPE_S16-25.001INCLSPPE",
+    "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=4084&Inline=True",
+    "https://www.atlantaga.gov/government/departments/city-planning/public-meetings-boards-commissions/zoning-review-board-zrb",
+    "https://citycouncil.atlantaga.gov/standing-committees/zoning-committee",
+    "https://www.atl311.com/en-us/knowledgearticle/?code=KB0013212"
+  ],
+  "redactions": [
+    "A City staff member's name and work email in the answer were replaced with a placeholder before saving to the repo. Nothing else in the answer was changed."
+  ]
+}

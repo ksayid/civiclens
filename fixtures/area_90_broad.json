@@ -1,0 +1,457 @@
+{
+ "stages": [
+  {
+   "label": "Replayed saved result",
+   "ok": true,
+   "detail": "generated 2026-12-12T20:00:41+00:00",
+   "ms": null
+  },
+  {
+   "label": "Address placed",
+   "ok": true,
+   "detail": "90 Broad Street SW, Atlanta, GA · NPU M · District 4",
+   "ms": 1
+  },
+  {
+   "label": "City zoning records searched",
+   "ok": true,
+   "detail": "27 case(s) within 0.5 mi · 14 rezoning, 13 special use permit, 0 land use amendment",
+   "ms": 3
+  },
+  {
+   "label": "Upcoming hearings checked",
+   "ok": true,
+   "detail": "0 nearby item(s) on the 5 loaded committee agendas",
+   "ms": 18
+  },
+  {
+   "label": "Final actions read (Tavily Extract)",
+   "ok": true,
+   "detail": "1 City PDF(s) parsed · 1 no result parsed · cached",
+   "ms": 1
+  },
+  {
+   "label": "Local coverage searched (Tavily Search)",
+   "ok": true,
+   "detail": "4 article(s) name a nearby case · 4 searches",
+   "ms": 6679
+  },
+  {
+   "label": "Neighbourhood digest ready",
+   "ok": true,
+   "detail": "4 cited point(s) · dropped point: No upcoming committee hearings are listed for zoning cases w",
+   "ms": 7085
+  }
+ ],
+ "area": {
+  "query": "90 Broad St SW",
+  "match_status": "ok",
+  "radius_mi": 0.5,
+  "matched_address": "90 Broad Street SW, Atlanta, GA",
+  "location": {
+   "lon": -84.392826,
+   "lat": 33.752039
+  },
+  "geocode_score": 100,
+  "npu": "M",
+  "council_district": "4",
+  "since_year": 2017,
+  "upcoming": [],
+  "cases": [
+   {
+    "id": "U-25-021",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2025,
+    "summary": "Special use permit: Outdoor Displays & Sales Areas >90 Days",
+    "address": "140 Forsyth St SW",
+    "city_status": "Approved",
+    "ordinance_id": "25-O-1364",
+    "ordinance_url": null,
+    "distance_mi": 0.14,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-25-021%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-24-042",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2024,
+    "summary": "Special use permit: Hotel",
+    "address": "88 Elliott St SW",
+    "city_status": "Approved",
+    "ordinance_id": "24-O-1023",
+    "ordinance_url": null,
+    "distance_mi": 0.27,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-24-042%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-24-033",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2024,
+    "summary": "Special use permit: Hotel",
+    "address": "410 Markham ST SW",
+    "city_status": "Approved",
+    "ordinance_id": "24-O-1648",
+    "ordinance_url": null,
+    "distance_mi": 0.45,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-24-033%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "Z-23-025",
+    "kind": "rezoning",
+    "kind_label": "Rezoning",
+    "year": 2023,
+    "summary": "Rezoning HC-20N SA2 → HC-20N SA2 (1.26 acres)",
+    "address": null,
+    "city_status": "Reserved",
+    "ordinance_id": "23-O-1081",
+    "ordinance_url": "https://aimewebapp.blob.core.windows.net/finalactions/23o1081.pdf",
+    "distance_mi": 0.43,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Rezoning Cases",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/10/query?where=DOCKET_NO%3D%27Z-23-025%27&outFields=DOCKET_NO%2CFROM_ZONE%2CTO_ZONE%2CSTATUSTYPE%2CORDINANCE%2CORDHYPERLINK%2CACRES&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-22-013",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2022,
+    "summary": "Special use permit",
+    "address": "!0 Forsyth STNW",
+    "city_status": "Approved",
+    "ordinance_id": "22-O-1586",
+    "ordinance_url": null,
+    "distance_mi": 0.2,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-22-013%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-21-026",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2021,
+    "summary": "Special use permit: Outdoor Displays & Sales Areas >90 Days",
+    "address": "168 Luckie St",
+    "city_status": "Approved",
+    "ordinance_id": "22-O-1004",
+    "ordinance_url": null,
+    "distance_mi": 0.46,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-21-026%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-20-003",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2020,
+    "summary": "Special use permit: Transfer of Development Rights",
+    "address": "201 Washington St SW",
+    "city_status": "Approved",
+    "ordinance_id": "20-O-1173",
+    "ordinance_url": null,
+    "distance_mi": 0.24,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-20-003%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "U-19-015",
+    "kind": "special_use_permit",
+    "kind_label": "Special use permit",
+    "year": 2019,
+    "summary": "Special use permit: Terminal",
+    "address": "200 Forsyth St SW",
+    "city_status": "Approved",
+    "ordinance_id": "19-O-1341",
+    "ordinance_url": null,
+    "distance_mi": 0.26,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Special Use Permits",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11/query?where=SUP_DOCKET%3D%27U-19-015%27&outFields=SUP_DOCKET%2CADDRESS%2CAPPSTATUS%2CORDINANCE%2CSUP_TYPE%2CDATE_APP&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "Z-18-037",
+    "kind": "rezoning",
+    "kind_label": "Rezoning",
+    "year": 2018,
+    "summary": "Rezoning MRC-2-C → MRC-3 (0.45 acres)",
+    "address": null,
+    "city_status": "Complete",
+    "ordinance_id": "18-O-1344",
+    "ordinance_url": "https://aimewebapp.blob.core.windows.net/finalactions/18o1344.pdf",
+    "distance_mi": 0.37,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Rezoning Cases",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/10/query?where=DOCKET_NO%3D%27Z-18-037%27&outFields=DOCKET_NO%2CFROM_ZONE%2CTO_ZONE%2CSTATUSTYPE%2CORDINANCE%2CORDHYPERLINK%2CACRES&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "Z-17-048",
+    "kind": "rezoning",
+    "kind_label": "Rezoning",
+    "year": 2017,
+    "summary": "Rezoning 141 Walton St NW → LBS (0.04 acres)",
+    "address": null,
+    "city_status": "Filed",
+    "ordinance_id": null,
+    "ordinance_url": null,
+    "distance_mi": 0.42,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Rezoning Cases",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/10/query?where=DOCKET_NO%3D%27Z-17-048%27&outFields=DOCKET_NO%2CFROM_ZONE%2CTO_ZONE%2CSTATUSTYPE%2CORDINANCE%2CORDHYPERLINK%2CACRES&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   },
+   {
+    "id": "Z-17-049",
+    "kind": "rezoning",
+    "kind_label": "Rezoning",
+    "year": 2017,
+    "summary": "Rezoning 152 Nassau St NW → LBS (0.06 acres)",
+    "address": null,
+    "city_status": "Filed",
+    "ordinance_id": null,
+    "ordinance_url": null,
+    "distance_mi": 0.43,
+    "on_property": false,
+    "upcoming_hearing": null,
+    "legislation_id": null,
+    "source": {
+     "label": "City of Atlanta GIS · Rezoning Cases",
+     "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/10/query?where=DOCKET_NO%3D%27Z-17-049%27&outFields=DOCKET_NO%2CFROM_ZONE%2CTO_ZONE%2CSTATUSTYPE%2CORDINANCE%2CORDHYPERLINK%2CACRES&f=html",
+     "retrieved_at": "2026-12-12T19:59:05+00:00"
+    }
+   }
+  ],
+  "older_count": 16,
+  "counts": {
+   "rezoning": 14,
+   "special_use_permit": 13,
+   "land_use_amendment": 0,
+   "upcoming": 0
+  },
+  "digest": {
+   "headline": "Within half a mile of 90 Broad Street SW since 2017, the City's records show mostly special use permits marked Approved, including two for hotels, plus a few rezonings, with no upcoming hearings listed.",
+   "points": [
+    {
+     "text": "The 2023 rezoning of about 1.26 acres, which kept the same downtown district designation, was adopted by the City Council 13 to 0 according to the City's final-action record; its GIS status label is Reserved. No staff, NPU or Zoning Review Board recommendations are printed for it.",
+     "case_ids": [
+      "Z-23-025"
+     ]
+    },
+    {
+     "text": "Special use permits make up most nearby activity and are marked Approved in the City's records: two for hotels (2024), two for outdoor display and sales areas lasting over 90 days (2021, 2025), one for a transfer of development rights (2020), one for a terminal (2019), and one without a listed use (2022).",
+     "case_ids": [
+      "U-24-042",
+      "U-24-033",
+      "U-25-021",
+      "U-21-026",
+      "U-20-003",
+      "U-19-015",
+      "U-22-013"
+     ]
+    },
+    {
+     "text": "Earlier rezonings include a 2018 change of a small mixed-use parcel to a higher-intensity mixed-use district, marked Complete in the City's GIS, and two 2017 requests for very small parcels on Walton and Nassau Streets, still marked Filed.",
+     "case_ids": [
+      "Z-18-037",
+      "Z-17-048",
+      "Z-17-049"
+     ]
+    },
+    {
+     "text": "Urbanize Atlanta reported that Centennial Yards plans a third new hotel along Elliott Street in the former Gulch, where residential use had been envisioned, and later described the project as moving forward and 'officially a go'. The LDI Planroom listed a '410 Markham Hotel' new-construction project with bidding closed.",
+     "case_ids": [
+      "N1",
+      "N2",
+      "N3",
+      "U-24-042",
+      "N4",
+      "U-24-033"
+     ]
+    }
+   ],
+   "questions_to_ask": [
+    "What do the hotel special use permits nearby allow, and were any conditions attached to them?",
+    "What does the status 'Reserved' mean for the 2023 rezoning, and what does 'Filed' mean for the 2017 Walton and Nassau Street cases?",
+    "How will residents be notified of future special use permit or rezoning applications near this address?"
+   ]
+  },
+  "candidates": [],
+  "sources": [
+   {
+    "label": "City of Atlanta address locator",
+    "url": "https://gis.atlantaga.gov/dpcd/rest/services/GIS_CompositeLocator_2024/GeocodeServer",
+    "retrieved_at": "2026-12-12T19:59:04+00:00"
+   },
+   {
+    "label": "City of Atlanta GIS · Rezoning Cases",
+    "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/10",
+    "retrieved_at": "2026-12-12T19:59:05+00:00"
+   },
+   {
+    "label": "City of Atlanta GIS · Special Use Permits",
+    "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/LandUsePlanning/MapServer/11",
+    "retrieved_at": "2026-12-12T19:59:05+00:00"
+   },
+   {
+    "label": "City of Atlanta GIS · Land Use Amendments",
+    "url": "https://gis.atlantaga.gov/dpcd/rest/services/LandUsePlanning/Landuse_Amendments/MapServer/0",
+    "retrieved_at": "2026-12-12T19:59:06+00:00"
+   },
+   {
+    "label": "Atlanta City Council committee agendas (IQM2)",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Calendar.aspx",
+    "retrieved_at": "2026-12-12T19:29:51+00:00"
+   },
+   {
+    "label": "City final-action PDFs, read with Tavily Extract",
+    "url": "https://aimewebapp.blob.core.windows.net/finalactions/",
+    "retrieved_at": "2026-12-12T19:59:07+00:00"
+   }
+  ],
+  "input_request": null,
+  "decisions": [
+   {
+    "case_id": "Z-23-025",
+    "ordinance_id": "23-O-1081",
+    "url": "https://aimewebapp.blob.core.windows.net/finalactions/23o1081.pdf",
+    "retrieved_at": "2026-12-12T19:59:07+00:00",
+    "property_address": null,
+    "caption": "Z-23-25 AN ORDINANCE BY COUNCILMEMBER BYRON D. AMOS TO WAIVE CERTAIN PROVISIONS IN SECTION 16-20N.0010(1)(A) OF THE CITY OF ATLANTA CODE OF ORDINANCES RELATED TO THE CASTLEBERRY HILL HISTORIC REGULATIONS SO AS TO ALLOW FOR AN EATING AND DRINKING ESTABLISHMENT AT 131 WALKER STREET SW; AND FOR OTHER PURPOSES. AN ORDINANCE 23-O-1081 BY COUNCILMEMBER BYRON D. AMOS Z-23-25 AN ORDINANCE TO WAIVE CERTAIN",
+    "application_filed": null,
+    "staff_recommendation": null,
+    "npu_recommendation": null,
+    "zrb_recommendation": null,
+    "council_result": "ADOPTED [13 TO 0]",
+    "council_result_date": "2023-06-20",
+    "quote": "06/20/2023 Atlanta City Council ADOPTED RESULT: ADOPTED [13 TO 0]"
+   }
+  ],
+  "news": [
+   {
+    "id": "N1",
+    "title": "Centennial Yards switches gears, plans to build third new hotel | Urbanize Atlanta",
+    "url": "https://atlanta.urbanize.city/post/centennial-yards-build-third-new-hotel-gulch-changes-plans",
+    "site": "atlanta.urbanize.city",
+    "snippet": "# Centennial Yards switches gears, plans to build third new hotel ## Hotel component with retail in works along Elliott Street, where residential build was envisioned As officials confirm to Urbanize Atlanta, Centennial Yards Company is putting plans together for a third new hotel at the former Gulc",
+    "published_date": null,
+    "case_ids": [
+     "U-24-042"
+    ],
+    "mentions": [
+     "88 ELLIOTT"
+    ],
+    "retrieved_at": "2026-12-12T19:59:42+00:00",
+    "query": "U-24-42 Elliott St SW Atlanta hotel"
+   },
+   {
+    "id": "N2",
+    "title": "Third new hotel in Atlanta's former Gulch moves forward | Urbanize Atlanta",
+    "url": "https://atlanta.urbanize.city/post/centennial-yards-third-new-hotel-atl-former-gulch-moves-forward",
+    "site": "atlanta.urbanize.city",
+    "snippet": "# Third new hotel in Atlanta's former Gulch moves forward ## Fresh details come to light for next Centennial Yards facet along Elliott Street January 14, 2025, 8:09AMJosh Green Comments Gallery6 Advertisement A clearer picture has emerged for the next facet of downtown megaproject Centennial Yards a",
+    "published_date": null,
+    "case_ids": [
+     "U-24-042"
+    ],
+    "mentions": [
+     "88 ELLIOTT"
+    ],
+    "retrieved_at": "2026-12-12T19:59:42+00:00",
+    "query": "U-24-42 Elliott St SW Atlanta hotel"
+   },
+   {
+    "id": "N3",
+    "title": "Images: Next Centennial Yards building is officially a go downtown | Urbanize Atlanta",
+    "url": "https://atlanta.urbanize.city/post/centennial-yards-gulch-new-hotel-moving-forward-downtown-images",
+    "site": "atlanta.urbanize.city",
+    "snippet": "# Images: Next Centennial Yards building is officially a go downtown ## Permit filings aim to get Elliott Street boutique hotel moving in matter of months How the previous residential proposal would have met Elliott Street as part of Centennial Yards. \\[Note: This does not exactly reflect designs fo",
+    "published_date": null,
+    "case_ids": [
+     "U-24-042"
+    ],
+    "mentions": [
+     "88 ELLIOTT"
+    ],
+    "retrieved_at": "2026-12-12T19:59:42+00:00",
+    "query": "U-24-42 Elliott St SW Atlanta hotel"
+   },
+   {
+    "id": "N4",
+    "title": "410 Markham Hotel Atlanta, GA :: LDI Planroom",
+    "url": "https://www.ldiline.com/projects/7741/details/410-markham-hotel-atlanta-ga",
+    "site": "ldiline.com",
+    "snippet": "Questions? Email support@ldireproprinting.com HOME PRINT SERVICES SEND A FILE LOCATIONS PLAN ROOM LDI Planroom # 410 Markham Hotel Atlanta, GA New Construction Details Plans Plan Holders Plan Holders ## Status ### Bidding Closed Bid Date | 1/8/25 12:00pm ## Company ... ## Location 410 Markham St Atl",
+    "published_date": null,
+    "case_ids": [
+     "U-24-033"
+    ],
+    "mentions": [
+     "410 MARKHAM"
+    ],
+    "retrieved_at": "2026-12-12T19:59:42+00:00",
+    "query": "U-24-33 Markham ST SW Atlanta hotel"
+   }
+  ],
+  "result_cached": true,
+  "result_generated_at": "2026-12-12T20:00:41+00:00",
+  "source_mode": "live"
+ }
+}

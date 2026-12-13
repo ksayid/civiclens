@@ -1,0 +1,257 @@
+{
+ "stages": [
+  {
+   "label": "Official agendas loaded",
+   "ok": true,
+   "detail": "5 meetings · retrieved 2026-12-12T19:29:51+00:00 · cached",
+   "ms": 1
+  },
+  {
+   "label": "Matching legislation found",
+   "ok": true,
+   "detail": "Z-26-21 → 26-O-1218",
+   "ms": null
+  },
+  {
+   "label": "Listed meeting has passed",
+   "ok": false,
+   "detail": "Zoning Committee · 2026-05-27T11:00:00-04:00",
+   "ms": null
+  },
+  {
+   "label": "Legislative history checked",
+   "ok": true,
+   "detail": "5 recorded action(s)",
+   "ms": 1
+  },
+  {
+   "label": "Context searched",
+   "ok": true,
+   "detail": "2 relevant result(s)",
+   "ms": 0
+  },
+  {
+   "label": "Action card ready",
+   "ok": true,
+   "detail": "9 cited claims · all checks passed",
+   "ms": 35060
+  }
+ ],
+ "extracted": null,
+ "card": {
+  "match_status": "matched",
+  "zoning_case_id": "Z-26-21",
+  "legislation_id": "26-O-1218",
+  "property_address": "3012 Arden Road NW",
+  "proposal_summary": "This ordinance (zoning case Z-26-21, council legislation 26-O-1218) proposed designating the New Hope AME Church at 3012 Arden Road NW (also known as 3030 and 3031 Arden Road NW), and the property it sits on, as a Landmark Building/Site (LBS) under Chapter 20 of Atlanta's Zoning Ordinance. The base zoning would remain single-family residential (R-3), with the landmark overlay added, making it R-3/LBS. The official legislative history records that the Atlanta City Council adopted the ordinance on June 1, 2026.",
+  "documented_status": "Adopted by City Council",
+  "next_listed_hearing": null,
+  "claims": [
+   {
+    "text": "Zoning case Z-26-21 corresponds to council legislation 26-O-1218. The official agenda item text begins with the zoning case number and is filed under 26-O-1218.",
+    "evidence_ids": [
+     "item-4267-26-O-1218"
+    ],
+    "quote": "Z-26-21 AN ORDINANCE BY ZONING COMMITTEE"
+   },
+   {
+    "text": "The ordinance proposes designating the New Hope AME Church at 3012 Arden Road NW (also known as 3030 and 3031 Arden Road NW) as a Landmark Building/Site.",
+    "evidence_ids": [
+     "item-4267-26-O-1218"
+    ],
+    "quote": "DESIGNATING THE NEW HOPE AME CHURCH LOCATED AT 3012 ARDEN ROAD, NW (AKA AS 3030 ARDEN ROAD AND 3031 ARDEN ROAD, NW)"
+   },
+   {
+    "text": "The designation is the overlay zoning designation of Landmark Building/Site (LBS) under Chapter 20 of the City of Atlanta Zoning Ordinance.",
+    "evidence_ids": [
+     "item-4267-26-O-1218"
+    ],
+    "quote": "TO THE OVERLAY ZONING DESIGNATION OF LANDMARK BUILDING/SITE (LBS) PURSUANT TO CHAPTER 20 OF THE ZONING ORDINANCE"
+   },
+   {
+    "text": "The full agenda item text describes rezoning the property from R-3 (Single Family Residential) to R-3/LBS (Single Family Residential/Landmark Building/Site). This portion is not included in the stored evidence excerpt.",
+    "evidence_ids": [
+     "item-4267-26-O-1218"
+    ],
+    "quote": null
+   },
+   {
+    "text": "On March 9, 2026, the Zoning Committee recorded: SOUNDED AND FORWARDED TO FULL COUNCIL.",
+    "evidence_ids": [
+     "history-26-O-1218-4263"
+    ],
+    "quote": "Mar 9, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | SOUNDED AND FORWARDED TO FULL COUNCIL"
+   },
+   {
+    "text": "On March 16, 2026, the Atlanta City Council recorded: REFERRED TO COMMITTEE [UNANIMOUS].",
+    "evidence_ids": [
+     "history-26-O-1218-4257"
+    ],
+    "quote": "Mar 16, 2026 1:00 PM | Atlanta City Council | Regular Meeting | RESULT: REFERRED TO COMMITTEE [UNANIMOUS]"
+   },
+   {
+    "text": "On March 23, 2026, the Zoning Committee recorded: REFERRED TO COMMITTEE [UNANIMOUS].",
+    "evidence_ids": [
+     "history-26-O-1218-4264"
+    ],
+    "quote": "Mar 23, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | RESULT: REFERRED TO COMMITTEE [UNANIMOUS]"
+   },
+   {
+    "text": "On May 27, 2026, the Zoning Committee met in Committee Room 55 and recorded: FAVORABLE [5 TO 0].",
+    "evidence_ids": [
+     "history-26-O-1218-4267",
+     "meeting-4267"
+    ],
+    "quote": "May 27, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | RESULT: FAVORABLE [5 TO 0]"
+   },
+   {
+    "text": "On June 1, 2026, the Atlanta City Council recorded: ADOPTED [13 TO 0].",
+    "evidence_ids": [
+     "history-26-O-1218-4411"
+    ],
+    "quote": "Jun 1, 2026 1:00 PM | Atlanta City Council | Regular Meeting | RESULT: ADOPTED [13 TO 0]"
+   }
+  ],
+  "questions_to_ask": [
+   "Has the adopted ordinance 26-O-1218 been signed or otherwise taken effect, and on what date?",
+   "What changes, if any, does the Landmark Building/Site designation make to what the property owner may do with the church building and grounds?",
+   "Which city office reviews future alterations or permits for a property designated Landmark Building/Site?",
+   "Did the Zoning Review Board or the relevant Neighborhood Planning Unit issue a recommendation on Z-26-21, and where is it published?",
+   "Where can residents view the final adopted ordinance text, including any maps or property boundaries?"
+  ],
+  "public_comment": null,
+  "uncertainties": [
+   "The agenda record shows no Zoning Review Board (ZRB) or NPU recommendation for this item.",
+   "The agenda text for this item does not list its NPU or council district.",
+   "The case has been adopted by City Council (June 1, 2026), and the May 27, 2026 Zoning Committee meeting has passed. No upcoming hearing or public-comment opportunity for this item was found in the supplied records.",
+   "The supplied records do not show whether the ordinance was signed by the Mayor or when it took effect. Actions after June 1, 2026 may exist but are not shown.",
+   "The stored excerpt of the agenda item is truncated. The R-3 to R-3/LBS rezoning language comes from the full raw item text, not from the quoted excerpt.",
+   "The legislative history shows the item was forwarded to Council on March 9, 2026, then referred back to committee on March 16 and March 23, 2026. The supplied records do not explain the reason for these referrals.",
+   "The property is described by multiple addresses (3012, 3030, and 3031 Arden Road NW). The exact boundaries of the designated property are not shown in the supplied evidence.",
+   "Third-party property listing sites were supplied as context only and were not used for any official facts."
+  ],
+  "evidence": [
+   {
+    "id": "item-4267-26-O-1218",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?Frame=&MeetingID=4267&MediaPosition=0.000&ID=39916&CssClass=",
+    "title": "26-O-1218 · Zoning Committee",
+    "quote": "Z-26-21 AN ORDINANCE BY ZONING COMMITTEE DESIGNATING THE NEW HOPE AME CHURCH LOCATED AT 3012 ARDEN ROAD, NW (AKA AS 3030 ARDEN ROAD AND 3031 ARDEN ROAD, NW), LAND LOT 17 OF THE 142ND DISTRICT OF FULTON COUNTY, GEORGIA AND CERTAIN REAL PROPERTY ON WHICH IT IS LOCATED, TO THE OVERLAY ZONING DESIGNATION OF LANDMARK BUILDING/SITE (LBS) PURSUANT TO CHAPTER 20 OF THE ZONING ORDINANCE OF THE CITY OF ATLA",
+    "retrieved_at": "2026-12-12T19:31:59+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "history-26-O-1218-4263",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916",
+    "title": "26-O-1218 legislative history · Zoning Committee · Mar 9, 2026 11:00 AM",
+    "quote": "Mar 9, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | SOUNDED AND FORWARDED TO FULL COUNCIL",
+    "retrieved_at": "2026-12-12T19:32:31+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "history-26-O-1218-4257",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916",
+    "title": "26-O-1218 legislative history · Atlanta City Council · Mar 16, 2026 1:00 PM",
+    "quote": "Mar 16, 2026 1:00 PM | Atlanta City Council | Regular Meeting | RESULT: REFERRED TO COMMITTEE [UNANIMOUS]",
+    "retrieved_at": "2026-12-12T19:32:31+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "history-26-O-1218-4264",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916",
+    "title": "26-O-1218 legislative history · Zoning Committee · Mar 23, 2026 11:00 AM",
+    "quote": "Mar 23, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | RESULT: REFERRED TO COMMITTEE [UNANIMOUS]",
+    "retrieved_at": "2026-12-12T19:32:31+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "history-26-O-1218-4267",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916",
+    "title": "26-O-1218 legislative history · Zoning Committee · May 27, 2026 11:00 AM",
+    "quote": "May 27, 2026 11:00 AM | Zoning Committee | Regular Committee Meeting | RESULT: FAVORABLE [5 TO 0]",
+    "retrieved_at": "2026-12-12T19:32:31+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "meeting-4267",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4267",
+    "title": "2026/05/27 11:00 AM Zoning Committee Regular Committee Meeting - Web Outline - City of Atlanta, Georgia",
+    "quote": null,
+    "retrieved_at": "2026-12-12T19:31:59+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "history-26-O-1218-4411",
+    "url": "https://atlantacityga.iqm2.com/Citizens/Detail_LegiFile.aspx?ID=39916",
+    "title": "26-O-1218 legislative history · Atlanta City Council · Jun 1, 2026 1:00 PM",
+    "quote": "Jun 1, 2026 1:00 PM | Atlanta City Council | Regular Meeting | RESULT: ADOPTED [13 TO 0]",
+    "retrieved_at": "2026-12-12T19:32:31+00:00",
+    "kind": "official_agenda"
+   },
+   {
+    "id": "ctx-0",
+    "url": "https://propertynavigator.attomdata.com/property-reports/ga/fulton-county/atlanta/30305/arden-rd",
+    "title": "Property Report for Homes on Arden Rd, Atlanta, GA 30305 | ATTOM",
+    "quote": "# Arden Rd, Atlanta, GA 30305 Property Reports\n## Homes on Arden Rd, Atlanta, GA 30305\nEst.Value $872,192\n\n  2,115 sqft, 3 beds, 2 baths\n* 3007 Arden Rd Nw, Atlanta, GA 30305\nEst.Value $1,367,250\n\n  2,948 sqft, 4 beds, 3 baths\n* 3012 Arden Rd Nw, Atlanta, GA 30305\n* 3012 Arden Rd Nw, Atlanta, GA 303",
+    "retrieved_at": "2026-12-12T19:34:54+00:00",
+    "kind": "local_context"
+   },
+   {
+    "id": "ctx-1",
+    "url": "https://www.spokeo.com/Arden+Rd+Atlanta+GA+addresses",
+    "title": "Who Lives on Arden Rd, Atlanta, GA 30305 | Spokeo",
+    "quote": "# Arden Rd, Atlanta, GA\n## Other results on Arden Rd\n30 residents\n\n3012 Arden Rd NW Atlanta, GA 30305 \n\nReligious, Church, Worship (Synagogue, Temple, Parsonage)\n\n5 residents\n\n3038 Arden Rd NW Atlanta, GA 30305 \n\n8 Beds / 4 Baths 3,628 sqft Single Family Residence Built in 2008\n\n15 residents\n\n3047 A",
+    "retrieved_at": "2026-12-12T19:34:54+00:00",
+    "kind": "local_context"
+   }
+  ],
+  "snapshot_as_of": "2026-12-12T19:29:51+00:00",
+  "possible_matches": [],
+  "notice_type": null,
+  "printed_contact": null,
+  "printed_hearing_date": null,
+  "record_actions": [
+   {
+    "date": "2026-03-09T11:00:00-04:00",
+    "body": "Zoning Committee",
+    "action": "SOUNDED AND FORWARDED TO FULL COUNCIL",
+    "meeting_id": "4263",
+    "evidence_id": "history-26-O-1218-4263"
+   },
+   {
+    "date": "2026-03-16T13:00:00-04:00",
+    "body": "Atlanta City Council",
+    "action": "REFERRED TO COMMITTEE [UNANIMOUS]",
+    "meeting_id": "4257",
+    "evidence_id": "history-26-O-1218-4257"
+   },
+   {
+    "date": "2026-03-23T11:00:00-04:00",
+    "body": "Zoning Committee",
+    "action": "REFERRED TO COMMITTEE [UNANIMOUS]",
+    "meeting_id": "4264",
+    "evidence_id": "history-26-O-1218-4264"
+   },
+   {
+    "date": "2026-05-27T11:00:00-04:00",
+    "body": "Zoning Committee",
+    "action": "FAVORABLE [5 TO 0]",
+    "meeting_id": "4267",
+    "evidence_id": "history-26-O-1218-4267"
+   },
+   {
+    "date": "2026-06-01T13:00:00-04:00",
+    "body": "Atlanta City Council",
+    "action": "ADOPTED [13 TO 0]",
+    "meeting_id": "4411",
+    "evidence_id": "history-26-O-1218-4411"
+   }
+  ],
+  "sign_type": null,
+  "input_request": null,
+  "candidates": [],
+  "result_cached": false,
+  "result_generated_at": null,
+  "is_labelled_recreation": false,
+  "source_mode": "cache"
+ }
+}
