@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CivicLens pitch deck</title>
-<meta name="claude:search" content="A two-minute pitch deck for CivicLens, a hackathon app that turns a photo of an Atlanta zoning sign, a case number or an address into the official record, the next hearing and a drafted public comment, shown with real app screenshots. Ten slides with large serif type and sign photos, styled after city notice signs (flat teal, orange and blue fields with giant white letters and hand-drawn marker notes), with three alternate editorial looks. A scaffolded slide deck with speaker notes, to-do tags and a closing QR code.">
+<meta name="claude:search" content="A two-minute pitch deck for CivicLens, a hackathon app that turns a photo of an Atlanta zoning sign, a case number or an address into the official record, the next hearing and a drafted public comment, shown with real app screenshots. Ten slides with large serif type and sign photos, styled after city notice signs (flat teal, orange and blue fields with giant white letters and hand-drawn marker notes), with three alternate editorial looks. A scaffolded slide deck with speaker notes, to-do tags and closing QR codes for the slides and the demo video.">
 <!-- Fonts for the three looks: Soft Editorial, Editorial Forest, Cobalt Grid -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,8 +171,10 @@ body.hide-todo .todo { display: none; }
    QR
    =========================================== */
 .qrbox { background: #fff; border-radius: var(--rad); padding: 28px; border: var(--pb) solid var(--ink); }
-#qr { width: 380px; height: 380px; display: grid; place-items: center; font: 18px 'DM Mono', monospace; color: #111; text-align: center; }
-#qr svg { width: 100%; height: 100%; display: block; }
+#qr, #qrVideo { width: 300px; height: 300px; display: grid; place-items: center; font: 18px 'DM Mono', monospace; color: #111; text-align: center; }
+#qr svg, #qrVideo svg { width: 100%; height: 100%; display: block; }
+.qrcap { font: 400 17px/1.35 'DM Mono', monospace; overflow-wrap: anywhere; }
+.qrcap b { display: block; font: 600 24px/1.2 var(--f-b); margin-bottom: 6px; }
 
 /* ===========================================
    PRESENTER UI (outside the slide design)
@@ -286,10 +288,12 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
 <!-- 9 · 1:45 — close -->
 <section class="slide closer" aria-label="Close">
   <h2 class="abs d x3 reveal" style="left:116px;top:190px;width:1200px;line-height:1.02;--i:0">Understand what's changing.<br><em>Have your say.</em></h2>
-  <p class="abs bt reveal" style="left:120px;top:460px;width:1100px;--i:1">For residents and local business owners.<br>Zoning first. Then licenses, public projects and ordinances.</p>
-  <div class="abs qrbox reveal" style="left:1360px;top:170px;--i:2"><div id="qr" role="img" aria-label="QR code">QR loads here</div></div>
-  <p class="abs" id="qrText" style="left:1360px;top:620px;width:436px;font:400 19px 'DM Mono',monospace;overflow-wrap:anywhere"></p>
-  <p class="abs d x4 reveal" style="left:1358px;top:800px;--i:3"><em>Thank you.</em></p>
+  <p class="abs bt reveal" style="left:120px;top:460px;width:880px;--i:1">For residents and local business owners.<br>Zoning first. Then licenses, public projects and ordinances.</p>
+  <div class="abs qrbox reveal" style="left:1060px;top:470px;padding:22px;--i:2"><div id="qr" role="img" aria-label="QR code for these slides">QR loads here</div></div>
+  <p class="abs qrcap" style="left:1060px;top:832px;width:344px"><b>Slides</b><span id="qrText"></span></p>
+  <div class="abs qrbox reveal" style="left:1456px;top:470px;padding:22px;--i:3"><div id="qrVideo" role="img" aria-label="QR code for the demo video">QR loads here</div></div>
+  <p class="abs qrcap" style="left:1456px;top:832px;width:344px"><b>Demo video</b><span id="qrVideoText"></span></p>
+  <p class="abs d x4 reveal" style="left:118px;top:800px;--i:4"><em>Thank you.</em></p>
   <div class="chrome"><span class="lab">CivicLens</span><span class="lab">09</span></div>
 </section>
 
@@ -473,6 +477,7 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(225,164,194,.9)
    CONFIG
    =========================================== */
 const QR_URL = 'https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi';
+const QR_VIDEO_URL = 'https://claude.ai/artifact/Gf8i13xsJHEd3J36HQh1Mt';
 const LOOKS = [['notice', 'Notice'], ['soft', 'Soft Editorial'], ['forest', 'Editorial Forest'], ['cobalt', 'Cobalt Grid']];
 const STORE_KEY = 'civiclens-deck-edits-v5', LOOK_KEY = 'civiclens-deck-look-v3';
 
@@ -561,13 +566,15 @@ class SlidePresentation {
    QR CODE
    =========================================== */
 function renderQR() {
-  const box = document.getElementById('qr');
-  document.getElementById('qrText').textContent = QR_URL.replace(/^https?:\/\//, '');
-  if (typeof qrcode !== 'function') { box.textContent = 'QR needs the cdnjs script'; return; }
-  const qr = qrcode(0, 'M'); qr.addData(QR_URL); qr.make();
-  let svg;
-  try { svg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { svg = qr.createSvgTag(4, 0); }
-  box.innerHTML = svg;
+  [['qr', 'qrText', QR_URL], ['qrVideo', 'qrVideoText', QR_VIDEO_URL]].forEach(([id, textId, url]) => {
+    const box = document.getElementById(id);
+    document.getElementById(textId).textContent = url.replace(/^https?:\/\//, '');
+    if (typeof qrcode !== 'function') { box.textContent = 'QR needs the cdnjs script'; return; }
+    const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    let svg;
+    try { svg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { svg = qr.createSvgTag(4, 0); }
+    box.innerHTML = svg;
+  });
 }
 
 /* ===========================================
