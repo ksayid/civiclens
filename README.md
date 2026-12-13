@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/1811dea4-0b46-40be-a501-8d181c3386f4
 
 A real zoning notice traced to its final decision, an open case, and neighborhood discovery. Recorded December 12, 2026, replaying actual Claude, Tavily and City GIS results.
 
-[Presentation and technical appendix](deck/) · [Speaker notes](deck/SCRIPT.md) · [Example outputs](fixtures/)
+[View the slides online](https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi) · [Presentation source and technical appendix](deck/) · [Speaker notes](deck/SCRIPT.md) · [Example outputs](fixtures/)
 
 ## How it works
 
