@@ -8,7 +8,7 @@ Much of this information is publicly available, but it's scattered across govern
 
 ## Demo
 
-[Watch the demo — 1:51](./civiclens-demo-720p.mp4)
+https://github.com/user-attachments/assets/1811dea4-0b46-40be-a501-8d181c3386f4
 
 - **Scan a real zoning sign:** Understand what was proposed and how the City ultimately decided the case.
 - **Explore an upcoming case:** Find the next scheduled hearing, add it to your calendar, and draft an informed public comment.
