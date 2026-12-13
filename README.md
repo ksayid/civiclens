@@ -2,6 +2,10 @@
 
 **Scan the sign. Find the decision. Have your say.**
 
+https://github.com/user-attachments/assets/1811dea4-0b46-40be-a501-8d181c3386f4
+
+*1:51 demo with captions: a real zoning sign → the case it was about and how the City decided it; an open case → its next hearing and a draft comment; then everything within ½ mile of an address. Recorded Dec 12, 2026, replaying the app's saved Tavily, City GIS and Claude results.*
+
 Atlanta posts zoning notices, but a sign is a snapshot of a moving process. CivicLens turns a photo of a notice, an agenda
 screenshot, a case number or an address into an evidence-backed action card: what is proposed, where the case stands, the next
 listed hearing, a calendar file and an editable public comment. Every factual claim links to the official agenda it came from.
