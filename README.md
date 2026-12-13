@@ -16,6 +16,37 @@ https://github.com/user-attachments/assets/1811dea4-0b46-40be-a501-8d181c3386f4
 
 Recorded December 12, 2026, using saved results from real Tavily, City GIS, and Claude API calls.
 
+## Slides
+
+<a href="https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi"><img src="https://github.com/user-attachments/assets/f180be94-4c65-4489-acaf-ed8afd63a65d" alt="CivicLens pitch deck. Click to open the live slides."></a>
+
+[Open the live slides](https://claude.ai/artifact/G1Ug5gN6utxNuhhFh3jkYi) to click through them with speaker notes (press N).
+
+<details>
+<summary>All 10 slides</summary>
+
+<img src="https://github.com/user-attachments/assets/59af4214-5a0b-4c51-9ee0-845c2afe46f2" alt="Slide 1. The problem: a real Atlanta zoning sign (photo: DorMiya Vance / WABE)">
+
+<img src="https://github.com/user-attachments/assets/f180be94-4c65-4489-acaf-ed8afd63a65d" alt="Slide 2. CivicLens: three civic questions">
+
+<img src="https://github.com/user-attachments/assets/9a50c007-d6d7-4a4a-b59b-dc3da8b78ad5" alt="Slide 3. The sign vs. the record">
+
+<img src="https://github.com/user-attachments/assets/2f584436-304a-4c1f-b0cb-5b8db2b8fb92" alt="Slide 4. A landmark, adopted 13–0">
+
+<img src="https://github.com/user-attachments/assets/d74d4e90-4a01-428b-aa5d-637e3619e960" alt="Slide 5. Still open: a case on Monday's Zoning Committee agenda">
+
+<img src="https://github.com/user-attachments/assets/c48aad6a-96e2-46ec-984b-1c39f2d94c26" alt="Slide 6. Have your say: a draft comment that doesn't pick a side">
+
+<img src="https://github.com/user-attachments/assets/f7f88db7-a5a9-45ac-ace5-714512032773" alt="Slide 7. No sign needed: 27 zoning cases within ½ mile">
+
+<img src="https://github.com/user-attachments/assets/26d7189f-2a4f-4d0d-a63f-5e4a3612cd6e" alt="Slide 8. How it works: Claude reads, Tavily finds, code checks">
+
+<img src="https://github.com/user-attachments/assets/c808a38e-5b27-4a20-849e-4fae94f37603" alt="Slide 9. Close">
+
+<img src="https://github.com/user-attachments/assets/6cc8b553-b6f5-42f4-a8b9-b42bb0437062" alt="Slide 10. Backup: what we learned">
+
+</details>
+
 ## Features
 
 ### Understand a zoning notice
